@@ -1,0 +1,18 @@
+/* The honeypot: off-screen rather than display:none, because some bots skip
+   fields that are explicitly hidden. Screen readers skip it via aria-hidden. */
+.lynbro-as-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	top: auto !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+}
+
+.lynbro-as-turnstile {
+	margin: 0.75em 0;
+}
+
+.lynbro-as-challenge {
+	margin: 0.75em 0;
+}

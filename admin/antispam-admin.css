@@ -1,0 +1,182 @@
+/* Screens for Lynbro Anti-Spam. The suite-wide look comes from lynbro-admin.css;
+   this file only adds what is specific to the guard: the counters, the little
+   activity chart and the log table. */
+
+.lynbro-sub {
+	max-width: 60em;
+	color: #50575e;
+}
+
+.lynbro-as-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 18px 0 28px;
+}
+
+.lynbro-as-stat {
+	flex: 1 1 180px;
+	min-width: 160px;
+	padding: 16px 18px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.lynbro-as-stat-n {
+	display: block;
+	font-size: 30px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.lynbro-as-stat-l {
+	display: block;
+	margin-top: 4px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.lynbro-as-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	height: 90px;
+	max-width: 640px;
+	padding: 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.lynbro-as-bar {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: flex-end;
+	height: 100%;
+}
+
+.lynbro-as-bar-fill {
+	width: 100%;
+	background: #2271b1;
+	border-radius: 2px 2px 0 0;
+}
+
+.lynbro-as-reasons,
+.lynbro-as-log {
+	max-width: 1100px;
+	margin-bottom: 16px;
+}
+
+.lynbro-as-filters {
+	margin: 14px 0;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	max-width: 1100px;
+}
+
+/* The destructive action sits apart from the filters, at the far end of the row.
+   (float: right does nothing inside a flex row — margin-left: auto is the one
+   that actually pushes it over.) */
+.lynbro-as-clear {
+	margin-left: auto;
+}
+
+.lynbro-as-reasons-list {
+	margin: 0;
+	padding-left: 1.1em;
+	list-style: disc;
+}
+
+.lynbro-as-excerpt {
+	max-width: 46em;
+	max-height: 20em;
+	overflow: auto;
+	white-space: pre-wrap;
+	background: #f6f7f7;
+	padding: 8px;
+	margin: 6px 0 0;
+	font-size: 12px;
+}
+
+.lynbro-as-row.lynbro-as-block td:first-child {
+	box-shadow: inset 3px 0 0 #d63638;
+}
+
+.lynbro-as-row.lynbro-as-review td:first-child {
+	box-shadow: inset 3px 0 0 #dba617;
+}
+
+.lynbro-as-released {
+	opacity: 0.6;
+}
+
+.lynbro-as-delete {
+	color: #b32d2e;
+}
+
+/* The log table scrolls inside its own box on a narrow screen, not the page. */
+.lynbro-as-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.lynbro-as-scroll:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.lynbro-as-log td {
+	overflow-wrap: break-word;
+}
+
+.lynbro-as-log td:first-child {
+	min-width: 6.5em;
+}
+
+@media screen and (max-width: 782px) {
+	.lynbro-as-filters {
+		flex-wrap: wrap;
+	}
+
+	.lynbro-as-log {
+		min-width: 640px;
+	}
+}
+
+/* Challenge provider: each choice with its own keys, indented under the radio. */
+.lynbro-as-providers {
+	max-width: 960px;
+}
+
+.lynbro-as-provider {
+	border-top: 1px solid #dcdcde;
+	padding: 4px 0;
+}
+
+.lynbro-as-provider .form-table {
+	margin: 0 0 8px 24px;
+	width: calc(100% - 24px);
+}
+
+.lynbro-as-provider .form-table th {
+	width: 160px;
+	padding: 10px 10px 10px 0;
+}
+
+.lynbro-as-provider .form-table td {
+	padding: 8px 10px;
+}
+
+.lynbro-as-problems {
+	max-width: 960px;
+}
+
+@media screen and (max-width: 782px) {
+	.lynbro-as-provider .form-table {
+		margin-left: 0;
+		width: 100%;
+	}
+}
