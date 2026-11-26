@@ -3,7 +3,7 @@
  * Plugin Name:       Lynbro Antispam Guard
  * Plugin URI:        https://plugins.lynbro.dk/lynbro-antispam-guard
  * Description:       Stop comment, login and form spam with local checks that need no account and no external service — plus an optional challenge from Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha on your own keys. Every blocked attempt is logged with the reason and can be released in one click.
- * Version:           0.3.2
+ * Version:           0.4.4
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Lynbro
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LYNBRO_ANTISPAM_VERSION', '0.3.2' );
+define( 'LYNBRO_ANTISPAM_VERSION', '0.4.4' );
 define( 'LYNBRO_ANTISPAM_FILE', __FILE__ );
 define( 'LYNBRO_ANTISPAM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LYNBRO_ANTISPAM_URL', plugin_dir_url( __FILE__ ) );
@@ -43,6 +43,7 @@ require_once LYNBRO_ANTISPAM_DIR . 'includes/token.php';
 require_once LYNBRO_ANTISPAM_DIR . 'includes/checks.php';
 require_once LYNBRO_ANTISPAM_DIR . 'includes/engine.php';
 require_once LYNBRO_ANTISPAM_DIR . 'includes/challenge.php';
+require_once LYNBRO_ANTISPAM_DIR . 'includes/import-turnstile.php';
 require_once LYNBRO_ANTISPAM_DIR . 'includes/turnstile.php';
 require_once LYNBRO_ANTISPAM_DIR . 'includes/field.php';
 require_once LYNBRO_ANTISPAM_DIR . 'includes/stats.php';

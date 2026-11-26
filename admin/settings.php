@@ -289,12 +289,27 @@ function lynbro_antispam_render_settings() {
 				__( 'Always refuse', 'lynbro-antispam-guard' ),
 				__( 'Same format. A match refuses the submission whatever the other checks say.', 'lynbro-antispam-guard' )
 			);
+			lynbro_antispam_textarea(
+				'allow_agents',
+				__( 'Skip the challenge for these browsers', 'lynbro-antispam-guard' ),
+				__( 'One per line: part of a user agent, for example an uptime monitor. Only the challenge is skipped; the hidden field and the other checks still apply.', 'lynbro-antispam-guard' )
+			);
 			?>
 
 			<h2 id="lynbro-as-challenge"><?php esc_html_e( 'Challenge provider', 'lynbro-antispam-guard' ); ?></h2>
 			<p class="description">
 				<?php esc_html_e( 'Optional. Off by default and never required — the checks above work on their own. Choose one provider and enter the keys from your own account with it. The visitor\'s browser then talks to that provider directly, and your server asks it whether the challenge was passed.', 'lynbro-antispam-guard' ); ?>
 			</p>
+			<p class="description">
+				<?php
+				printf(
+					/* translators: %s: the PHP line to put in wp-config.php */
+					esc_html__( 'Locked out of wp-admin? Add %s to wp-config.php: nothing is checked until you remove it again.', 'lynbro-antispam-guard' ),
+					"<code>define( 'LYNBRO_ANTISPAM_DISABLE', true );</code>"
+				);
+				?>
+			</p>
+			<?php lynbro_antispam_render_sct_import(); ?>
 			<?php lynbro_antispam_render_key_test_result(); ?>
 			<?php lynbro_antispam_render_challenge_settings( $options ); ?>
 			<?php lynbro_antispam_render_challenge_problems(); ?>
@@ -309,6 +324,7 @@ function lynbro_antispam_render_settings() {
 
 			<?php submit_button(); ?>
 		</form>
+		<?php lynbro_antispam_render_sct_import_form(); ?>
 
 		<?php
 		if ( function_exists( 'lynbro_render_tools_section' ) ) {
@@ -414,6 +430,31 @@ function lynbro_antispam_render_challenge_settings( $options ) {
 			</td>
 		</tr>
 		<tr>
+			<th scope="row"><label for="lynbro-as-challenge-size"><?php esc_html_e( 'Widget size', 'lynbro-antispam-guard' ); ?></label></th>
+			<td>
+				<select id="lynbro-as-challenge-size" name="<?php echo esc_attr( $name ); ?>[challenge_size]">
+					<option value="normal" <?php selected( $options['challenge_size'], 'normal' ); ?>><?php esc_html_e( 'Normal', 'lynbro-antispam-guard' ); ?></option>
+					<option value="compact" <?php selected( $options['challenge_size'], 'compact' ); ?>><?php esc_html_e( 'Compact', 'lynbro-antispam-guard' ); ?></option>
+					<option value="flexible" <?php selected( $options['challenge_size'], 'flexible' ); ?>><?php esc_html_e( 'Full width of the form (Turnstile)', 'lynbro-antispam-guard' ); ?></option>
+				</select>
+				<label for="lynbro-as-challenge-language" style="margin-left:1em"><?php esc_html_e( 'Language', 'lynbro-antispam-guard' ); ?></label>
+				<input type="text" id="lynbro-as-challenge-language" class="small-text code" maxlength="8"
+					name="<?php echo esc_attr( $name ); ?>[challenge_language]"
+					value="<?php echo esc_attr( (string) $options['challenge_language'] ); ?>" />
+				<p class="description"><?php esc_html_e( 'Language: "auto" follows the visitor\'s browser; or a code such as da, en or uk (Turnstile).', 'lynbro-antispam-guard' ); ?></p>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><label for="lynbro-as-challenge-load"><?php esc_html_e( 'Load the widget', 'lynbro-antispam-guard' ); ?></label></th>
+			<td>
+				<select id="lynbro-as-challenge-load" name="<?php echo esc_attr( $name ); ?>[challenge_load]">
+					<option value="lazy" <?php selected( $options['challenge_load'], 'lazy' ); ?>><?php esc_html_e( 'When the form is near the screen or used (faster pages)', 'lynbro-antispam-guard' ); ?></option>
+					<option value="page" <?php selected( $options['challenge_load'], 'page' ); ?>><?php esc_html_e( 'With every page', 'lynbro-antispam-guard' ); ?></option>
+				</select>
+				<p class="description"><?php esc_html_e( 'The provider\'s script is about 200 KB. Loaded when needed, it costs nothing on pages where nobody scrolls to the form; a form sent before the answer is ready waits a moment for it.', 'lynbro-antispam-guard' ); ?></p>
+			</td>
+		</tr>
+		<tr>
 			<th scope="row"><?php esc_html_e( 'Points', 'lynbro-antispam-guard' ); ?></th>
 			<td>
 				<?php
@@ -421,6 +462,15 @@ function lynbro_antispam_render_challenge_settings( $options ) {
 				lynbro_antispam_number( 'challenge_pass_pts', __( 'Passed challenge', 'lynbro-antispam-guard' ), -50, 0, __( 'points', 'lynbro-antispam-guard' ) );
 				?>
 				<p class="description"><?php esc_html_e( 'If the provider cannot be reached, or does not accept your keys, the visitor is not held responsible: the submission is scored on the local checks alone and the problem is listed below.', 'lynbro-antispam-guard' ); ?></p>
+			</td>
+		</tr>
+		<tr id="lynbro-as-signin">
+			<th scope="row"><?php esc_html_e( 'Sign-in forms', 'lynbro-antispam-guard' ); ?></th>
+			<td>
+				<?php lynbro_antispam_number( 'auth_challenge_points', __( 'Failed challenge on log in, registration and lost password', 'lynbro-antispam-guard' ), 0, 100, __( 'points', 'lynbro-antispam-guard' ) ); ?>
+				<p class="description"><?php esc_html_e( 'Nobody is locked out because a widget did not load: on these forms a missing answer counts like a missing form token, and a failed one counts the points above — below "Refuse at" by default, so it only refuses together with another sign such as a filled hidden field.', 'lynbro-antispam-guard' ); ?></p>
+				<p><strong><?php esc_html_e( 'Not checked after a correct password', 'lynbro-antispam-guard' ); ?></strong></p>
+				<?php lynbro_antispam_render_role_choices( $options ); ?>
 			</td>
 		</tr>
 		</tbody>
@@ -531,5 +581,120 @@ function lynbro_antispam_render_challenge_problems() {
 		<?php endforeach; ?>
 		</tbody>
 	</table>
+	<?php
+}
+
+/**
+ * Role check boxes for auth_skip_roles.
+ *
+ * @param array<string,mixed> $options Current settings.
+ * @return void
+ */
+function lynbro_antispam_render_role_choices( $options ) {
+	$names   = function_exists( 'wp_roles' ) ? wp_roles()->get_names() : array();
+	$chosen  = (array) $options['auth_skip_roles'];
+	$amelia  = array(
+		'wpamelia-provider' => __( 'Amelia employee', 'lynbro-antispam-guard' ),
+		'wpamelia-manager'  => __( 'Amelia manager', 'lynbro-antispam-guard' ),
+		'shop_manager'      => __( 'Shop manager (WooCommerce)', 'lynbro-antispam-guard' ),
+	);
+	$choices = array_merge( $amelia, $names );
+	if ( isset( $names['shop_manager'] ) ) {
+		$choices['shop_manager'] = $names['shop_manager'];
+	}
+	foreach ( $chosen as $role ) {
+		if ( ! isset( $choices[ $role ] ) ) {
+			$choices[ $role ] = $role;
+		}
+	}
+	unset( $choices['administrator'] );
+	printf( '<input type="hidden" name="%s[auth_skip_roles][]" value="" />', esc_attr( LYNBRO_ANTISPAM_OPTION ) );
+	echo '<p><label><input type="checkbox" checked disabled /> ' . esc_html__( 'Administrator (always)', 'lynbro-antispam-guard' ) . '</label></p>';
+	foreach ( $choices as $role => $label ) {
+		printf(
+			'<p><label><input type="checkbox" name="%1$s[auth_skip_roles][]" value="%2$s" %3$s /> %4$s</label></p>',
+			esc_attr( LYNBRO_ANTISPAM_OPTION ),
+			esc_attr( $role ),
+			checked( in_array( $role, $chosen, true ), true, false ),
+			esc_html( translate_user_role( $label ) )
+		);
+	}
+	echo '<p class="description">' . esc_html__( 'Their sign-in is never held or refused once the password is right; guessing passwords is a job for a login limiter. Amelia roles count only while Amelia is active.', 'lynbro-antispam-guard' ) . '</p>';
+}
+
+/**
+ * "Move from Simple Cloudflare Turnstile": mapping table and Apply button.
+ *
+ * @return void
+ */
+function lynbro_antispam_render_sct_import() {
+	$sct = lynbro_antispam_sct_read();
+	if ( ! lynbro_antispam_sct_found( $sct ) ) {
+		return;
+	}
+	$options = lynbro_antispam_options();
+	$active  = lynbro_antispam_sct_active();
+	$plan    = lynbro_antispam_sct_plan( $sct, $options );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag set by our own redirect after a nonce-checked import.
+	$done = isset( $_GET['lynbro_as_imported'] );
+	?>
+	<div id="lynbro-as-import" class="lynbro-as-import">
+		<h3><?php esc_html_e( 'Move from Simple Cloudflare Turnstile', 'lynbro-antispam-guard' ); ?></h3>
+		<?php if ( $done ) : ?>
+			<div class="notice notice-success inline"><p><?php esc_html_e( 'Imported. Click "Save and test keys" below to check the keys, sign in once in a private window, then deactivate Simple Cloudflare Turnstile.', 'lynbro-antispam-guard' ); ?></p></div>
+		<?php endif; ?>
+		<?php if ( $active && 'none' !== (string) $options['challenge'] ) : ?>
+			<div class="notice notice-warning inline"><p><?php esc_html_e( 'Simple Cloudflare Turnstile and this challenge are both active, so visitors get two widgets on the same form. Deactivate Simple Cloudflare Turnstile once you have checked the import.', 'lynbro-antispam-guard' ); ?></p></div>
+		<?php endif; ?>
+		<p class="description"><?php esc_html_e( 'Its keys, looks, places and allow lists, carried over as shown. Simple Cloudflare Turnstile itself is not changed.', 'lynbro-antispam-guard' ); ?></p>
+		<div class="lynbro-as-table-scroll">
+		<table class="widefat striped lynbro-as-import-map">
+			<thead><tr>
+				<th scope="col"><?php esc_html_e( 'Simple Cloudflare Turnstile', 'lynbro-antispam-guard' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Value', 'lynbro-antispam-guard' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Lynbro Anti-Spam', 'lynbro-antispam-guard' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Becomes', 'lynbro-antispam-guard' ); ?></th>
+			</tr></thead>
+			<tbody>
+			<?php foreach ( $plan['rows'] as $row ) : ?>
+				<tr>
+					<td><code><?php echo esc_html( $row['from'] ); ?></code></td>
+					<td><?php echo esc_html( $row['value'] ); ?></td>
+					<td><code><?php echo esc_html( $row['to'] ); ?></code></td>
+					<td><?php echo esc_html( $row['result'] ); ?></td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		</div>
+		<?php if ( $plan['notes'] ) : ?>
+			<ul class="lynbro-as-import-notes">
+				<?php foreach ( $plan['notes'] as $note ) : ?>
+					<li><?php echo esc_html( $note ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+		<p>
+			<button type="submit" class="button button-primary" form="lynbro-as-import-form"><?php esc_html_e( 'Apply import', 'lynbro-antispam-guard' ); ?></button>
+		</p>
+	</div>
+	<?php
+}
+
+/**
+ * The import form lives outside the settings form (forms cannot nest); the
+ * Apply button points to it with the form attribute.
+ *
+ * @return void
+ */
+function lynbro_antispam_render_sct_import_form() {
+	if ( ! lynbro_antispam_sct_found() ) {
+		return;
+	}
+	?>
+	<form id="lynbro-as-import-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="lynbro_antispam_sct_import" />
+		<?php wp_nonce_field( 'lynbro_antispam_sct_import' ); ?>
+	</form>
 	<?php
 }

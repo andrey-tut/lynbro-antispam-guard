@@ -52,6 +52,8 @@ function lynbro_antispam_render_dashboard() {
 			</div>
 		<?php endif; ?>
 
+		<?php lynbro_antispam_render_auth_spike_notice(); ?>
+
 		<div class="lynbro-as-stats">
 			<div class="lynbro-as-stat">
 				<span class="lynbro-as-stat-n"><?php echo esc_html( number_format_i18n( $totals['block'] ) ); ?></span>
@@ -105,6 +107,33 @@ function lynbro_antispam_render_dashboard() {
 			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=lynbro-antispam-log' ) ); ?>">
 				<?php esc_html_e( 'Open the log', 'lynbro-antispam-guard' ); ?>
 			</a>
+		</p>
+	</div>
+	<?php
+}
+
+/**
+ * Warning when the challenge widget is not answering on sign-in forms.
+ *
+ * @return void
+ */
+function lynbro_antispam_render_auth_spike_notice() {
+	$spike = lynbro_antispam_auth_spike();
+	if ( ! $spike ) {
+		return;
+	}
+	?>
+	<div class="notice notice-warning inline lynbro-as-health lynbro-as-auth-spike">
+		<p>
+			<?php
+			printf(
+				/* translators: 1: sign-ins without a widget answer, 2: sign-ins checked in the same hour, 3: provider name. */
+				esc_html__( '%3$s is not issuing answers on the sign-in page: %1$d of %2$d sign-ins in the last hour arrived without one. Nobody is locked out because of it, but the widget is not protecting the form — check the keys with "Save and test keys" and that the widget shows on wp-login.php.', 'lynbro-antispam-guard' ),
+				(int) $spike['missing'],
+				(int) $spike['seen'],
+				esc_html( lynbro_antispam_challenge_label( lynbro_antispam_challenge_provider() ) )
+			);
+			?>
 		</p>
 	</div>
 	<?php

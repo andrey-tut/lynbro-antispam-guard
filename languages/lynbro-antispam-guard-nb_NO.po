@@ -1,0 +1,2192 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the lynbro-antispam 0.1.0 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# AUTO-GENERATED AI DRAFT. Legal/consent wording should be reviewed by a native speaker / legal counsel before relying on it.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Lynbro Antispam Guard 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lynbro-antispam-guard\n"
+"POT-Creation-Date: 2026-11-21T07:51:31+00:00\n"
+"PO-Revision-Date: 2026-11-09 16:30+0100\n"
+"Last-Translator: Lynbro AI draft <noreply@lynbro.dk>\n"
+"Language-Team: Lynbro\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: lynbro-antispam-guard.php admin/dashboard.php:33 includes/privacy.php:52
+msgid "Lynbro Antispam Guard"
+msgstr "Lynbro Antispam Guard"
+
+#. Plugin URI of the plugin
+#: lynbro-antispam-guard.php
+msgid "https://plugins.lynbro.dk/lynbro-antispam-guard"
+msgstr "https://plugins.lynbro.dk/lynbro-antispam-guard"
+
+#. Description of the plugin
+#: lynbro-antispam-guard.php
+msgid ""
+"Stop comment, login and form spam with local checks that need no account and"
+" no external service — plus an optional challenge from Cloudflare Turnstile,"
+" Google reCAPTCHA v3 or hCaptcha on your own keys. Every blocked attempt is "
+"logged with the reason and can be released in one click."
+msgstr ""
+"Stopp kommentar-, innloggings- og skjemaspam med lokale kontroller som ikke "
+"krever konto eller ekstern tjeneste — pluss en valgfri utfordring fra "
+"Cloudflare Turnstile, Google reCAPTCHA v3 eller hCaptcha med dine egne "
+"nøkler. Hvert blokkert forsøk logges med årsaken og kan slippes fri med ett "
+"klikk."
+
+#. Author of the plugin
+#: lynbro-antispam-guard.php
+msgid "Lynbro"
+msgstr "Lynbro"
+
+#. Author URI of the plugin
+#: lynbro-antispam-guard.php
+msgid "https://lynbro.dk"
+msgstr "https://lynbro.dk"
+
+#: admin/dashboard.php:17 admin/log-page.php:228 admin/settings.php:107
+msgid "You do not have permission to view this page."
+msgstr "Du har ikke tillatelse til å vise denne siden."
+
+#: admin/dashboard.php:37
+msgid ""
+"Every check runs on this site. Nothing is sent anywhere unless you choose a "
+"challenge provider and enter your own keys."
+msgstr ""
+"Hver kontroll kjører på dette nettstedet. Ingenting sendes noe sted med "
+"mindre du velger en utfordringsleverandør og oppgir dine egne nøkler."
+
+#. translators: 1: submissions without a token, 2: submissions checked in the
+#. same day.
+#: admin/dashboard.php:46
+#, php-format
+msgid ""
+"%1$d of the %2$d submissions checked in the last day arrived without a form "
+"token. When it is nearly all of them, the token is not catching spam — the "
+"small script that fetches it cannot reach this site's REST API. Check that "
+"/wp-json/ is reachable to visitors, or switch the form-token check off "
+"below; the other checks carry on either way."
+msgstr ""
+"%1$d av de %2$d innsendingene som ble kontrollert det siste døgnet kom uten "
+"skjema-token. Når det gjelder nesten alle, fanger tokenet ikke opp spam — "
+"det lille skriptet som henter det, får ikke kontakt med dette nettstedets "
+"REST API. Sjekk at /wp-json/ er tilgjengelig for besøkende, eller slå av "
+"kontrollen for skjema-token nedenfor; de andre kontrollene fortsetter "
+"uansett."
+
+#: admin/dashboard.php:60
+msgid "Refused, last 30 days"
+msgstr "Avvist, siste 30 dager"
+
+#: admin/dashboard.php:64
+msgid "Held for review"
+msgstr "Holdt tilbake for gjennomgang"
+
+#: admin/dashboard.php:68
+msgid "Submissions checked"
+msgstr "Innsendinger sjekket"
+
+#: admin/dashboard.php:72
+msgid "Last 14 days"
+msgstr "Siste 14 dager"
+
+#: admin/dashboard.php:81
+msgid "What is catching them"
+msgstr "Hva som fanger dem"
+
+#: admin/dashboard.php:83
+msgid ""
+"Nothing has been stopped yet. That is a good sign — or the guard has only "
+"just been switched on."
+msgstr ""
+"Ingenting har blitt stoppet ennå. Det er et godt tegn — eller vakten er "
+"nettopp slått på."
+
+#: admin/dashboard.php:88
+msgid "Check"
+msgstr "Sjekk"
+
+#: admin/dashboard.php:89
+msgid "Times it fired"
+msgstr "Antall ganger den ble utløst"
+
+#: admin/dashboard.php:105 admin/menu.php:75
+msgid "Settings"
+msgstr "Innstillinger"
+
+#: admin/dashboard.php:108
+msgid "Open the log"
+msgstr "Åpne loggen"
+
+#. translators: 1: sign-ins without a widget answer, 2: sign-ins checked in
+#. the same hour, 3: provider name.
+#: admin/dashboard.php:131
+#, php-format
+msgid ""
+"%3$s is not issuing answers on the sign-in page: %1$d of %2$d sign-ins in "
+"the last hour arrived without one. Nobody is locked out because of it, but "
+"the widget is not protecting the form — check the keys with \"Save and test "
+"keys\" and that the widget shows on wp-login.php."
+msgstr ""
+"%3$s gir ikke svar på innloggingssiden: %1$d av %2$d innlogginger den siste "
+"timen kom uten svar. Ingen blir utestengt av den grunn, men widgeten "
+"beskytter ikke skjemaet – kontroller nøklene med «Lagre og test nøkler» og "
+"at widgeten vises på wp-login.php."
+
+#. translators: 1: site name, 2: sender name or address.
+#: admin/log-page.php:93
+#, php-format
+msgid "[%1$s] Held message from %2$s"
+msgstr "[%1$s] Holdt melding fra %2$s"
+
+#. translators: %s: date and time the message arrived.
+#: admin/log-page.php:98
+#, php-format
+msgid ""
+"This message was held by Lynbro Antispam Guard on %s, so the form did not "
+"send it to you. You asked for it from the Anti-Spam log."
+msgstr ""
+"Denne meldingen ble holdt tilbake av Lynbro Antispam Guard på %s, så "
+"skjemaet sendte den ikke til deg. Du ba om den fra antispamloggen."
+
+#. translators: %s: sender name and address.
+#: admin/log-page.php:101
+#, php-format
+msgid "From: %s"
+msgstr "Fra: %s"
+
+#. translators: %s: form plugin and form id.
+#: admin/log-page.php:103
+#, php-format
+msgid "Form: %s"
+msgstr "Skjema: %s"
+
+#: admin/log-page.php:250
+msgid "Put back, and the sender was added to your allow list."
+msgstr "Satt tilbake, og avsenderen ble lagt til i tillatelseslisten din."
+
+#: admin/log-page.php:251
+msgid "Entry deleted."
+msgstr "Oppføringen ble slettet."
+
+#: admin/log-page.php:252
+msgid "The log is empty."
+msgstr "Loggen er tom."
+
+#: admin/log-page.php:253
+msgid "Sent to your own e-mail address. Answering it replies to the sender."
+msgstr ""
+"Sendt til din egen e-postadresse. Svarer du på den, går svaret til "
+"avsenderen."
+
+#: admin/log-page.php:254
+msgid "The message could not be sent. Check that this site can send e-mail."
+msgstr ""
+"Meldingen kunne ikke sendes. Kontroller at dette nettstedet kan sende "
+"e-post."
+
+#: admin/log-page.php:262 admin/log-page.php:297 admin/menu.php:56
+#: admin/menu.php:57 includes/privacy.php:64 includes/privacy.php:79
+#: includes/privacy.php:139
+msgid "Anti-Spam log"
+msgstr "Anti-Spam-logg"
+
+#: admin/log-page.php:271
+msgid "Show which verdicts"
+msgstr "Vis hvilke vurderinger"
+
+#: admin/log-page.php:273
+msgid "Stopped (refused and held)"
+msgstr "Stoppet (avvist og holdt tilbake)"
+
+#: admin/log-page.php:274
+msgid "Every verdict"
+msgstr "Hver avgjørelse"
+
+#: admin/log-page.php:275 admin/log-page.php:334 includes/privacy.php:97
+msgid "Refused"
+msgstr "Avvist"
+
+#: admin/log-page.php:276 admin/log-page.php:335 includes/privacy.php:98
+msgid "Held"
+msgstr "Holdt tilbake"
+
+#: admin/log-page.php:277 admin/log-page.php:336 includes/privacy.php:99
+msgid "Passed"
+msgstr "Godkjent"
+
+#: admin/log-page.php:279
+msgid "Search the log"
+msgstr "Søk i loggen"
+
+#: admin/log-page.php:281
+msgid "e-mail, name, address or text"
+msgstr "e-post, navn, adresse eller tekst"
+
+#: admin/log-page.php:282
+msgid "Filter"
+msgstr "Filter"
+
+#: admin/log-page.php:284
+msgid "Download CSV"
+msgstr "Last ned CSV"
+
+#: admin/log-page.php:288
+msgid "Delete every entry in the log?"
+msgstr "Slette hver oppføring i loggen?"
+
+#: admin/log-page.php:289
+msgid "Empty the log"
+msgstr "Tøm loggen"
+
+#: admin/log-page.php:294
+msgid ""
+"A held comment waits under Comments → Pending. A held contact-form message "
+"was not sent to you by the form — open it here, then send it to your own "
+"inbox or reply to the sender."
+msgstr ""
+"En holdt kommentar venter under Kommentarer → Venter. En holdt "
+"kontaktformularmelding ble ikke sendt til deg av skjemaet — åpne den her, og"
+" send den deretter til innboksen din eller svar avsenderen."
+
+#: admin/log-page.php:301 admin/settings.php:562
+msgid "When"
+msgstr "Når"
+
+#: admin/log-page.php:302 includes/privacy.php:109
+msgid "Where from"
+msgstr "Hvorfra"
+
+#: admin/log-page.php:303
+msgid "Sender"
+msgstr "Avsender"
+
+#: admin/log-page.php:304 includes/privacy.php:129
+msgid "Verdict"
+msgstr "Avgjørelse"
+
+#: admin/log-page.php:305 includes/privacy.php:133
+msgid "Why"
+msgstr "Hvorfor"
+
+#: admin/log-page.php:306
+msgid "Actions"
+msgstr "Handlinger"
+
+#. translators: %s: the search term.
+#: admin/log-page.php:316
+#, php-format
+msgid "Nothing in the log matches “%s”."
+msgstr "Ingenting i loggen samsvarer med “%s”."
+
+#: admin/log-page.php:320
+msgid "Nothing has passed through the guard yet."
+msgstr "Ingenting har passert gjennom vakten ennå."
+
+#: admin/log-page.php:322
+msgid "The log is empty. It fills up as submissions arrive."
+msgstr ""
+"Loggen er tom. Den fylles opp etter hvert som innsendinger kommer inn."
+
+#: admin/log-page.php:324
+msgid ""
+"Nothing has been stopped. Switch the filter to \"Every verdict\" to see what"
+" passed."
+msgstr ""
+"Ingenting har blitt stoppet. Bytt filteret til \"Alle avgjørelser\" for å se"
+" hva som ble godkjent."
+
+#. translators: %d: spam points scored.
+#: admin/log-page.php:368
+#, php-format
+msgid "%d point"
+msgid_plural "%d points"
+msgstr[0] "%d poeng"
+msgstr[1] "%d poeng"
+
+#: admin/log-page.php:374
+msgid "put back"
+msgstr "satt tilbake"
+
+#: admin/log-page.php:404 includes/privacy.php:125
+msgid "What was sent"
+msgstr "Hva som ble sendt"
+
+#: admin/log-page.php:412
+msgid "Not spam"
+msgstr "Ikke spam"
+
+#: admin/log-page.php:417
+msgid "Send to my inbox"
+msgstr "Send til innboksen min"
+
+#: admin/log-page.php:422
+msgid "Reply by e-mail"
+msgstr "Svar på e-post"
+
+#: admin/log-page.php:426
+msgid "Delete"
+msgstr "Slett"
+
+#. translators: %s: number of held form messages.
+#: admin/menu.php:28
+#, php-format
+msgid "%s held form message to look at"
+msgid_plural "%s held form messages to look at"
+msgstr[0] "%s holdt skjemamelding å se på"
+msgstr[1] "%s holdte skjemameldinger å se på"
+
+#: admin/menu.php:37 admin/menu.php:38
+#: includes/lynbro-core/lynbro-core.php:511
+msgid "Anti-Spam"
+msgstr "Anti-Spam"
+
+#: admin/menu.php:46 admin/menu.php:47 admin/settings.php:112
+msgid "Anti-Spam settings"
+msgstr "Anti-Spam-innstillinger"
+
+#: admin/menu.php:74
+msgid "Overview"
+msgstr "Oversikt"
+
+#: admin/menu.php:76 admin/settings.php:317
+msgid "Log"
+msgstr "Logg"
+
+#: admin/menu.php:93
+msgid ""
+"Anti-Spam is switched off in <code>wp-config.php</code> "
+"(<code>LYNBRO_ANTISPAM_DISABLE</code>). Nothing is guarded and nothing is "
+"logged until that line is removed."
+msgstr ""
+"Anti-Spam er slått av i <code>wp-config.php</code> "
+"(<code>LYNBRO_ANTISPAM_DISABLE</code>). Ingenting beskyttes og ingenting "
+"logges før den linjen fjernes."
+
+#: admin/settings.php:123
+msgid "Settings saved."
+msgstr "Innstillingene er lagret."
+
+#: admin/settings.php:132
+msgid "How strict"
+msgstr "Hvor strengt"
+
+#: admin/settings.php:134
+msgid ""
+"Each check that fires adds points. Reach the first number and the submission"
+" is held for you to look at; reach the second and it is refused outright."
+msgstr ""
+"Hver kontroll som slår ut, legger til poeng. Nå det første tallet, holdes "
+"innsendingen for gjennomgang; nå det andre, avvises den direkte."
+
+#: admin/settings.php:137
+msgid "Hold for review at"
+msgstr "Hold for gjennomgang ved"
+
+#: admin/settings.php:137 admin/settings.php:138 admin/settings.php:158
+#: admin/settings.php:461 admin/settings.php:462 admin/settings.php:470
+msgid "points"
+msgstr "poeng"
+
+#: admin/settings.php:138
+msgid "Refuse at"
+msgstr "Avvis ved"
+
+#: admin/settings.php:141
+msgid "Message shown when a submission is refused"
+msgstr "Melding som vises når en innsending avvises"
+
+#: admin/settings.php:148
+msgid "Where to guard"
+msgstr "Hvor det skal beskyttes"
+
+#: admin/settings.php:150
+msgid "Comments"
+msgstr "Kommentarer"
+
+#: admin/settings.php:151
+msgid "Log in"
+msgstr "Logg inn"
+
+#: admin/settings.php:152
+msgid "Registration"
+msgstr "Registrering"
+
+#: admin/settings.php:153
+msgid "Lost password"
+msgstr "Glemt passord"
+
+#: admin/settings.php:154
+msgid "Contact forms"
+msgstr "Kontaktskjemaer"
+
+#: admin/settings.php:154
+msgid ""
+"Contact Form 7, WPForms, Forminator, Fluent Forms, Formidable Forms, Ninja "
+"Forms and Elementor forms, when they are installed."
+msgstr ""
+"Contact Form 7, WPForms, Forminator, Fluent Forms, Formidable Forms, Ninja "
+"Forms og Elementor-skjemaer, når de er installert."
+
+#: admin/settings.php:155
+msgid "WooCommerce account forms"
+msgstr "WooCommerce-kontoskjemaer"
+
+#: admin/settings.php:155
+msgid ""
+"Registration, log in and lost password. Checkout is never guarded — a paying"
+" customer must never be turned away."
+msgstr ""
+"Registrering, logg inn og glemt passord. Kassen beskyttes aldri — en "
+"betalende kunde må aldri avvises."
+
+#: admin/settings.php:156
+msgid "Skip visitors who are signed in"
+msgstr "Hopp over besøkende som er logget inn"
+
+#: admin/settings.php:157
+msgid "Give credit to commenters you have approved before"
+msgstr "Gi kreditt til kommentatorer du har godkjent før"
+
+#: admin/settings.php:157
+msgid ""
+"A comment from an e-mail address that already has an approved comment here "
+"starts with the points below taken off. It is credit, not a free pass: a "
+"filled-in hidden field still holds the comment."
+msgstr ""
+"En kommentar fra en e-postadresse som allerede har en godkjent kommentar "
+"her, starter med poengene trukket fra nedenfor. Det er kreditt, ikke et "
+"fripass: et utfylt skjult felt holder fortsatt kommentaren tilbake."
+
+#: admin/settings.php:158
+msgid "Credit"
+msgstr "Tillit"
+
+#: admin/settings.php:161
+msgid "Checks"
+msgstr "Kontroller"
+
+#: admin/settings.php:165
+msgid "Hidden field"
+msgstr "Skjult felt"
+
+#: admin/settings.php:168
+msgid "Catch anything that fills in a field real visitors cannot see"
+msgstr "Fang opp alt som fyller inn et felt ekte besøkende ikke kan se"
+
+#: admin/settings.php:169 admin/settings.php:178 admin/settings.php:188
+#: admin/settings.php:217 admin/settings.php:226 admin/settings.php:244
+#: admin/settings.php:253 admin/settings.php:264 admin/settings.php:273
+#: admin/settings.php:458
+msgid "Points"
+msgstr "Poeng"
+
+#: admin/settings.php:174
+msgid "Form token"
+msgstr "Skjema-token"
+
+#: admin/settings.php:177
+msgid "Require the signed token our script fetches when the page loads"
+msgstr "Krev den signerte tokenen skriptet vårt henter når siden lastes"
+
+#: admin/settings.php:183
+msgid "Speed"
+msgstr "Hastighet"
+
+#: admin/settings.php:186
+msgid "Flag forms sent faster than a person could fill them"
+msgstr ""
+"Merk skjemaer som sendes inn raskere enn et menneske kunne fylt dem ut"
+
+#: admin/settings.php:187
+msgid "Minimum"
+msgstr "Minimum"
+
+#: admin/settings.php:187
+msgid "seconds"
+msgstr "sekunder"
+
+#: admin/settings.php:193 includes/lynbro-core/lynbro-core.php:559
+msgid "Links"
+msgstr "Lenker"
+
+#: admin/settings.php:196
+msgid "Flag submissions stuffed with links"
+msgstr "Merk innsendinger fulle av lenker"
+
+#: admin/settings.php:197
+msgid "Allowed links"
+msgstr "Tillatte lenker"
+
+#: admin/settings.php:198
+msgid "Points per extra link"
+msgstr "Poeng per ekstra lenke"
+
+#: admin/settings.php:203 includes/stats.php:177
+msgid "Blocked words"
+msgstr "Blokkerte ord"
+
+#: admin/settings.php:206
+msgid "Flag submissions containing words you list"
+msgstr "Merk innsendinger som inneholder ord du lister opp"
+
+#: admin/settings.php:207
+msgid "Points per word"
+msgstr "Poeng per ord"
+
+#: admin/settings.php:208
+msgid "Words"
+msgstr "Ord"
+
+#: admin/settings.php:208
+msgid ""
+"One per line. Plain words and phrases — matched anywhere in the text, "
+"ignoring case."
+msgstr ""
+"Ett per linje. Vanlige ord og uttrykk — samsvarer hvor som helst i teksten, "
+"uten hensyn til store og små bokstaver."
+
+#: admin/settings.php:213 includes/stats.php:178
+msgid "Throwaway e-mail"
+msgstr "Engangs-e-post"
+
+#: admin/settings.php:216
+msgid "Flag addresses on known throwaway domains"
+msgstr "Merk adresser på kjente engangsdomener"
+
+#: admin/settings.php:216
+msgid "The list ships with the plugin and is checked on your own server."
+msgstr "Listen følger med pluginet og sjekkes på din egen server."
+
+#: admin/settings.php:222
+msgid "Markup"
+msgstr "Markup"
+
+#: admin/settings.php:225
+msgid "Flag script or embed markup inside plain text fields"
+msgstr "Flagg skript- eller embed-markup i vanlige tekstfelt"
+
+#: admin/settings.php:231
+msgid "Alphabet"
+msgstr "Alfabet"
+
+#: admin/settings.php:233
+msgid "Flag writing in an alphabet you never expect"
+msgstr "Flagg skriving med et alfabet du aldri forventer"
+
+#: admin/settings.php:233
+msgid ""
+"Useful for a single-market site. Leave this off if you hear from customers "
+"in several languages."
+msgstr ""
+"Nyttig for et nettsted for ett marked. La dette være av hvis du får "
+"henvendelser fra kunder på flere språk."
+
+#: admin/settings.php:236
+msgid "Alphabets you do expect"
+msgstr "Alfabeter du forventer"
+
+#: admin/settings.php:238
+msgid "Latin only"
+msgstr "Kun latin"
+
+#: admin/settings.php:239
+msgid "Latin and Cyrillic"
+msgstr "Latin og kyrillisk"
+
+#: admin/settings.php:240
+msgid "Any"
+msgstr "Alle"
+
+#: admin/settings.php:248
+msgid "Repeats"
+msgstr "Gjentas"
+
+#: admin/settings.php:251
+msgid "Flag the same text arriving over and over"
+msgstr "Marker samme tekst som kommer igjen og igjen"
+
+#: admin/settings.php:251
+msgid ""
+"Counted from the third identical message. Someone who presses send twice "
+"because nothing confirmed the first one is never stopped for it."
+msgstr ""
+"Telles fra den tredje identiske meldingen. Noen som trykker send to ganger "
+"fordi ingenting bekreftet den første, blir aldri stoppet for det."
+
+#: admin/settings.php:252 admin/settings.php:263
+msgid "Within"
+msgstr "Innen"
+
+#: admin/settings.php:252 admin/settings.php:263
+msgid "minutes"
+msgstr "minutter"
+
+#: admin/settings.php:258
+msgid "Volume"
+msgstr "Volum"
+
+#: admin/settings.php:261
+msgid "Flag many submissions from one address"
+msgstr "Flagg mange innsendinger fra én adresse"
+
+#: admin/settings.php:262
+msgid "More than"
+msgstr "Mer enn"
+
+#: admin/settings.php:262
+msgid "submissions"
+msgstr "innsendinger"
+
+#: admin/settings.php:269
+msgid "Browser"
+msgstr "Nettleser"
+
+#: admin/settings.php:272
+msgid "Flag requests that send no browser identification"
+msgstr "Flagg forespørsler som ikke sender nettleseridentifikasjon"
+
+#: admin/settings.php:280
+msgid "Lists"
+msgstr "Lister"
+
+#: admin/settings.php:284
+msgid "Always allow"
+msgstr "Tillat alltid"
+
+#: admin/settings.php:285
+msgid ""
+"One per line: an e-mail address, a whole domain written as @example.com, an "
+"IP address or a CIDR range. A match ends the checks immediately."
+msgstr ""
+"Én per linje: en e-postadresse, et helt domene skrevet som @example.com, en "
+"IP-adresse eller et CIDR-område. Et treff avslutter kontrollene umiddelbart."
+
+#: admin/settings.php:289
+msgid "Always refuse"
+msgstr "Avvis alltid"
+
+#: admin/settings.php:290
+msgid ""
+"Same format. A match refuses the submission whatever the other checks say."
+msgstr ""
+"Samme format. Et treff avviser innsendingen uansett hva de andre kontrollene"
+" sier."
+
+#: admin/settings.php:294
+msgid "Skip the challenge for these browsers"
+msgstr "Hopp over utfordringen for disse nettleserne"
+
+#: admin/settings.php:295
+msgid ""
+"One per line: part of a user agent, for example an uptime monitor. Only the "
+"challenge is skipped; the hidden field and the other checks still apply."
+msgstr ""
+"Én per linje: en del av en brukeragent, for eksempel en overvåkingstjeneste."
+" Bare utfordringen hoppes over; det skjulte feltet og de andre kontrollene "
+"gjelder fortsatt."
+
+#: admin/settings.php:299 admin/settings.php:367
+msgid "Challenge provider"
+msgstr "Utfordringsleverandør"
+
+#: admin/settings.php:301
+msgid ""
+"Optional. Off by default and never required — the checks above work on their"
+" own. Choose one provider and enter the keys from your own account with it. "
+"The visitor's browser then talks to that provider directly, and your server "
+"asks it whether the challenge was passed."
+msgstr ""
+"Valgfritt. Av som standard og aldri påkrevd — kontrollene ovenfor fungerer "
+"på egen hånd. Velg én leverandør og legg inn nøklene fra din egen konto hos "
+"den. Besøkerens nettleser snakker da direkte med den leverandøren, og "
+"serveren din spør den om utfordringen ble bestått."
+
+#. translators: %s: the PHP line to put in wp-config.php
+#: admin/settings.php:307
+#, php-format
+msgid ""
+"Locked out of wp-admin? Add %s to wp-config.php: nothing is checked until "
+"you remove it again."
+msgstr ""
+"Utestengt fra wp-admin? Legg til %s i wp-config.php: ingenting kontrolleres "
+"før du fjerner det igjen."
+
+#: admin/settings.php:319
+msgid "Keep a log of checked submissions"
+msgstr "Før logg over kontrollerte innsendinger"
+
+#: admin/settings.php:319
+msgid ""
+"The log is what lets you see why something was stopped, and put it back if "
+"the guard got it wrong."
+msgstr ""
+"Loggen lar deg se hvorfor noe ble stoppet, og sette det tilbake hvis "
+"beskyttelsen tok feil."
+
+#: admin/settings.php:320
+msgid "Also record the reasons for submissions that passed"
+msgstr "Registrer også årsakene til innsendinger som ble godkjent"
+
+#: admin/settings.php:321
+msgid "Store the sender's IP address"
+msgstr "Lagre avsenderens IP-adresse"
+
+#: admin/settings.php:321
+msgid ""
+"Needed for the volume check and for allow-listing by address. Switch it off "
+"to keep less personal data."
+msgstr ""
+"Behøves for volumkontrollen og for tillatelse etter adresse. Slå det av for "
+"å lagre færre personopplysninger."
+
+#: admin/settings.php:322
+msgid "Delete log entries after"
+msgstr "Slett loggoppføringer etter"
+
+#: admin/settings.php:322
+msgid "days"
+msgstr "dager"
+
+#: admin/settings.php:349
+msgid "None — local checks only"
+msgstr "Ingen — bare lokale kontroller"
+
+#: admin/settings.php:350
+msgid "Nothing is loaded from outside and nothing is sent anywhere."
+msgstr "Ingenting lastes inn utenfra og ingenting sendes noe sted."
+
+#: admin/settings.php:354
+msgid ""
+"Usually invisible; shows a small check box only when Cloudflare is unsure. "
+"Keys: Cloudflare dashboard → Turnstile."
+msgstr ""
+"Vanligvis usynlig; viser bare en liten avkrysningsboks når Cloudflare er "
+"usikker. Nøkler: Cloudflare-dashbord → Turnstile."
+
+#: admin/settings.php:358
+msgid ""
+"No widget: Google scores each visit from 0.0 (bot) to 1.0 (person) in the "
+"background. Use v3 keys from the reCAPTCHA admin console — v2 keys do not "
+"work here."
+msgstr ""
+"Ingen widget: Google gir hver besøk et poeng fra 0,0 (bot) til 1,0 (person) "
+"i bakgrunnen. Bruk v3-nøkler fra reCAPTCHA-administrasjonskonsollen — "
+"v2-nøkler fungerer ikke her."
+
+#: admin/settings.php:362
+msgid ""
+"Shows a check box; some visitors get a picture puzzle. Keys: hCaptcha "
+"dashboard → Sites, and your account secret."
+msgstr ""
+"Viser en avkrysningsboks; noen besøkende får et bildepuslespill. Nøkler: "
+"hCaptcha-dashbord → Sites, og kontoens hemmelige nøkkel."
+
+#: admin/settings.php:381
+msgid "Site key"
+msgstr "Nøkkelen for nettstedet"
+
+#: admin/settings.php:387
+msgid "Secret key"
+msgstr "Hemmelig nøkkel"
+
+#: admin/settings.php:394
+msgid "Score threshold"
+msgstr "Poengterskel"
+
+#: admin/settings.php:399
+msgid ""
+"A visit scored below this counts as a failed challenge. 0.5 is Google's own "
+"suggestion; lower it if real visitors get stopped."
+msgstr ""
+"Et besøk med poeng under dette regnes som en mislykket utfordring. 0,5 er "
+"Googles eget forslag; senk den hvis ekte besøkende stoppes."
+
+#: admin/settings.php:403
+msgid "Action name"
+msgstr "Handlingsnavn"
+
+#: admin/settings.php:408
+msgid ""
+"Shown in the reCAPTCHA admin console next to the scores. Letters, digits, "
+"slashes and underscores."
+msgstr ""
+"Vist i reCAPTCHA-administrasjonskonsollen ved siden av poengene. Bokstaver, "
+"tall, skråstreker og understreker."
+
+#: admin/settings.php:422
+msgid "Appearance"
+msgstr "Utseende"
+
+#: admin/settings.php:425
+msgid "Match the visitor's theme"
+msgstr "Tilpass besøkendes tema"
+
+#: admin/settings.php:426
+msgid "Light"
+msgstr "Lys"
+
+#: admin/settings.php:427
+msgid "Dark"
+msgstr "Mørk"
+
+#: admin/settings.php:429
+msgid "Turnstile and hCaptcha. reCAPTCHA v3 shows no widget."
+msgstr "Turnstile og hCaptcha. reCAPTCHA v3 viser ingen widget."
+
+#: admin/settings.php:433
+msgid "Widget size"
+msgstr "Widgetstørrelse"
+
+#: admin/settings.php:436
+msgid "Normal"
+msgstr "Normal"
+
+#: admin/settings.php:437
+msgid "Compact"
+msgstr "Kompakt"
+
+#: admin/settings.php:438
+msgid "Full width of the form (Turnstile)"
+msgstr "Full bredde på skjemaet (Turnstile)"
+
+#: admin/settings.php:440
+msgid "Language"
+msgstr "Språk"
+
+#: admin/settings.php:444
+msgid ""
+"Language: \"auto\" follows the visitor's browser; or a code such as da, en "
+"or uk (Turnstile)."
+msgstr ""
+"Språk: «auto» følger den besøkendes nettleser. Du kan også angi en kode som "
+"da, en eller uk (Turnstile)."
+
+#: admin/settings.php:448
+msgid "Load the widget"
+msgstr "Last inn widgeten"
+
+#: admin/settings.php:451
+msgid "When the form is near the screen or used (faster pages)"
+msgstr "Når skjemaet er nær skjermen eller tas i bruk (raskere sider)"
+
+#: admin/settings.php:452
+msgid "With every page"
+msgstr "Med hver side"
+
+#: admin/settings.php:454
+msgid ""
+"The provider's script is about 200 KB. Loaded when needed, it costs nothing "
+"on pages where nobody scrolls to the form; a form sent before the answer is "
+"ready waits a moment for it."
+msgstr ""
+"Leverandørens skript er omtrent 200 KB. Lastet inn ved behov koster det "
+"ingenting på sider der ingen blar ned til skjemaet; et skjema som sendes før"
+" svaret er klart, venter et øyeblikk på det."
+
+#: admin/settings.php:461
+msgid "Failed challenge"
+msgstr "Mislykket utfordring"
+
+#: admin/settings.php:462
+msgid "Passed challenge"
+msgstr "Bestått utfordring"
+
+#: admin/settings.php:464
+msgid ""
+"If the provider cannot be reached, or does not accept your keys, the visitor"
+" is not held responsible: the submission is scored on the local checks alone"
+" and the problem is listed below."
+msgstr ""
+"Hvis leverandøren ikke kan nås, eller ikke godtar nøklene dine, holdes ikke "
+"besøkeren ansvarlig: innsendingen vurderes kun etter de lokale kontrollene, "
+"og problemet listes nedenfor."
+
+#: admin/settings.php:468
+msgid "Sign-in forms"
+msgstr "Innloggingsskjemaer"
+
+#: admin/settings.php:470
+msgid "Failed challenge on log in, registration and lost password"
+msgstr "Mislykket utfordring ved innlogging, registrering og glemt passord"
+
+#: admin/settings.php:471
+msgid ""
+"Nobody is locked out because a widget did not load: on these forms a missing"
+" answer counts like a missing form token, and a failed one counts the points"
+" above — below \"Refuse at\" by default, so it only refuses together with "
+"another sign such as a filled hidden field."
+msgstr ""
+"Ingen blir utestengt fordi en widget ikke lastet inn: På disse skjemaene "
+"teller manglende svar som et manglende skjematoken, og et mislykket svar gir"
+" poengene ovenfor – som standard under «Avvis ved». Derfor fører det bare "
+"til avvisning sammen med et annet tegn, for eksempel et utfylt skjult felt."
+
+#: admin/settings.php:472
+msgid "Not checked after a correct password"
+msgstr "Kontrolleres ikke etter riktig passord"
+
+#: admin/settings.php:479
+msgid "Save and test keys"
+msgstr "Lagre og test nøkler"
+
+#: admin/settings.php:480
+msgid ""
+"Saves the settings and asks the selected provider whether it accepts the "
+"secret key."
+msgstr ""
+"Lagrer innstillingene og spør den valgte leverandøren om den godtar den "
+"hemmelige nøkkelen."
+
+#: admin/settings.php:507
+msgid "Choose a challenge provider first, then test its keys."
+msgstr "Velg først en utfordringsleverandør, og test deretter nøklene."
+
+#: admin/settings.php:530
+msgid "Service reached; secret key not confirmed yet."
+msgstr "Tjenesten ble nådd; hemmelig nøkkel ikke bekreftet ennå."
+
+#: admin/settings.php:533
+msgid "Keys work."
+msgstr "Nøklene fungerer."
+
+#: admin/settings.php:536
+msgid "Keys do not work."
+msgstr "Nøklene fungerer ikke."
+
+#: admin/settings.php:557
+msgid "Recent provider problems"
+msgstr "Nylige problemer hos leverandøren"
+
+#: admin/settings.php:558
+msgid "These submissions were scored on the local checks only."
+msgstr "Disse innsendingene ble kun vurdert basert på de lokale sjekkene."
+
+#: admin/settings.php:563
+msgid "Provider"
+msgstr "Tilbyder"
+
+#: admin/settings.php:564
+msgid "What happened"
+msgstr "Hva skjedde"
+
+#: admin/settings.php:565
+msgid "Times"
+msgstr "Antall ganger"
+
+#: admin/settings.php:597
+msgid "Amelia employee"
+msgstr "Amelia-ansatt"
+
+#: admin/settings.php:598
+msgid "Amelia manager"
+msgstr "Amelia-administrator"
+
+#: admin/settings.php:599
+msgid "Shop manager (WooCommerce)"
+msgstr "Butikksjef (WooCommerce)"
+
+#: admin/settings.php:612
+msgid "Administrator (always)"
+msgstr "Administrator (alltid)"
+
+#: admin/settings.php:622
+msgid ""
+"Their sign-in is never held or refused once the password is right; guessing "
+"passwords is a job for a login limiter. Amelia roles count only while Amelia"
+" is active."
+msgstr ""
+"Innloggingen deres blir aldri satt på vent eller avvist når passordet er "
+"riktig. Begrensning av innlogginger håndterer passordgjetting. Amelia-roller"
+" gjelder bare når Amelia er aktiv."
+
+#: admin/settings.php:642
+msgid "Move from Simple Cloudflare Turnstile"
+msgstr "Bytt fra Simple Cloudflare Turnstile"
+
+#: admin/settings.php:644
+msgid ""
+"Imported. Click \"Save and test keys\" below to check the keys, sign in once"
+" in a private window, then deactivate Simple Cloudflare Turnstile."
+msgstr ""
+"Importert. Klikk på «Lagre og test nøkler» nedenfor for å kontrollere "
+"nøklene, logg inn én gang i et privat vindu, og deaktiver deretter Simple "
+"Cloudflare Turnstile."
+
+#: admin/settings.php:647
+msgid ""
+"Simple Cloudflare Turnstile and this challenge are both active, so visitors "
+"get two widgets on the same form. Deactivate Simple Cloudflare Turnstile "
+"once you have checked the import."
+msgstr ""
+"Simple Cloudflare Turnstile og denne utfordringen er begge aktive, så "
+"besøkende får to widgeter på samme skjema. Deaktiver Simple Cloudflare "
+"Turnstile når du har kontrollert importen."
+
+#: admin/settings.php:649
+msgid ""
+"Its keys, looks, places and allow lists, carried over as shown. Simple "
+"Cloudflare Turnstile itself is not changed."
+msgstr ""
+"Nøklene, utseendet, plasseringene og tillatelseslistene er overført som "
+"vist. Simple Cloudflare Turnstile er ikke endret."
+
+#: admin/settings.php:653
+msgid "Simple Cloudflare Turnstile"
+msgstr "Simple Cloudflare Turnstile"
+
+#: admin/settings.php:654
+msgid "Value"
+msgstr "Verdi"
+
+#: admin/settings.php:655
+msgid "Lynbro Anti-Spam"
+msgstr "Lynbro Anti-Spam"
+
+#: admin/settings.php:656
+msgid "Becomes"
+msgstr "Blir til"
+
+#: admin/settings.php:678
+msgid "Apply import"
+msgstr "Bruk import"
+
+#. translators: %d: HTTP status code.
+#: includes/challenge.php:203
+#, php-format
+msgid "HTTP status %d"
+msgstr "HTTP-status %d"
+
+#. translators: %d: HTTP status code.
+#: includes/challenge.php:208
+#, php-format
+msgid "Unreadable answer, HTTP status %d"
+msgstr "Uleselig svar, HTTP-status %d"
+
+#: includes/challenge.php:291
+msgid "The secret key is empty."
+msgstr "Den hemmelige nøkkelen er tom."
+
+#: includes/challenge.php:294
+msgid ""
+"The secret key is wrong: the provider does not recognise it. Copy it again "
+"from the provider's dashboard."
+msgstr ""
+"Den hemmelige nøkkelen er feil: tilbyderen gjenkjenner den ikke. Kopier den "
+"på nytt fra tilbyderens kontrollpanel."
+
+#: includes/challenge.php:298
+msgid ""
+"The site key and the secret key do not belong together. Check that both come"
+" from the same site in the provider's dashboard."
+msgstr ""
+"Nettstedsnøkkelen og den hemmelige nøkkelen hører ikke sammen. Kontroller at"
+" begge kommer fra samme nettsted i tilbyderens kontrollpanel."
+
+#: includes/challenge.php:300
+msgid ""
+"No challenge answer arrived with the submission. The widget did not run in "
+"the visitor's browser."
+msgstr ""
+"Det kom ikke noe utfordringssvar med innsendingen. Widgeten kjørte ikke i "
+"nettleseren til besøkende."
+
+#: includes/challenge.php:303
+msgid "The challenge answer was not valid."
+msgstr "Utfordringssvarene var ikke gyldige."
+
+#: includes/challenge.php:307
+msgid "The challenge answer had expired or had already been used."
+msgstr "Utfordringssvarene hadde utløpt eller var allerede brukt."
+
+#: includes/challenge.php:309
+msgid ""
+"The provider refused the request as malformed. Check that the keys contain "
+"no extra spaces or characters."
+msgstr ""
+"Tilbyderen avviste forespørselen som feilformatert. Kontroller at nøklene "
+"ikke inneholder ekstra mellomrom eller tegn."
+
+#: includes/challenge.php:311
+msgid "The provider reported an error on its side."
+msgstr "Tilbyderen rapporterte en feil på sin side."
+
+#: includes/challenge.php:313
+msgid ""
+"The provider could not be reached. Submissions were scored on the local "
+"checks only."
+msgstr ""
+"Tilbyderen kunne ikke nås. Innsendingene ble kun vurdert basert på de lokale"
+" sjekkene."
+
+#: includes/challenge.php:315
+msgid "reCAPTCHA scored the visitor below your threshold."
+msgstr "reCAPTCHA ga besøkende en lavere poengsum enn terskelen din."
+
+#: includes/challenge.php:317
+msgid "reCAPTCHA reported a different action name than the one set here."
+msgstr "reCAPTCHA rapporterte et annet handlingsnavn enn det som er satt her."
+
+#: includes/challenge.php:319
+msgid "No challenge provider is selected."
+msgstr "Ingen utfordringstilbyder er valgt."
+
+#. translators: %s: error code returned by the provider.
+#: includes/challenge.php:322
+#, php-format
+msgid "The provider answered with the error code \"%s\"."
+msgstr "Tilbyderen svarte med feilkoden \"%s\"."
+
+#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
+#: includes/challenge.php:371
+#, php-format
+msgid "Passed the %s challenge"
+msgstr "Besto %s-utfordringen"
+
+#. translators: 1: reCAPTCHA score, 2: configured threshold.
+#: includes/challenge.php:379
+#, php-format
+msgid "reCAPTCHA score %1$.1f is below the threshold of %2$.1f"
+msgstr "reCAPTCHA-poengsummen %1$.1f er under terskelen på %2$.1f"
+
+#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
+#: includes/challenge.php:385
+#, php-format
+msgid "Failed the %s challenge"
+msgstr "Mislyktes i %s-utfordringen"
+
+#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
+#: includes/challenge.php:403
+#, php-format
+msgid "%s could not check this submission; scored on the local checks only"
+msgstr ""
+"%s kunne ikke kontrollere denne innsendingen; vurdert kun basert på de "
+"lokale sjekkene"
+
+#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
+#: includes/challenge.php:454
+#, php-format
+msgid ""
+"No answer from the %s widget on a sign-in form — counted like a missing form"
+" token, never as a failed challenge"
+msgstr ""
+"Ingen svar fra %s-widgeten på et innloggingsskjema – telles som et manglende"
+" skjematoken, aldri som en mislykket utfordring"
+
+#: includes/challenge.php:552
+msgid "Anti-Spam challenge on sign-in forms"
+msgstr "Anti-spam-utfordring på innloggingsskjemaer"
+
+#: includes/challenge.php:567
+msgid "The challenge widget answers on sign-in forms"
+msgstr "Utfordringswidgeten gir svar på innloggingsskjemaer"
+
+#: includes/challenge.php:570
+msgid "Security"
+msgstr "Sikkerhet"
+
+#: includes/challenge.php:573
+msgid ""
+"Log in, registration and lost-password forms get answers from the challenge "
+"widget, or no challenge is in use."
+msgstr ""
+"Innloggings-, registrerings- og skjemaer for glemt passord får svar fra "
+"utfordringswidgeten, eller ingen utfordring brukes."
+
+#: includes/challenge.php:578
+msgid ""
+"Turnstile is not issuing tokens on the sign-in page — check the widget and "
+"the keys"
+msgstr ""
+"Turnstile utsteder ikke token på innloggingssiden – kontroller widgeten og "
+"nøklene"
+
+#. translators: 1: sign-ins without a widget answer, 2: sign-ins checked.
+#: includes/challenge.php:584
+#, php-format
+msgid ""
+"%1$d of %2$d sign-ins in the last hour arrived without an answer from the "
+"challenge widget. Lynbro Anti-Spam does not lock anyone out for that, but "
+"the widget is not protecting the form."
+msgstr ""
+"%1$d av %2$d innlogginger den siste timen kom uten svar fra "
+"utfordringswidgeten. Lynbro Anti-Spam utestenger ingen av den grunn, men "
+"widgeten beskytter ikke skjemaet."
+
+#: includes/challenge.php:589
+msgid "Check the challenge settings"
+msgstr "Kontroller innstillingene for utfordringen"
+
+#: includes/challenge.php:672
+msgid "Enter both the site key and the secret key first."
+msgstr "Skriv inn både nettstedsnøkkelen og den hemmelige nøkkelen først."
+
+#. translators: 1: provider name, 2: error detail.
+#: includes/challenge.php:702
+#, php-format
+msgid "Could not reach %1$s to test the keys: %2$s"
+msgstr "Kunne ikke nå %1$s for å teste nøklene: %2$s"
+
+#. translators: 1: provider name, 2: what is wrong.
+#: includes/challenge.php:714
+#, php-format
+msgid "%1$s did not accept the keys. %2$s"
+msgstr "%1$s godtok ikke nøklene. %2$s"
+
+#. translators: %s: provider name.
+#: includes/challenge.php:722
+#, php-format
+msgid ""
+"%s accepted the secret key. These look like test keys: every answer passes, "
+"so switch to your real keys before going live."
+msgstr ""
+"%s godtok den hemmelige nøkkelen. Dette ser ut som testnøkler: alle svar "
+"godtas, så bytt til de ekte nøklene dine før du går i produksjon."
+
+#. translators: %s: provider name.
+#: includes/challenge.php:736
+#, php-format
+msgid ""
+"%s answered, but it only checks a secret key together with a real visitor's "
+"answer. Send a protected form once yourself: a wrong secret key then shows "
+"up under \"Recent provider problems\" below, and a wrong site key shows up "
+"as a widget error on the page."
+msgstr ""
+"%s svarte, men den kontrollerer bare en hemmelig nøkkel sammen med et ekte "
+"svar fra en besøkende. Send inn et beskyttet skjema selv én gang: en feil "
+"hemmelig nøkkel vises da under «Nylige problemer hos tilbyder» nedenfor, og "
+"en feil nettstedsnøkkel vises som en widget-feil på siden."
+
+#. translators: %s: provider name.
+#: includes/challenge.php:745
+#, php-format
+msgid ""
+"%s accepted the secret key. Open a page with a protected form to check that "
+"the widget appears; a wrong site key shows up there."
+msgstr ""
+"%s godtok den hemmelige nøkkelen. Åpne en side med et beskyttet skjema for å"
+" kontrollere at widgeten vises; en feil nettstedsnøkkel vises der."
+
+#: includes/engine.php:37 includes/stats.php:185
+msgid "Signed-in contributor"
+msgstr "Innlogget bidragsyter"
+
+#: includes/engine.php:45 includes/stats.php:184
+msgid "On the allow list"
+msgstr "På tillatelseslisten"
+
+#: includes/engine.php:133 includes/stats.php:186
+msgid "Has an approved comment here already"
+msgstr "Har allerede en godkjent kommentar her"
+
+#: includes/engine.php:205 includes/stats.php:167
+msgid "On the deny list"
+msgstr "På avvisningslisten"
+
+#: includes/engine.php:227
+msgid "Filled in a field that is hidden from real visitors"
+msgstr "Fylte ut et felt som er skjult for ekte besøkende"
+
+#: includes/engine.php:250
+msgid "Submitted without our form token — the page script never ran"
+msgstr "Sendt inn uten formtokenen vår — siden skriptet kjørte aldri"
+
+#: includes/engine.php:251
+msgid "Form token was invalid or had expired"
+msgstr "Formtokenen var ugyldig eller hadde utløpt"
+
+#. translators: 1: seconds taken, 2: minimum expected seconds.
+#: includes/engine.php:289
+#, php-format
+msgid "Sent in %1$ds, faster than the %2$ds a person needs"
+msgstr "Sendt inn på %1$ds, raskere enn de %2$ds et menneske trenger"
+
+#. translators: 1: number of links found, 2: configured maximum.
+#: includes/engine.php:319
+#, php-format
+msgid "Contains %1$d links, more than the %2$d allowed"
+msgstr "Inneholder %1$d lenker, mer enn de %2$d tillatte"
+
+#. translators: %s: comma-separated list of matched words.
+#: includes/engine.php:362
+#, php-format
+msgid "Contains blocked words: %s"
+msgstr "Inneholder blokkerte ord: %s"
+
+#: includes/engine.php:385
+msgid "Throwaway e-mail address"
+msgstr "Engangs-e-postadresse"
+
+#: includes/engine.php:406
+msgid "Contains script or embed markup"
+msgstr "Inneholder skript- eller embed-markup"
+
+#. translators: %s: comma-separated writing systems, e.g. "cyrillic".
+#: includes/engine.php:446
+#, php-format
+msgid "Written in an unexpected alphabet: %s"
+msgstr "Skrevet med et uventet alfabet: %s"
+
+#: includes/engine.php:470
+msgid "Sent no browser identification"
+msgstr "Sendte ingen nettleseridentifikasjon"
+
+#: includes/engine.php:471
+msgid "Sent an implausibly short browser identification"
+msgstr "Sendte en urimelig kort nettleseridentifikasjon"
+
+#. translators: 1: how many times the same text arrived, 2: window in minutes.
+#: includes/engine.php:504
+#, php-format
+msgid "The same text already arrived %1$d time in the last %2$d minutes"
+msgid_plural ""
+"The same text already arrived %1$d times in the last %2$d minutes"
+msgstr[0] ""
+"Den samme teksten har allerede kommet %1$d gang i løpet av de siste %2$d "
+"minuttene"
+msgstr[1] ""
+"Den samme teksten har allerede kommet %1$d ganger i løpet av de siste %2$d "
+"minuttene"
+
+#. translators: 1: number of submissions, 2: window in minutes.
+#: includes/engine.php:533
+#, php-format
+msgid "%1$d submissions from this address in %2$d minutes"
+msgstr "%1$d innsendinger fra denne adressen på %2$d minutter"
+
+#: includes/field.php:37
+msgid "Leave this field empty"
+msgstr "La dette feltet stå tomt"
+
+#: includes/field.php:129
+msgid ""
+"We could not accept this submission because it looked automated. Please try "
+"again, or contact us another way."
+msgstr ""
+"Vi kunne ikke godta denne innsendingen fordi den så automatisk ut. Prøv "
+"igjen, eller kontakt oss på en annen måte."
+
+#: includes/import-turnstile.php:127
+msgid "on"
+msgstr "på"
+
+#: includes/import-turnstile.php:128
+msgid "off"
+msgstr "av"
+
+#: includes/import-turnstile.php:141
+msgid ""
+"Simple Cloudflare Turnstile has no complete key pair (site key and secret), "
+"so the challenge is left as it is."
+msgstr ""
+"Simple Cloudflare Turnstile har ikke et komplett nøkkelpar (nettstedsnøkkel "
+"og hemmelig nøkkel), så utfordringen forblir uendret."
+
+#. translators: %s: the invalid size value.
+#: includes/import-turnstile.php:159
+#, php-format
+msgid ""
+"The widget size \"%s\" is not one Cloudflare accepts (normal, compact, "
+"flexible); an invalid size silently stops Turnstile from issuing answers, so"
+" \"normal\" is used."
+msgstr ""
+"Widgetstørrelsen «%s» godtas ikke av Cloudflare (normal, kompakt, "
+"fleksibel). En ugyldig størrelse hindrer Turnstile i å utstede svar uten "
+"varsel, så «normal» brukes."
+
+#: includes/import-turnstile.php:169
+msgid ""
+"The widget is always shown here; the \"appearance\" setting of Simple "
+"Cloudflare Turnstile is not carried over."
+msgstr ""
+"Widgeten vises alltid her. Innstillingen «utseende» fra Simple Cloudflare "
+"Turnstile overføres ikke."
+
+#: includes/import-turnstile.php:202
+msgid "not protected"
+msgstr "ikke beskyttet"
+
+#: includes/import-turnstile.php:203
+msgid ""
+"Simple Cloudflare Turnstile was on the WooCommerce checkout. Lynbro Anti-"
+"Spam deliberately leaves the checkout alone: a false positive there costs a "
+"sale."
+msgstr ""
+"Simple Cloudflare Turnstile var aktivert i WooCommerce-kassen. Lynbro Anti-"
+"Spam lar kassen være i fred: en falsk positiv der kan koste et salg."
+
+#: includes/import-turnstile.php:205
+msgid ""
+"Contact Form 7 forms with the [cf7-simple-turnstile] tag: the tag prints "
+"nothing once Simple Cloudflare Turnstile is deactivated, and Lynbro Anti-"
+"Spam adds its own widget to the form."
+msgstr ""
+"Contact Form 7-skjemaer med taggen [cf7-simple-turnstile]: Taggen viser "
+"ingenting når Simple Cloudflare Turnstile er deaktivert, og Lynbro Anti-Spam"
+" legger til sin egen widget i skjemaet."
+
+#: includes/import-turnstile.php:230
+msgid ""
+"Fail-safe: when Cloudflare cannot be reached, Lynbro Anti-Spam always lets "
+"the visitor through on its local checks, so the failover setting is not "
+"needed."
+msgstr ""
+"Sikkerhetsnett: Når Cloudflare ikke kan nås, slipper Lynbro Anti-Spam alltid"
+" besøkende gjennom basert på de lokale kontrollene. Derfor er innstillingen "
+"for reservefunksjon ikke nødvendig."
+
+#: includes/import-turnstile.php:276
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+"Du har ikke tilstrekkelige tillatelser til å få tilgang til denne siden."
+
+#: includes/integrations/comments.php:45
+msgid "Comment not accepted"
+msgstr "Kommentar ikke godkjent"
+
+#: includes/lynbro-core/lynbro-core.php:310
+#: includes/lynbro-core/lynbro-core.php:311
+msgid "Our plugins"
+msgstr "Våre utvidelser"
+
+#: includes/lynbro-core/lynbro-core.php:467
+msgid "Image Optimizer"
+msgstr "Bildeoptimalisering"
+
+#: includes/lynbro-core/lynbro-core.php:468
+msgid ""
+"Convert to WebP and AVIF, right-size oversized images and lazy-load them — "
+"all on your own server."
+msgstr ""
+"Konverter til WebP og AVIF, tilpass store bilder og last inn etter behov — "
+"alt på din egen server."
+
+#: includes/lynbro-core/lynbro-core.php:471
+msgid "AI Studio"
+msgstr "AI Studio"
+
+#: includes/lynbro-core/lynbro-core.php:472
+msgid ""
+"Write and illustrate posts with AI on your own OpenAI key — at cost, with no"
+" credits in between."
+msgstr ""
+"Skriv og illustrer innlegg med AI på din egen OpenAI-nøkkel — til kostpris, "
+"uten mellomledd."
+
+#: includes/lynbro-core/lynbro-core.php:475
+msgid "Analytics"
+msgstr "Analyse"
+
+#: includes/lynbro-core/lynbro-core.php:476
+msgid ""
+"Self-hosted, cookieless analytics with funnels. Visitor data never leaves "
+"your database."
+msgstr ""
+"Egenhostet, cookieløs analyse med traktoppfølging. Besøksdata forlater aldri"
+" databasen din."
+
+#: includes/lynbro-core/lynbro-core.php:479
+msgid "Tags"
+msgstr "Tagger"
+
+#: includes/lynbro-core/lynbro-core.php:480
+msgid ""
+"GA4, Tag Manager, Google Ads, Meta Pixel and more without code — each tag "
+"waits for consent."
+msgstr ""
+"GA4, Tag Manager, Google Ads, Meta Pixel og mer uten kode — hver tag venter "
+"på samtykke."
+
+#: includes/lynbro-core/lynbro-core.php:483
+msgid "Forms"
+msgstr "Skjemaer"
+
+#: includes/lynbro-core/lynbro-core.php:484
+msgid ""
+"Forms with entries saved for free and no cap, conditional logic checked "
+"server-side, and signed webhooks."
+msgstr ""
+"Skjemaer med gratis lagring av innsendte data uten begrensning, betinget "
+"logikk sjekket på serveren, og signerte webhooks."
+
+#: includes/lynbro-core/lynbro-core.php:487
+msgid "Verify"
+msgstr "Verifiser"
+
+#: includes/lynbro-core/lynbro-core.php:488
+msgid ""
+"Catch mistyped e-mail domains and bad phone numbers, and confirm them with a"
+" one-time code by e-mail or SMS."
+msgstr ""
+"Fang opp feilstavede e-postdomener og ugyldige telefonnumre, og bekreft dem "
+"med engangskode på e-post eller SMS."
+
+#: includes/lynbro-core/lynbro-core.php:491
+msgid "Cache"
+msgstr "Cache"
+
+#: includes/lynbro-core/lynbro-core.php:492
+msgid ""
+"Reliable purging for an nginx FastCGI cache and a Redis object cache, with "
+"every purge verified against the cache itself."
+msgstr ""
+"Pålitelig tømming for nginx FastCGI-cache og Redis objekt-cache, med hver "
+"tømming verifisert mot cachen selv."
+
+#: includes/lynbro-core/lynbro-core.php:495
+msgid "Booking"
+msgstr "Booking"
+
+#: includes/lynbro-core/lynbro-core.php:496
+msgid ""
+"Appointment booking for one business on your own server: services, staff, "
+"schedules, reminders and a one-click move from Amelia."
+msgstr ""
+"Timebestilling for én virksomhet på din egen server: tjenester, ansatte, "
+"timeplaner, påminnelser og enkel overføring fra Amelia."
+
+#: includes/lynbro-core/lynbro-core.php:499
+msgid "Translate"
+msgstr "Oversett"
+
+#: includes/lynbro-core/lynbro-core.php:500
+msgid ""
+"Run your site in several languages, with machine translation on your own "
+"OpenAI key — nothing metered, nothing sold by the word."
+msgstr ""
+"Kjør nettstedet ditt på flere språk, med maskinoversettelse på din egen "
+"OpenAI-nøkkel — ingen måling, ingen betaling per ord."
+
+#: includes/lynbro-core/lynbro-core.php:503
+msgid "Contact Buttons"
+msgstr "Kontaktknapper"
+
+#: includes/lynbro-core/lynbro-core.php:504
+msgid ""
+"WhatsApp, Messenger, phone and live chat in one fast button — chat scripts "
+"load only when a visitor asks."
+msgstr ""
+"WhatsApp, Messenger, telefon og livechat i én rask knapp – chattskript "
+"lastes bare når en besøkende ber om det."
+
+#: includes/lynbro-core/lynbro-core.php:507
+msgid "Shield"
+msgstr "Skjold"
+
+#: includes/lynbro-core/lynbro-core.php:508
+msgid ""
+"Security headers, HTTPS with HSTS, a small firewall against injection probes"
+" and the hardening switches every site needs."
+msgstr ""
+"Sikkerhetsoverskrifter, HTTPS med HSTS, en liten brannmur mot "
+"injeksjonsforsøk og de sikkerhetsinnstillingene alle nettsteder trenger."
+
+#: includes/lynbro-core/lynbro-core.php:512
+msgid ""
+"Spam checks that run on your own server. No account, no subscription, every "
+"block says why — and a held message is never lost."
+msgstr ""
+"Spamkontroll som kjører på din egen server. Ingen konto, ingen abonnement, "
+"hvert blokkering forklarer hvorfor — og en holdt melding går aldri tapt."
+
+#: includes/lynbro-core/lynbro-core.php:515
+msgid "Login Guard"
+msgstr "Innloggingsbeskyttelse"
+
+#: includes/lynbro-core/lynbro-core.php:516
+msgid ""
+"Move wp-login.php, limit failed sign-ins and add app-based two-factor — with"
+" three ways back in."
+msgstr ""
+"Flytt wp-login.php, begrens mislykkede innlogginger og legg til app-basert "
+"tofaktor — med tre måter å komme inn igjen."
+
+#: includes/lynbro-core/lynbro-core.php:519
+msgid "Cookie Consent"
+msgstr "Cookie-samtykke"
+
+#: includes/lynbro-core/lynbro-core.php:520
+msgid ""
+"A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject"
+" button and 35 languages."
+msgstr ""
+"Et GDPR- og ePrivacy-banner med Consent Mode v2, like synlig Avslå-knapp og "
+"35 språk."
+
+#: includes/lynbro-core/lynbro-core.php:523
+msgid "Activity Log"
+msgstr "Aktivitetslogg"
+
+#: includes/lynbro-core/lynbro-core.php:524
+msgid ""
+"Who did what, when and from where — written down on your own server, "
+"searchable, exportable, and deleted on your schedule."
+msgstr ""
+"Hvem gjorde hva, når og hvorfra — lagret på din egen server, søkbart, kan "
+"eksporteres og slettes etter din tidsplan."
+
+#: includes/lynbro-core/lynbro-core.php:527
+msgid "Data Retention"
+msgstr "Databevaring"
+
+#: includes/lynbro-core/lynbro-core.php:528
+msgid ""
+"Find where personal data actually sits in your database, then delete it on a"
+" schedule — with a dry run before every deletion."
+msgstr ""
+"Finn hvor personopplysninger faktisk ligger i databasen, og slett dem etter "
+"en tidsplan — med prøvetørk før hver sletting."
+
+#: includes/lynbro-core/lynbro-core.php:531
+msgid "Accessibility"
+msgstr "Tilgjengelighet"
+
+#: includes/lynbro-core/lynbro-core.php:532
+msgid ""
+"Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No "
+"overlay, no page limit."
+msgstr ""
+"Skann alle sider mot WCAG 2.2 AA og fiks det som trygt kan fikses. Ingen "
+"overlegg, ingen sidetallgrense."
+
+#: includes/lynbro-core/lynbro-core.php:535
+msgid "Site Check"
+msgstr "Nettstedssjekk"
+
+#: includes/lynbro-core/lynbro-core.php:536
+msgid ""
+"A free website check for your visitors: HTTPS, headers, cookies before "
+"consent, accessibility, SPF/DKIM/DMARC — report on screen."
+msgstr ""
+"En gratis nettstedssjekk for de besøkende dine: HTTPS, headere, "
+"informasjonskapsler før samtykke, tilgjengelighet, SPF/DKIM/DMARC – rapport "
+"på skjermen."
+
+#: includes/lynbro-core/lynbro-core.php:539
+msgid "SEO"
+msgstr "SEO"
+
+#: includes/lynbro-core/lynbro-core.php:540
+msgid ""
+"Lean SEO with free LocalBusiness schema, sitemaps and social cards. Nothing "
+"phones home."
+msgstr ""
+"Enkel SEO med gratis LocalBusiness-skjema, sitemaps og sosiale kort. "
+"Ingenting sender data ut."
+
+#: includes/lynbro-core/lynbro-core.php:543
+msgid "SMTP Mailer"
+msgstr "SMTP-epost"
+
+#: includes/lynbro-core/lynbro-core.php:544
+msgid ""
+"WordPress email through your own SMTP server — with an email log, resend, a "
+"backup connection and failure alerts."
+msgstr ""
+"WordPress-epost via din egen SMTP-server — med epostlogg, videresending, "
+"backup-tilkobling og feilmeldinger."
+
+#: includes/lynbro-core/lynbro-core.php:547
+msgid "Newsletter"
+msgstr "Nyhetsbrev"
+
+#: includes/lynbro-core/lynbro-core.php:548
+msgid ""
+"Self-hosted newsletters with safe sending: consent records, a test after the"
+" last edit and approval by typing the exact recipient count."
+msgstr ""
+"Nyhetsbrev på egen server med trygg utsending: samtykkeregistre, en test "
+"etter siste endring og godkjenning ved å skrive inn nøyaktig antall "
+"mottakere."
+
+#: includes/lynbro-core/lynbro-core.php:551
+msgid "Social Feed"
+msgstr "Sosial feed"
+
+#: includes/lynbro-core/lynbro-core.php:552
+msgid ""
+"An Instagram feed on your site without a Meta token stored in WordPress."
+msgstr ""
+"En Instagram-feed på nettstedet ditt uten at Meta-token lagres i WordPress."
+
+#: includes/lynbro-core/lynbro-core.php:555
+msgid "Reviews Cache"
+msgstr "Anmeldelsesbuffer"
+
+#: includes/lynbro-core/lynbro-core.php:556
+msgid "Show your Google reviews without putting an API key in WordPress."
+msgstr "Vis Google-anmeldelser uten å legge inn API-nøkkel i WordPress."
+
+#: includes/lynbro-core/lynbro-core.php:560
+msgid ""
+"Find broken links and manage redirects on your own server, with the reason "
+"for every verdict."
+msgstr ""
+"Finn brutte lenker og administrer videresendinger på din egen server, med "
+"årsak for hver vurdering."
+
+#: includes/lynbro-core/lynbro-core.php:563
+msgid "Danadresse Autofill"
+msgstr "Danadresse Autofyll"
+
+#: includes/lynbro-core/lynbro-core.php:564
+msgid ""
+"Danish address autocomplete and validation for WooCommerce, WPForms, "
+"Gravity, Fluent, Formidable and EDD."
+msgstr ""
+"Dansk adresseautofullføring og validering for WooCommerce, WPForms, Gravity,"
+" Fluent, Formidable og EDD."
+
+#: includes/lynbro-core/lynbro-core.php:567
+msgid "Soge Lookup"
+msgstr "Soge Lookup"
+
+#: includes/lynbro-core/lynbro-core.php:568
+msgid ""
+"Look up Danish vehicles (DMR) and companies (CVR) by plate, VIN or CVR "
+"number."
+msgstr ""
+"Slå opp danske kjøretøy (DMR) og selskaper (CVR) etter registreringsnummer, "
+"VIN eller CVR-nummer."
+
+#: includes/lynbro-core/lynbro-core.php:571
+msgid "CVR Checkout"
+msgstr "CVR-kasse"
+
+#: includes/lynbro-core/lynbro-core.php:572
+msgid ""
+"Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES)"
+" validation and an EAN/GLN field."
+msgstr ""
+"Dansk B2B-kasse for WooCommerce: CVR-firmaautofyll, CVR/EU-MVA "
+"(VIES)-validering og EAN/GLN-felt."
+
+#: includes/lynbro-core/lynbro-core.php:575
+msgid "Danish Shipping"
+msgstr "Dansk frakt"
+
+#: includes/lynbro-core/lynbro-core.php:576
+msgid ""
+"Free pickup point selection for PostNord and GLS Denmark at the WooCommerce "
+"checkout, plus clean shipping methods."
+msgstr ""
+"Gratis valg av utleveringssted for PostNord og GLS Danmark i WooCommerce-"
+"kassen, samt enkle fraktmetoder."
+
+#: includes/lynbro-core/lynbro-core.php:579
+msgid "API Auth"
+msgstr "API-autentisering"
+
+#: includes/lynbro-core/lynbro-core.php:580
+msgid ""
+"JSON Web Tokens for the REST API that you can actually revoke, with scopes "
+"and a journal of refusals."
+msgstr ""
+"JSON Web Tokens for REST API som faktisk kan tilbakekalles, med tilganger og"
+" logg over avslag."
+
+#: includes/lynbro-core/lynbro-core.php:780
+#: includes/lynbro-core/lynbro-core.php:1550
+#: includes/lynbro-core/lynbro-core.php:1755
+#: includes/lynbro-core/lynbro-core.php:1781
+msgid "Insufficient permissions."
+msgstr "Utilstrekkelige rettigheter."
+
+#: includes/lynbro-core/lynbro-core.php:791
+msgid "Lynbro plugins"
+msgstr "Lynbro-utvidelser"
+
+#: includes/lynbro-core/lynbro-core.php:792
+msgid ""
+"Generous, privacy-first WordPress plugins — built in Denmark. Free cores, no"
+" credits, your data stays on your site."
+msgstr ""
+"Sjenerøse WordPress-utvidelser med fokus på personvern — laget i Danmark. "
+"Gratis kjernefunksjoner, ingen kreditter, dataene dine blir på nettstedet "
+"ditt."
+
+#: includes/lynbro-core/lynbro-core.php:799
+msgid "More from Lynbro"
+msgstr "Mer fra Lynbro"
+
+#: includes/lynbro-core/lynbro-core.php:800
+msgid ""
+"The rest of the suite. What is already on this site is marked; nothing "
+"installs without you asking for it."
+msgstr ""
+"Resten av pakken. Det som allerede finnes på dette nettstedet er markert; "
+"ingenting installeres uten at du ber om det."
+
+#: includes/lynbro-core/lynbro-core.php:824
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/lynbro-core/lynbro-core.php:826
+msgid "Installed"
+msgstr "Installert"
+
+#: includes/lynbro-core/lynbro-core.php:828
+msgid "On WordPress.org"
+msgstr "På WordPress.org"
+
+#: includes/lynbro-core/lynbro-core.php:830
+msgid "Coming soon"
+msgstr "Kommer snart"
+
+#: includes/lynbro-core/lynbro-core.php:837
+msgid "Activate"
+msgstr "Aktiver"
+
+#: includes/lynbro-core/lynbro-core.php:839
+#: includes/lynbro-core/lynbro-core.php:1463
+msgid "Install now"
+msgstr "Installer nå"
+
+#: includes/lynbro-core/lynbro-core.php:842
+#: includes/lynbro-core/lynbro-core.php:1467
+msgid "View on WordPress.org"
+msgstr "Vis på WordPress.org"
+
+#: includes/lynbro-core/lynbro-core.php:844
+#: includes/lynbro-core/lynbro-core.php:1469
+msgid "Learn more"
+msgstr "Les mer"
+
+#: includes/lynbro-core/lynbro-core.php:853
+msgid "About Lynbro"
+msgstr "Om Lynbro"
+
+#: includes/lynbro-core/lynbro-core.php:854
+msgid ""
+"Lynbro builds genuinely free, privacy-first WordPress plugins with generous "
+"free cores — no credits, no paywalls on the essentials, your data on your "
+"own site. Made in Denmark."
+msgstr ""
+"Lynbro lager ekte gratis WordPress-utvidelser med fokus på personvern og "
+"sjenerøse gratis kjerner — ingen kreditter, ingen betalingsmurer for det "
+"essensielle, dataene dine på ditt eget nettsted. Laget i Danmark."
+
+#: includes/lynbro-core/lynbro-core.php:856
+msgid "Visit Lynbro"
+msgstr "Besøk Lynbro"
+
+#: includes/lynbro-core/lynbro-core.php:857
+msgid "Suggest a feature or report a bug"
+msgstr "Foreslå en funksjon eller rapporter en feil"
+
+#: includes/lynbro-core/lynbro-core.php:859
+msgid ""
+"Feedback opens our public roadmap on plugins.lynbro.dk in a new tab — "
+"nothing is sent from your site."
+msgstr ""
+"Tilbakemelding åpner vår offentlige veikartside på plugins.lynbro.dk i en ny"
+" fane — ingenting sendes fra nettstedet ditt."
+
+#. translators: 1: version number, 2: plugin folder name, 3: number of
+#. distinct versions found.
+#: includes/lynbro-core/lynbro-core.php:885
+#, php-format
+msgid ""
+"Shared Lynbro components v%1$s, provided by %2$s (newest of %3$d versions on"
+" this site)."
+msgstr ""
+"Delte Lynbro-komponenter v%1$s, levert av %2$s (nyeste av %3$d versjoner på "
+"dette nettstedet)."
+
+#. translators: %s: plugin name.
+#: includes/lynbro-core/lynbro-core.php:1350
+#, php-format
+msgid "Is %s doing its job?"
+msgstr "Gjør %s jobben sin?"
+
+#: includes/lynbro-core/lynbro-core.php:1354
+msgid ""
+"You have used it for a couple of weeks now. If it works for you, a short "
+"review on WordPress.org helps other site owners find it — honest ones, "
+"critical ones included."
+msgstr ""
+"Du har brukt den i et par uker nå. Hvis den fungerer for deg, hjelper en "
+"kort anmeldelse på WordPress.org andre nettstedseiere å finne den — både "
+"ærlige og kritiske."
+
+#: includes/lynbro-core/lynbro-core.php:1356
+msgid ""
+"You have used it for a couple of weeks now. If it works for you — or if "
+"something is missing — tell us on our public roadmap. That is how we decide "
+"what to build next."
+msgstr ""
+"Du har brukt den i et par uker nå. Hvis den fungerer for deg — eller hvis "
+"noe mangler — si ifra på vårt offentlige veikart. Det er slik vi bestemmer "
+"hva vi skal lage neste gang."
+
+#: includes/lynbro-core/lynbro-core.php:1361
+msgid "Write a review"
+msgstr "Skriv en anmeldelse"
+
+#: includes/lynbro-core/lynbro-core.php:1361
+#: includes/lynbro-core/lynbro-core.php:1363
+#: includes/lynbro-core/lynbro-core.php:1369
+#: includes/lynbro-core/lynbro-core.php:1467
+#: includes/lynbro-core/lynbro-core.php:1469
+msgid "(opens in a new tab)"
+msgstr "(åpnes i en ny fane)"
+
+#: includes/lynbro-core/lynbro-core.php:1363
+msgid "Share feedback"
+msgstr "Del tilbakemelding"
+
+#: includes/lynbro-core/lynbro-core.php:1365
+msgid "Maybe later"
+msgstr "Kanskje senere"
+
+#: includes/lynbro-core/lynbro-core.php:1366
+msgid "Don't ask again"
+msgstr "Ikke spør igjen"
+
+#: includes/lynbro-core/lynbro-core.php:1369
+msgid "Something not working? Ask for help"
+msgstr "Noe fungerer ikke? Be om hjelp"
+
+#: includes/lynbro-core/lynbro-core.php:1423
+msgid "WooCommerce is active"
+msgstr "WooCommerce er aktiv"
+
+#: includes/lynbro-core/lynbro-core.php:1424
+msgid "a form plugin is active"
+msgstr "et skjemaplugin er aktivt"
+
+#: includes/lynbro-core/lynbro-core.php:1425
+msgid "the site is set up for Denmark"
+msgstr "nettstedet er satt opp for Danmark"
+
+#: includes/lynbro-core/lynbro-core.php:1426
+msgid "comments are open"
+msgstr "kommentarer er åpne"
+
+#: includes/lynbro-core/lynbro-core.php:1427
+msgid "tracking tags are active"
+msgstr "sporingskoder er aktive"
+
+#: includes/lynbro-core/lynbro-core.php:1428
+msgid "visitors can create accounts"
+msgstr "besøkende kan opprette kontoer"
+
+#. translators: %l: list of reasons, e.g. "WooCommerce is active and the site
+#. is set up for Denmark".
+#: includes/lynbro-core/lynbro-core.php:1437
+msgid "Suggested because %l."
+msgstr "Foreslått fordi %l."
+
+#: includes/lynbro-core/lynbro-core.php:1491
+#: includes/lynbro-core/lynbro-core.php:1522
+msgid "Suggested for this site"
+msgstr "Foreslått for dette nettstedet"
+
+#: includes/lynbro-core/lynbro-core.php:1492
+msgid "Hide suggestions"
+msgstr "Skjul forslag"
+
+#: includes/lynbro-core/lynbro-core.php:1494
+msgid ""
+"Other Lynbro plugins that fit what this site uses. Nothing is installed "
+"unless you click."
+msgstr ""
+"Andre Lynbro-plugins som passer til det dette nettstedet bruker. Ingenting "
+"installeres før du klikker."
+
+#: includes/lynbro-core/lynbro-core.php:1495
+msgid "All Lynbro plugins"
+msgstr "Alle Lynbro-plugins"
+
+#: includes/lynbro-core/lynbro-core.php:1523
+msgid ""
+"Picked from what this site already uses — read on this site, nothing is sent"
+" anywhere."
+msgstr ""
+"Valgt ut fra det dette nettstedet allerede bruker — leses på dette "
+"nettstedet, ingenting sendes noe sted."
+
+#: includes/lynbro-core/lynbro-core.php:1642
+msgid "Tools"
+msgstr "Verktøy"
+
+#: includes/lynbro-core/lynbro-core.php:1643
+msgid ""
+"Export this plugin&#8217;s settings as a JSON backup, or reset them to "
+"defaults. 100% local — nothing leaves your site."
+msgstr ""
+"Eksporter dette utvidelsens innstillinger som en JSON-sikkerhetskopi, eller "
+"nullstill dem til standardverdiene. 100% lokalt — ingenting forlater "
+"nettstedet ditt."
+
+#: includes/lynbro-core/lynbro-core.php:1649
+msgid "Export settings (JSON)"
+msgstr "Eksporter innstillinger (JSON)"
+
+#: includes/lynbro-core/lynbro-core.php:1651
+msgid "Reset all settings to defaults?"
+msgstr "Tilbakestill alle innstillinger til standardverdiene?"
+
+#: includes/lynbro-core/lynbro-core.php:1655
+msgid "Reset to defaults"
+msgstr "Nullstill til standardverdier"
+
+#: includes/privacy.php:26
+msgid ""
+"Suggested text. It describes what Lynbro Antispam Guard does with its "
+"default settings; check it against your own settings and adjust it before "
+"you use it."
+msgstr ""
+"Foreslått tekst. Den beskriver hva Lynbro Antispam Guard gjør med "
+"standardinnstillingene sine; kontroller den mot dine egne innstillinger og "
+"tilpass den før du bruker den."
+
+#: includes/privacy.php:27
+msgid "Suggested text:"
+msgstr "Foreslått tekst:"
+
+#. translators: %s: number of days the record is kept.
+#: includes/privacy.php:31
+#, php-format
+msgid ""
+"To keep spam and automated abuse out of our comments, contact forms and "
+"sign-in pages, we check what is sent through them on our own server. For "
+"that check we record the time, the form used, the name and e-mail address "
+"you entered, your IP address, your message and the result of the check. This"
+" record is kept on our own server, is not shared with anyone, and is deleted"
+" automatically after %s day."
+msgid_plural ""
+"To keep spam and automated abuse out of our comments, contact forms and "
+"sign-in pages, we check what is sent through them on our own server. For "
+"that check we record the time, the form used, the name and e-mail address "
+"you entered, your IP address, your message and the result of the check. This"
+" record is kept on our own server, is not shared with anyone, and is deleted"
+" automatically after %s days."
+msgstr[0] ""
+"For å holde spam og automatisert misbruk ute av kommentarfeltet, "
+"kontaktskjemaene og innloggingssidene våre, kontrollerer vi det som sendes "
+"gjennom dem på vår egen server. For den kontrollen registrerer vi "
+"tidspunktet, skjemaet som ble brukt, navnet og e-postadressen du oppga, IP-"
+"adressen din, meldingen din og resultatet av kontrollen. Denne "
+"registreringen lagres på vår egen server, deles ikke med noen og slettes "
+"automatisk etter %s dag."
+msgstr[1] ""
+"For å holde spam og automatisert misbruk ute av kommentarfeltet, "
+"kontaktskjemaene og innloggingssidene våre, kontrollerer vi det som sendes "
+"gjennom dem på vår egen server. For den kontrollen registrerer vi "
+"tidspunktet, skjemaet som ble brukt, navnet og e-postadressen du oppga, IP-"
+"adressen din, meldingen din og resultatet av kontrollen. Denne "
+"registreringen lagres på vår egen server, deles ikke med noen og slettes "
+"automatisk etter %s dager."
+
+#. translators: %s: name of the challenge service, e.g. Cloudflare Turnstile.
+#: includes/privacy.php:46
+#, php-format
+msgid ""
+"Our forms also use %s to tell people from scripts. Your browser loads it "
+"from that company, and when you send a form our server asks it whether the "
+"check was passed, sending your IP address with the question."
+msgstr ""
+"Skjemene våre bruker også %s for å skille mennesker fra skript. Nettleseren "
+"din laster det fra det selskapet, og når du sender inn et skjema spør "
+"serveren vår om kontrollen ble bestått, og sender IP-adressen din med "
+"forespørselen."
+
+#: includes/privacy.php:105
+msgid "Time (UTC)"
+msgstr "Tid (UTC)"
+
+#: includes/privacy.php:113
+msgid "Name"
+msgstr "Navn"
+
+#: includes/privacy.php:117
+msgid "E-mail"
+msgstr "E-post"
+
+#: includes/privacy.php:121
+msgid "IP address"
+msgstr "IP-adresse"
+
+#: includes/privacy.php:178
+msgid ""
+"The address is on the Anti-Spam allow list. It was kept there; remove it in "
+"the Anti-Spam settings if it should go."
+msgstr ""
+"Adressen er på Anti-Spam-listen over tillatte adresser. Den ble beholdt der;"
+" fjern den i Anti-Spam-innstillingene hvis den skal bort."
+
+#: includes/privacy.php:179
+msgid ""
+"The address is on the Anti-Spam deny list. It was kept there to protect the "
+"site; remove it in the Anti-Spam settings if it should go."
+msgstr ""
+"Adressen er på Anti-Spam-listen over blokkerte adresser. Den ble beholdt der"
+" for å beskytte nettstedet; fjern den i Anti-Spam-innstillingene hvis den "
+"skal bort."
+
+#: includes/stats.php:168
+msgid "Honeypot filled in"
+msgstr "Honeypot fylt ut"
+
+#: includes/stats.php:169
+msgid "Missing or invalid form token"
+msgstr "Manglende eller ugyldig skjematoken"
+
+#: includes/stats.php:170
+msgid "Submitted faster than a person could"
+msgstr "Sendt inn raskere enn et menneske kunne gjort"
+
+#: includes/stats.php:171
+msgid "Failed Turnstile"
+msgstr "Feilet Turnstile"
+
+#: includes/stats.php:172
+msgid "Passed Turnstile"
+msgstr "Bestod Turnstile"
+
+#: includes/stats.php:173
+msgid "Failed the challenge"
+msgstr "Bestod ikke kontrollen"
+
+#: includes/stats.php:174
+msgid "Passed the challenge"
+msgstr "Bestod kontrollen"
+
+#: includes/stats.php:175
+msgid "Challenge provider could not check"
+msgstr "Kontrollleverandøren kunne ikke bekrefte"
+
+#: includes/stats.php:176
+msgid "More links than allowed"
+msgstr "Flere lenker enn tillatt"
+
+#: includes/stats.php:179
+msgid "Script or embed markup"
+msgstr "Script- eller embed-markup"
+
+#: includes/stats.php:180
+msgid "Unexpected alphabet"
+msgstr "Uventet alfabet"
+
+#: includes/stats.php:181
+msgid "No browser identification"
+msgstr "Ingen nettleseridentifikasjon"
+
+#: includes/stats.php:182
+msgid "The same text arrived again"
+msgstr "Den samme teksten kom igjen"
+
+#: includes/stats.php:183
+msgid "Many submissions from one address"
+msgstr "Mange innsendinger fra én adresse"

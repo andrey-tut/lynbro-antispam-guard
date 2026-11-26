@@ -22,7 +22,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'LYNBRO_CORE_VERSION' ) ) {
-	define( 'LYNBRO_CORE_VERSION', '1.1.2' );
+	define( 'LYNBRO_CORE_VERSION', '1.1.3' );
 }
 
 if ( ! function_exists( 'lynbro_core_file_version' ) ) {
@@ -491,9 +491,17 @@ if ( ! function_exists( 'lynbro_core_suite_strings' ) ) {
 				'name'    => __( 'Cache', 'lynbro-antispam-guard' ),
 				'tagline' => __( 'Reliable purging for an nginx FastCGI cache and a Redis object cache, with every purge verified against the cache itself.', 'lynbro-antispam-guard' ),
 			),
+			'lynbro-booking' => array(
+				'name'    => __( 'Booking', 'lynbro-antispam-guard' ),
+				'tagline' => __( 'Appointment booking for one business on your own server: services, staff, schedules, reminders and a one-click move from Amelia.', 'lynbro-antispam-guard' ),
+			),
 			'lynbro-translate' => array(
 				'name'    => __( 'Translate', 'lynbro-antispam-guard' ),
 				'tagline' => __( 'Run your site in several languages, with machine translation on your own OpenAI key — nothing metered, nothing sold by the word.', 'lynbro-antispam-guard' ),
+			),
+			'lynbro-floating-buttons' => array(
+				'name'    => __( 'Contact Buttons', 'lynbro-antispam-guard' ),
+				'tagline' => __( 'WhatsApp, Messenger, phone and live chat in one fast button — chat scripts load only when a visitor asks.', 'lynbro-antispam-guard' ),
 			),
 			'lynbro-shield' => array(
 				'name'    => __( 'Shield', 'lynbro-antispam-guard' ),
@@ -523,13 +531,21 @@ if ( ! function_exists( 'lynbro_core_suite_strings' ) ) {
 				'name'    => __( 'Accessibility', 'lynbro-antispam-guard' ),
 				'tagline' => __( 'Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No overlay, no page limit.', 'lynbro-antispam-guard' ),
 			),
-			'lynbro-seo' => array(
+			'lynbro-site-check' => array(
+				'name'    => __( 'Site Check', 'lynbro-antispam-guard' ),
+				'tagline' => __( 'A free website check for your visitors: HTTPS, headers, cookies before consent, accessibility, SPF/DKIM/DMARC — report on screen.', 'lynbro-antispam-guard' ),
+			),
+			'lynbro-seo-schema' => array(
 				'name'    => __( 'SEO', 'lynbro-antispam-guard' ),
 				'tagline' => __( 'Lean SEO with free LocalBusiness schema, sitemaps and social cards. Nothing phones home.', 'lynbro-antispam-guard' ),
 			),
 			'lynbro-smtp-mailer' => array(
 				'name'    => __( 'SMTP Mailer', 'lynbro-antispam-guard' ),
 				'tagline' => __( 'WordPress email through your own SMTP server — with an email log, resend, a backup connection and failure alerts.', 'lynbro-antispam-guard' ),
+			),
+			'lynbro-newsletter' => array(
+				'name'    => __( 'Newsletter', 'lynbro-antispam-guard' ),
+				'tagline' => __( 'Self-hosted newsletters with safe sending: consent records, a test after the last edit and approval by typing the exact recipient count.', 'lynbro-antispam-guard' ),
 			),
 			'lynbro-social-feed' => array(
 				'name'    => __( 'Social Feed', 'lynbro-antispam-guard' ),

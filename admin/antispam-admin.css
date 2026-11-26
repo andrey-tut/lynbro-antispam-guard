@@ -180,3 +180,13 @@
 		width: 100%;
 	}
 }
+
+/* Move from Simple Cloudflare Turnstile (0.4.0) */
+.lynbro-as-import { margin: 1em 0 1.5em; }
+.lynbro-as-table-scroll { max-width: 100%; overflow-x: auto; }
+.lynbro-as-import-map code { word-break: break-word; overflow-wrap: anywhere; }
+.lynbro-as-import-notes { list-style: disc; margin-left: 1.5em; }
+@media (max-width: 600px) {
+	.lynbro-as-import-map th, .lynbro-as-import-map td { padding: 6px 4px; font-size: 12px; }
+	.lynbro-as-import-map code { font-size: 11px; padding: 0 2px; }
+}

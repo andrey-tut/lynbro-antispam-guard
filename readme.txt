@@ -4,7 +4,7 @@ Tags: antispam, spam protection, honeypot, turnstile, comment spam
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,16 +104,19 @@ plugin installed.
 
 == External Services ==
 
-This plugin makes no external requests unless you choose a challenge provider
-and enter your own keys for it. None is chosen by default, and only the one you
-choose is ever contacted.
+The spam checks themselves make no external requests: no submission is sent to
+any outside service for a verdict. A challenge provider is contacted only if you
+choose one and enter your own keys for it — none is chosen by default, and only
+the one you choose is ever contacted. The shared Lynbro "Our plugins" screen
+makes one request to WordPress.org, described at the end of this section.
 
 **Cloudflare Turnstile** (only when you choose it)
 
 * What it is: a CAPTCHA alternative from Cloudflare that verifies a visitor is
   not a script.
-* What is sent, and when: when a guarded form is displayed, the visitor's
-  browser loads the widget from `challenges.cloudflare.com`. When the form is
+* What is sent, and when: when a guarded form comes near the screen, is used
+  or is sent (or with every page, if you choose that under "Load the widget"),
+  the visitor's browser loads the widget from `challenges.cloudflare.com`. When the form is
   submitted, your server sends the challenge response token, your Turnstile
   secret key and the visitor's IP address to
   `https://challenges.cloudflare.com/turnstile/v0/siteverify` to ask whether the
@@ -125,8 +128,9 @@ choose is ever contacted.
 
 * What it is: a service from Google that scores how likely a visit is to come
   from a person, without showing a puzzle.
-* What is sent, and when: on pages with a guarded form, the visitor's browser
-  loads `https://www.google.com/recaptcha/api.js` and asks Google for a score
+* What is sent, and when: on pages with a guarded form, once the form comes near
+  the screen, is used or is sent (or with every page, if you choose that), the
+  visitor's browser loads `https://www.google.com/recaptcha/api.js` and asks Google for a score
   token. When the form is submitted, your server sends that token, your
   reCAPTCHA secret key and the visitor's IP address to
   `https://www.google.com/recaptcha/api/siteverify`. Nothing else from the
@@ -287,6 +291,27 @@ visit got.
 
 == Changelog ==
 
+= 0.4.4 =
+* A form sent before the challenge answered no longer waits the full 8 seconds when the answer cannot come: if the provider's script is blocked (an ad blocker, a network filter) or the widget reports an error or an unsupported browser, the form goes at once and the server decides on its local checks, as it does without an answer.
+
+= 0.4.3 =
+* Faster pages: antispam.js loads deferred, and its tiny stylesheet can be printed inline by WordPress instead of as a render-blocking file.
+
+= 0.4.2 =
+* Faster pages: the challenge provider's script (about 200 KB for Turnstile) now loads only when a guarded form comes near the screen, is touched or is sent, and async — not with every page. A form sent before its answer is ready waits for it (up to 8 seconds) and is then sent the normal way, so AJAX form plugins see one ordinary submit. New setting "Load the widget": when needed (default) or with every page.
+
+= 0.4.1 =
+* Plugin Check: the Cloudflare Turnstile and Google reCAPTCHA script addresses are marked as the services' own scripts (they only load when you turn a challenge on, see External Services). No change in behaviour.
+
+= 0.4.0 =
+* Sign-in never locks anyone out because a challenge widget did not answer. On log in, registration and lost password, a missing widget answer counts like a missing form token, and a failed challenge counts a new, lower "sign-in" score (6, below "Refuse at") — it refuses only together with another sign such as a filled hidden field. Before, a widget that stopped issuing answers refused every non-administrator.
+* Sign-ins that were sent within seconds by a password manager are no longer counted as "too fast".
+* Choose which roles are not checked after a correct password: administrator always; shop manager, editor and the Amelia staff roles by default.
+* Warning on the overview and in Site Health when the widget stops answering on the sign-in page (more than 5 an hour and over half of all sign-ins). The challenge is never switched off by itself.
+* Move from Simple Cloudflare Turnstile: keys, theme, size, language, the forms it protected and its allow lists, shown as a table before you apply them. An invalid widget size is replaced by "normal".
+* Contact Form 7 forms that still carry the [cf7-simple-turnstile] tag no longer show it as text once that plugin is off.
+* New: a list of browser names (for example an uptime monitor) that skip the challenge only; widget size and language settings; the wp-config switch LYNBRO_ANTISPAM_DISABLE is explained next to the challenge settings.
+
 = 0.3.2 =
 * Readme: External Services now names the one WordPress.org request the shared "Our plugins" screen makes — what is sent, when, and the WordPress.org terms and privacy policy.
 * The plugin names and descriptions on "Our plugins" and in the suggestions are translatable.
@@ -294,7 +319,7 @@ visit got.
 
 = 0.3.1 =
 * Shared Lynbro admin 1.1.0: after two weeks of use and a first success (for example settings saved), this plugin's own screen asks once, politely and without stars, whether it is doing its job. Answers are per user: "Maybe later" or "Don't ask again", and only one Lynbro plugin asks in any 30 days.
-* A small "Suggested for this site" block under the plugin's main screen lists Lynbro plugins that fit what the site already uses (WooCommerce, forms, a Danish setup …), with the reason. It can be hidden; nothing installs on its own and nothing is sent anywhere.
+* A small "Suggested for this site" block under the plugin's main screen lists Lynbro plugins that fit what the site already uses (WooCommerce, forms, a Danish setup …), with the reason. It can be hidden; nothing installs on its own, and the block makes no request of its own.
 * Tab labels on Lynbro screens meet WCAG AA contrast.
 * Lynbro admin screens now read the plugin's bundled translations (languages/) when WordPress has no language pack for it, so a Danish admin sees Danish instead of English.
 
@@ -334,6 +359,12 @@ visit got.
 * Optional Cloudflare Turnstile on your own keys.
 
 == Upgrade Notice ==
+
+= 0.4.2 =
+The challenge widget loads only when a form is used: faster pages, same protection.
+
+= 0.4.0 =
+Sign-in no longer refuses people when the challenge widget fails to answer. Recommended for every site using Turnstile, reCAPTCHA or hCaptcha on the login form.
 
 = 0.3.0 =
 Held contact-form messages are kept in full and can be sent to your inbox; Formidable Forms and Ninja Forms; privacy export and erasure. Settings carry over.

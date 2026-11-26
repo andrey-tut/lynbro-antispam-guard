@@ -83,6 +83,21 @@ function lynbro_antispam_default_options() {
 		'challenge_theme'     => 'auto',
 		'challenge_points'    => 10,
 		'challenge_pass_pts'  => -3,
+		'challenge_size'      => 'normal',
+		'challenge_language'  => 'auto',
+		// When the provider's script loads: 'lazy' = when a guarded form comes near the
+		// screen, is touched or is sent (keeps ~200 KB of challenge code off pages
+		// where nobody uses the form); 'page' = with every page, as before 0.4.2.
+		'challenge_load'      => 'lazy',
+		// Sign-in forms (login, registration, lost password). A widget that sent
+		// no answer counts like a missing form token; a failed answer counts
+		// auth_challenge_points, below block_at, so it never blocks on its own
+		// (oksana.dk was locked out on 2026-09-09 by exactly that).
+		'auth_challenge_points' => 6,
+		'auth_skip_roles'     => array( 'administrator', 'shop_manager', 'editor', 'wpamelia-provider', 'wpamelia-manager' ),
+		// User-agent substrings (uptime monitors, own scripts) that skip the
+		// challenge only. The honeypot and the other local checks still apply.
+		'allow_agents'        => '',
 		'turnstile_site_key'  => '',
 		'turnstile_secret'    => '',
 		'recaptcha_site_key'  => '',
@@ -244,6 +259,7 @@ function lynbro_antispam_sanitize_options( $input ) {
 		'no_user_agent_pts'  => array( 0, 100 ),
 		'challenge_points'   => array( 0, 100 ),
 		'challenge_pass_pts' => array( -50, 0 ),
+		'auth_challenge_points' => array( 0, 100 ),
 		'trust_points'       => array( -50, 0 ),
 		'log_retention_days' => array( 1, 3650 ),
 	);
@@ -262,6 +278,7 @@ function lynbro_antispam_sanitize_options( $input ) {
 			case 'allowlist':
 			case 'denylist':
 			case 'keywords_list':
+			case 'allow_agents':
 				$out[ $key ] = lynbro_antispam_sanitize_list( isset( $input[ $key ] ) ? $input[ $key ] : '' );
 				break;
 			case 'turnstile_site_key':
@@ -281,6 +298,22 @@ function lynbro_antispam_sanitize_options( $input ) {
 			case 'challenge_theme':
 				$theme       = isset( $input[ $key ] ) ? sanitize_key( $input[ $key ] ) : 'auto';
 				$out[ $key ] = in_array( $theme, array( 'auto', 'light', 'dark' ), true ) ? $theme : 'auto';
+				break;
+			case 'challenge_size':
+				$size        = isset( $input[ $key ] ) ? sanitize_key( $input[ $key ] ) : 'normal';
+				$out[ $key ] = in_array( $size, array( 'normal', 'compact', 'flexible' ), true ) ? $size : 'normal';
+				break;
+			case 'challenge_load':
+				$load        = isset( $input[ $key ] ) ? sanitize_key( $input[ $key ] ) : 'lazy';
+				$out[ $key ] = 'page' === $load ? 'page' : 'lazy';
+				break;
+			case 'challenge_language':
+				$lang        = isset( $input[ $key ] ) ? strtolower( (string) $input[ $key ] ) : 'auto';
+				$out[ $key ] = preg_match( '/^[a-z]{2,3}(-[a-z]{2,4})?$/', $lang ) ? $lang : 'auto';
+				break;
+			case 'auth_skip_roles':
+				$roles       = isset( $input[ $key ] ) ? (array) $input[ $key ] : array();
+				$out[ $key ] = array_values( array_unique( array_filter( array_map( 'sanitize_key', array_map( 'strval', $roles ) ) ) ) );
 				break;
 			case 'recaptcha_threshold':
 				$value       = isset( $input[ $key ] ) && is_numeric( $input[ $key ] ) ? (float) $input[ $key ] : (float) $default;

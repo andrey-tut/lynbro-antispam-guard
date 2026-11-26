@@ -94,12 +94,16 @@ function lynbro_antispam_enqueue_public() {
 		array(),
 		lynbro_antispam_asset_ver( 'public/antispam.css' )
 	);
+	wp_style_add_data( 'lynbro-antispam', 'path', LYNBRO_ANTISPAM_DIR . 'public/antispam.css' ); // Printed inline by WordPress when small.
 	wp_enqueue_script(
 		'lynbro-antispam',
 		LYNBRO_ANTISPAM_URL . 'public/antispam.js',
 		array(),
 		lynbro_antispam_asset_ver( 'public/antispam.js' ),
-		true
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 	wp_localize_script(
 		'lynbro-antispam',

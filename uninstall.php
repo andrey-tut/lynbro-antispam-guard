@@ -21,6 +21,7 @@ function lynbro_antispam_uninstall_site() {
 	delete_option( 'lynbro_antispam_secret' );
 	delete_option( 'lynbro_antispam_version' );
 	delete_option( 'lynbro_antispam_challenge_log' );
+	delete_option( 'lynbro_antispam_sct_imported' );
 
 	$table = $wpdb->prefix . 'lynbro_antispam_log';
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- our own table, passed as a prepared identifier; there is no core API for dropping a table.

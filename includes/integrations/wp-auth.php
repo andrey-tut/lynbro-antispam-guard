@@ -35,6 +35,24 @@ if ( lynbro_antispam_option( 'protect_lostpass' ) ) {
 }
 
 /**
+ * Roles whose sign-in is not scored once the password is right.
+ *
+ * Owner-chosen (`auth_skip_roles`; default administrator, shop manager, editor
+ * and the two Amelia staff roles). The Amelia roles only count while Amelia is
+ * active, so a leftover role from an uninstalled booking plugin opens nothing.
+ *
+ * @return string[]
+ */
+function lynbro_antispam_auth_skip_roles() {
+	$roles  = (array) lynbro_antispam_option( 'auth_skip_roles', array() );
+	$amelia = defined( 'AMELIA_VERSION' ) || class_exists( 'AmeliaBooking\\Plugin', false );
+	if ( ! $amelia ) {
+		$roles = array_diff( $roles, array( 'wpamelia-provider', 'wpamelia-manager', 'wpamelia-customer' ) );
+	}
+	return array_values( array_map( 'strval', $roles ) );
+}
+
+/**
  * Should a sign-in with the right password still be scored?
  *
  * Not for an administrator. By the time we run, the password has already
@@ -49,7 +67,7 @@ if ( lynbro_antispam_option( 'protect_lostpass' ) ) {
  * @return bool
  */
 function lynbro_antispam_login_needs_scoring( $user ) {
-	$skip = $user instanceof WP_User && user_can( $user, 'manage_options' );
+	$skip = $user instanceof WP_User && ( user_can( $user, 'manage_options' ) || array_intersect( isset( $user->roles ) ? (array) $user->roles : array(), lynbro_antispam_auth_skip_roles() ) );
 	/**
 	 * Filter whether a correctly authenticated sign-in is scored at all.
 	 *
@@ -134,7 +152,12 @@ function lynbro_antispam_check_lostpassword( $errors ) {
 		return $errors;
 	}
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- core verifies the lost-password nonce; we only read the address to score it.
-	$login  = isset( $_POST['user_login'] ) ? sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) : '';
+	$login = isset( $_POST['user_login'] ) ? sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) : '';
+	// Staff locked out of their password must always be able to reset it.
+	$account = '' !== $login ? get_user_by( is_email( $login ) ? 'email' : 'login', $login ) : false;
+	if ( $account && ! lynbro_antispam_login_needs_scoring( $account ) ) {
+		return $errors;
+	}
 	$result = lynbro_antispam_guard(
 		array(
 			'source'  => 'wp-lostpassword',

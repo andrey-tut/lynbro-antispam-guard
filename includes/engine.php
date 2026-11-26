@@ -266,6 +266,13 @@ function lynbro_antispam_check_timetrap( $context ) {
 	if ( ! lynbro_antispam_option( 'timetrap' ) ) {
 		return null;
 	}
+	// A sign-in is scored only after the password checked out, and password
+	// managers fill and send the form in well under the minimum: here speed
+	// says nothing, and with a missing widget answer it used to add up to a
+	// refusal for a real person.
+	if ( in_array( (string) $context['source'], array( 'wp-login', 'woo-login' ), true ) ) {
+		return null;
+	}
 	$issued = lynbro_antispam_verify_token( (string) lynbro_antispam_posted( $context, lynbro_antispam_token_name() ) );
 	if ( false === $issued ) {
 		return null; // No usable token: that is the token check's business, not ours.

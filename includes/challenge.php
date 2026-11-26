@@ -28,14 +28,14 @@ function lynbro_antispam_challenge_providers() {
 	return array(
 		'turnstile' => array(
 			'label'  => 'Cloudflare Turnstile',
-			'verify' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-			'script' => 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lynbroAntiSpamChallengeReady',
+			'verify' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- server-side token check, not an asset.
+			'script' => 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lynbroAntiSpamChallengeReady', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- the challenge service works only with its own script; opt-in, listed under External Services.
 			'field'  => 'cf-turnstile-response',
 		),
 		'recaptcha' => array(
 			'label'  => 'Google reCAPTCHA v3',
 			'verify' => 'https://www.google.com/recaptcha/api/siteverify',
-			'script' => 'https://www.google.com/recaptcha/api.js?onload=lynbroAntiSpamChallengeReady&render=%s',
+			'script' => 'https://www.google.com/recaptcha/api.js?onload=lynbroAntiSpamChallengeReady&render=%s', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- the challenge service works only with its own script; opt-in, listed under External Services.
 			'field'  => 'g-recaptcha-response',
 		),
 		'hcaptcha'  => array(
@@ -345,9 +345,19 @@ function lynbro_antispam_check_challenge( $context ) {
 	if ( isset( $context['challenge'] ) && false === $context['challenge'] ) {
 		return null;
 	}
-	$token  = (string) lynbro_antispam_posted( $context, lynbro_antispam_challenge_field( $provider ) );
+	if ( lynbro_antispam_agent_allowed( $context ) ) {
+		return null; // Owner-listed agent (an uptime monitor, an own script): no challenge.
+	}
+	$auth  = lynbro_antispam_is_auth_source( isset( $context['source'] ) ? (string) $context['source'] : '' );
+	$token = (string) lynbro_antispam_posted( $context, lynbro_antispam_challenge_field( $provider ) );
+	$label = lynbro_antispam_challenge_label( $provider );
+	if ( $auth ) {
+		lynbro_antispam_auth_count( '' === $token );
+	}
+	if ( $auth && '' === $token ) {
+		return lynbro_antispam_challenge_missing_reason( $provider, $context, $label );
+	}
 	$result = lynbro_antispam_challenge_verify( $provider, $token, isset( $context['ip'] ) ? (string) $context['ip'] : '' );
-	$label  = lynbro_antispam_challenge_label( $provider );
 	$detail = $provider . ( $result['codes'] ? ':' . implode( ',', $result['codes'] ) : '' );
 	if ( null !== $result['score'] ) {
 		$detail .= sprintf( ' score=%.1f', $result['score'] );
@@ -374,6 +384,14 @@ function lynbro_antispam_check_challenge( $context ) {
 				/* translators: %s: provider name, e.g. "Cloudflare Turnstile". */
 				$text = sprintf( __( 'Failed the %s challenge', 'lynbro-antispam-guard' ), $label );
 			}
+			if ( $auth ) {
+				if ( in_array( 'missing-input-response', $result['codes'], true ) ) {
+					return lynbro_antispam_challenge_missing_reason( $provider, $context, $label );
+				}
+				// Sign-in: below block_at by default, so a failed widget alone
+				// only holds the attempt, and a hold on sign-in lets it through.
+				return lynbro_antispam_reason( 'challenge', $text, (int) lynbro_antispam_option( 'auth_challenge_points' ), $detail );
+			}
 			return lynbro_antispam_reason( 'challenge', $text, (int) lynbro_antispam_option( 'challenge_points' ), $detail );
 		default:
 			// "config" or "down": not something the visitor did. Score on the
@@ -387,6 +405,190 @@ function lynbro_antispam_check_challenge( $context ) {
 				$detail
 			);
 	}
+}
+
+/* -------------------------------------------------------------------------
+ * Sign-in fail-safe
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Is this a sign-in form: login, registration or lost password (WordPress or WooCommerce)?
+ *
+ * @param string $source Context source.
+ * @return bool
+ */
+function lynbro_antispam_is_auth_source( $source ) {
+	$auth = in_array( (string) $source, array( 'wp-login', 'wp-register', 'wp-lostpassword', 'woo-login', 'woo-register', 'woo-lostpassword' ), true );
+	/**
+	 * Filter whether a context source is a sign-in form, where a missing challenge
+	 * answer never blocks on its own.
+	 *
+	 * @param bool   $auth   Whether it is a sign-in form.
+	 * @param string $source Context source.
+	 */
+	return (bool) apply_filters( 'lynbro_antispam_is_auth_source', $auth, (string) $source );
+}
+
+/**
+ * A sign-in form arrived without any answer from the challenge widget.
+ *
+ * The widget did not run, failed to load, or the provider stopped issuing
+ * answers (oksana.dk, 2026-09-09: every sign-in was refused, whatever the
+ * password). That is the same evidence as a missing form token — "the page
+ * script never ran" — so it costs token_points, and nothing at all when the
+ * form token is missing too, because then it is one cause counted twice.
+ *
+ * @param string              $provider Provider id.
+ * @param array<string,mixed> $context  Context.
+ * @param string              $label    Provider name.
+ * @return array<string,mixed>
+ */
+function lynbro_antispam_challenge_missing_reason( $provider, $context, $label ) {
+	$points = (int) lynbro_antispam_option( 'token_points' );
+	if ( lynbro_antispam_option( 'token' ) && false === lynbro_antispam_verify_token( (string) lynbro_antispam_posted( $context, lynbro_antispam_token_name() ) ) ) {
+		$points = 0;
+	}
+	return lynbro_antispam_reason(
+		'challenge_missing',
+		/* translators: %s: provider name, e.g. "Cloudflare Turnstile". */
+		sprintf( __( 'No answer from the %s widget on a sign-in form — counted like a missing form token, never as a failed challenge', 'lynbro-antispam-guard' ), $label ),
+		$points,
+		$provider . ':missing-input-response'
+	);
+}
+
+/**
+ * Whether the visitor's user agent is on the owner's allow_agents list.
+ *
+ * @param array<string,mixed> $context Context.
+ * @return bool
+ */
+function lynbro_antispam_agent_allowed( $context ) {
+	$agents = lynbro_antispam_list( 'allow_agents' );
+	if ( ! $agents ) {
+		return false;
+	}
+	$ua = isset( $context['user_agent'] ) ? (string) $context['user_agent'] : '';
+	if ( '' === $ua && isset( $_SERVER['HTTP_USER_AGENT'] ) ) {
+		$ua = sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) );
+	}
+	$ua = strtolower( $ua );
+	if ( '' === $ua ) {
+		return false;
+	}
+	foreach ( $agents as $agent ) {
+		if ( '' !== $agent && false !== strpos( $ua, $agent ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Transient key of the sign-in counter for an hour.
+ *
+ * @param int $offset Hours back from now.
+ * @return string
+ */
+function lynbro_antispam_auth_counter_key( $offset = 0 ) {
+	return 'lynbro_antispam_auth_missing_' . gmdate( 'YmdH', time() - $offset * HOUR_IN_SECONDS );
+}
+
+/**
+ * Count one scored sign-in, and whether its challenge answer was missing.
+ *
+ * @param bool $missing No answer from the widget.
+ * @return void
+ */
+function lynbro_antispam_auth_count( $missing ) {
+	$key  = lynbro_antispam_auth_counter_key();
+	$data = get_transient( $key );
+	$data = is_array( $data ) ? $data : array(
+		'seen'    => 0,
+		'missing' => 0,
+	);
+	++$data['seen'];
+	if ( $missing ) {
+		++$data['missing'];
+	}
+	set_transient( $key, $data, 2 * HOUR_IN_SECONDS );
+}
+
+/**
+ * Is the widget failing on sign-in forms right now?
+ *
+ * More than 5 sign-ins in this or the previous hour without a widget answer,
+ * and more than half of all scored sign-ins in that hour. Only a warning: the
+ * challenge is never switched off by itself.
+ *
+ * @return array{missing:int,seen:int}|false The worst hour, or false.
+ */
+function lynbro_antispam_auth_spike() {
+	foreach ( array( 0, 1 ) as $offset ) {
+		$data = get_transient( lynbro_antispam_auth_counter_key( $offset ) );
+		if ( ! is_array( $data ) ) {
+			continue;
+		}
+		$missing = (int) ( $data['missing'] ?? 0 );
+		$seen    = (int) ( $data['seen'] ?? 0 );
+		if ( $missing > 5 && $missing * 2 > $seen ) {
+			return array(
+				'missing' => $missing,
+				'seen'    => $seen,
+			);
+		}
+	}
+	return false;
+}
+
+/**
+ * Site Health: is the challenge answering on sign-in forms?
+ *
+ * @param array<string,mixed> $tests Registered tests.
+ * @return array<string,mixed>
+ */
+function lynbro_antispam_site_health_tests( $tests ) {
+	$tests['direct']['lynbro_antispam_auth_challenge'] = array(
+		'label' => __( 'Anti-Spam challenge on sign-in forms', 'lynbro-antispam-guard' ),
+		'test'  => 'lynbro_antispam_site_health_auth',
+	);
+	return $tests;
+}
+add_filter( 'site_status_tests', 'lynbro_antispam_site_health_tests' );
+
+/**
+ * The Site Health test itself.
+ *
+ * @return array<string,mixed>
+ */
+function lynbro_antispam_site_health_auth() {
+	$spike  = lynbro_antispam_challenge_active() ? lynbro_antispam_auth_spike() : false;
+	$result = array(
+		'label'       => __( 'The challenge widget answers on sign-in forms', 'lynbro-antispam-guard' ),
+		'status'      => 'good',
+		'badge'       => array(
+			'label' => __( 'Security', 'lynbro-antispam-guard' ),
+			'color' => 'blue',
+		),
+		'description' => '<p>' . esc_html__( 'Log in, registration and lost-password forms get answers from the challenge widget, or no challenge is in use.', 'lynbro-antispam-guard' ) . '</p>',
+		'actions'     => '',
+		'test'        => 'lynbro_antispam_auth_challenge',
+	);
+	if ( $spike ) {
+		$result['label']       = __( 'Turnstile is not issuing tokens on the sign-in page — check the widget and the keys', 'lynbro-antispam-guard' );
+		$result['status']      = 'recommended';
+		$result['badge']['color'] = 'orange';
+		$result['description'] = '<p>' . esc_html(
+			sprintf(
+				/* translators: 1: sign-ins without a widget answer, 2: sign-ins checked. */
+				__( '%1$d of %2$d sign-ins in the last hour arrived without an answer from the challenge widget. Lynbro Anti-Spam does not lock anyone out for that, but the widget is not protecting the form.', 'lynbro-antispam-guard' ),
+				(int) $spike['missing'],
+				(int) $spike['seen']
+			)
+		) . '</p>';
+		$result['actions']     = sprintf( '<p><a href="%s">%s</a></p>', esc_url( admin_url( 'admin.php?page=lynbro-antispam-settings#lynbro-as-challenge' ) ), esc_html__( 'Check the challenge settings', 'lynbro-antispam-guard' ) );
+	}
+	return $result;
 }
 
 /* -------------------------------------------------------------------------
@@ -610,26 +812,61 @@ function lynbro_antispam_challenge_script_settings() {
 		'provider' => $provider,
 		'siteKey'  => $keys['site_key'],
 		'theme'    => (string) lynbro_antispam_option( 'challenge_theme', 'auto' ),
+		'size'     => (string) lynbro_antispam_option( 'challenge_size', 'normal' ),
+		'language' => (string) lynbro_antispam_option( 'challenge_language', 'auto' ),
 		'action'   => (string) lynbro_antispam_option( 'recaptcha_action', 'submit' ),
+		// Lazy loading: the browser script adds the provider's script itself, when
+		// a guarded form is near the screen, touched or sent (see public/antispam.js).
+		'script'   => lynbro_antispam_challenge_lazy() ? lynbro_antispam_challenge_script_url( $provider ) : '',
 	);
 }
 
 /**
- * Enqueue the provider's script. WordPress prints a handle once, however often
- * this runs, and one handle is shared by every provider so two can never load.
+ * Whether the provider's script waits for the form (default) or loads with the page.
+ *
+ * @return bool
+ */
+function lynbro_antispam_challenge_lazy() {
+	$lazy = 'page' !== (string) lynbro_antispam_option( 'challenge_load', 'lazy' );
+	/**
+	 * Load the challenge provider's script only when a guarded form is used.
+	 *
+	 * @param bool $lazy True (default): on view, focus or submit of the form; false: with the page.
+	 */
+	return (bool) apply_filters( 'lynbro_antispam_challenge_lazy', $lazy );
+}
+
+/**
+ * The provider's script address, with the site key where the provider wants it.
+ *
+ * @param string $provider Provider id.
+ * @return string
+ */
+function lynbro_antispam_challenge_script_url( $provider ) {
+	$info = lynbro_antispam_challenge_provider_info( $provider );
+	if ( ! $info ) {
+		return '';
+	}
+	$src = $info['script'];
+	if ( 'recaptcha' === $provider ) {
+		$keys = lynbro_antispam_challenge_keys( $provider );
+		$src  = sprintf( $src, rawurlencode( $keys['site_key'] ) );
+	}
+	return $src;
+}
+
+/**
+ * Enqueue the provider's script — only when the site loads it with the page.
+ * Lazy (the default) leaves it to public/antispam.js, which adds it once, async,
+ * when a guarded form is near the screen, touched or sent. WordPress prints a
+ * handle once, and one handle is shared by every provider so two can never load.
  *
  * @return void
  */
 function lynbro_antispam_challenge_enqueue() {
 	$provider = lynbro_antispam_challenge_provider();
-	if ( '' === $provider ) {
+	if ( '' === $provider || lynbro_antispam_challenge_lazy() ) {
 		return;
 	}
-	$info = lynbro_antispam_challenge_provider_info( $provider );
-	$src  = $info['script'];
-	if ( 'recaptcha' === $provider ) {
-		$keys = lynbro_antispam_challenge_keys( $provider );
-		$src  = sprintf( $src, rawurlencode( $keys['site_key'] ) );
-	}
-	wp_enqueue_script( 'lynbro-antispam-challenge', $src, array( 'lynbro-antispam' ), LYNBRO_ANTISPAM_VERSION, true );
+	wp_enqueue_script( 'lynbro-antispam-challenge', lynbro_antispam_challenge_script_url( $provider ), array( 'lynbro-antispam' ), LYNBRO_ANTISPAM_VERSION, array( 'in_footer' => true, 'strategy' => 'async' ) );
 }
