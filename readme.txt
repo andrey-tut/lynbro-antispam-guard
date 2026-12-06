@@ -4,7 +4,7 @@ Tags: antispam, spam protection, honeypot, turnstile, comment spam
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.4
+Stable tag: 0.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,11 +27,11 @@ twice.
 That last part is the whole point. Every anti-spam tool makes mistakes. The ones
 that cost you customers are the ones that make mistakes invisibly.
 
-**Nothing a customer writes is lost**
+**Held messages are kept for you**
 
 When a contact form message is held, the form plugin treats it as spam and
-sends you nothing. Lynbro Antispam Guard keeps the whole message — every field, with
-its name — and the log opens it for you. One click sends it to your own inbox
+sends you nothing. Lynbro Antispam Guard keeps the message — every field with its
+name, up to 5,000 characters — and the log opens it for you. One click sends it to your own inbox
 with the sender as the reply-to address, so answering is one more click in your
 mail program; another opens a reply straight away. A small counter next to
 **Anti-Spam** in the menu tells you how many held messages arrived since you
@@ -248,7 +248,7 @@ a form, so there the local checks run and the challenge widget is not shown.
 
 = A contact form message was held. Where is it? =
 
-In **Anti-Spam → Log**, opened in full. "Send to my inbox" e-mails it to you
+In **Anti-Spam → Log** (every field with its name, up to 5,000 characters). "Send to my inbox" e-mails it to you
 with the sender as the reply-to address; "Reply by e-mail" starts an answer
 straight away; "Not spam" adds the sender to your allow list so it does not
 happen again. The counter next to Anti-Spam in the menu shows how many held
@@ -285,11 +285,15 @@ visit got.
 == Screenshots ==
 
 1. The overview: what has been stopped, and which checks are doing the work.
-2. The log: every stopped submission with the reason, the held message in full, and "Not spam", "Send to my inbox" and "Reply by e-mail".
+2. The log: every stopped submission with the reason, the held message (up to 5,000 characters), and "Not spam", "Send to my inbox" and "Reply by e-mail".
 3. Settings: where to guard — every form plugin it knows — and credit for commenters you approved before.
 4. An optional challenge provider on your own keys: Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha, with a key test.
 
 == Changelog ==
+
+= 0.4.5 =
+* Move from Simple Cloudflare Turnstile: its switches only ever turn protection on. A form where it showed no challenge keeps our local checks; its "skip signed-in users" switch (challenge only) no longer turns on "Skip visitors who are signed in" (all checks); Gravity Forms, Jetpack, Kadence and SureForms forms are listed as not protected instead of being counted under Contact forms.
+* Readme: held messages are kept up to 5,000 characters, said the same way everywhere.
 
 = 0.4.4 =
 * A form sent before the challenge answered no longer waits the full 8 seconds when the answer cannot come: if the provider's script is blocked (an ad blocker, a network filter) or the widget reports an error or an unsupported browser, the form goes at once and the server decides on its local checks, as it does without an answer.
@@ -324,7 +328,7 @@ visit got.
 * Lynbro admin screens now read the plugin's bundled translations (languages/) when WordPress has no language pack for it, so a Danish admin sees Danish instead of English.
 
 = 0.3.0 =
-* Held contact-form messages are kept in full (every field with its name, up to 5,000 characters) and open in the log; "Send to my inbox" e-mails one to you with the sender as reply-to, and "Reply by e-mail" starts an answer.
+* Held contact-form messages are kept (every field with its name, up to 5,000 characters) and open in the log; "Send to my inbox" e-mails one to you with the sender as reply-to, and "Reply by e-mail" starts an answer.
 * A counter next to Anti-Spam in the menu shows held form messages that arrived since you last opened the log.
 * Commenters with an approved comment start with a few points of credit (setting, on by default).
 * Formidable Forms and Ninja Forms are guarded.
@@ -367,7 +371,7 @@ The challenge widget loads only when a form is used: faster pages, same protecti
 Sign-in no longer refuses people when the challenge widget fails to answer. Recommended for every site using Turnstile, reCAPTCHA or hCaptcha on the login form.
 
 = 0.3.0 =
-Held contact-form messages are kept in full and can be sent to your inbox; Formidable Forms and Ninja Forms; privacy export and erasure. Settings carry over.
+Held contact-form messages are kept (up to 5,000 characters) and can be sent to your inbox; Formidable Forms and Ninja Forms; privacy export and erasure. Settings carry over.
 
 = 0.2.0 =
 Adds Google reCAPTCHA v3 and hCaptcha next to Turnstile, a key test, and a fix for the Turnstile widget not showing. Turnstile settings carry over.

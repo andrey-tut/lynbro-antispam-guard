@@ -169,19 +169,35 @@ function lynbro_antispam_sct_plan( $sct, $current ) {
 		$notes[] = __( 'The widget is always shown here; the "appearance" setting of Simple Cloudflare Turnstile is not carried over.', 'lynbro-antispam-guard' );
 	}
 
-	// Where it appears. The four WordPress forms follow the old switches exactly.
-	$core = array(
+	// Where it appears. Old switches only ever switch our guard on: in Simple
+	// Cloudflare Turnstile "off" meant "no challenge here", while our protect_*
+	// switches also run the local checks (honeypot, form token, timing, links),
+	// so "off" must not take those away.
+	$core   = array(
 		'cfturnstile_login'    => 'protect_login',
 		'cfturnstile_register' => 'protect_register',
 		'cfturnstile_reset'    => 'protect_lostpass',
 		'cfturnstile_comment'  => 'protect_comments',
 	);
+	$labels = array(
+		'protect_login'    => __( 'Log in', 'lynbro-antispam-guard' ),
+		'protect_register' => __( 'Registration', 'lynbro-antispam-guard' ),
+		'protect_lostpass' => __( 'Lost password', 'lynbro-antispam-guard' ),
+		'protect_comments' => __( 'Comments', 'lynbro-antispam-guard' ),
+	);
+	$left   = __( 'left as it is', 'lynbro-antispam-guard' );
 	foreach ( $core as $from => $to ) {
 		if ( ! array_key_exists( $from, $sct ) ) {
 			continue;
 		}
-		$new[ $to ] = $on( $from ) ? 1 : 0;
-		$row( $from, $on( $from ) ? $yes : $no, $to, $on( $from ) ? $yes : $no );
+		if ( $on( $from ) ) {
+			$new[ $to ] = 1;
+			$row( $from, $yes, $to, $yes );
+		} else {
+			$row( $from, $no, $to, $left );
+			/* translators: %s: a form under "Where to guard", e.g. Log in. */
+			$notes[] = sprintf( __( 'Simple Cloudflare Turnstile showed no challenge on "%s". That switch under Where to guard is left as it is, so the local checks keep guarding the form; with Turnstile chosen the widget appears there too.', 'lynbro-antispam-guard' ), $labels[ $to ] );
+		}
 	}
 	// Woo account forms and form plugins: only ever switched on. Forms that
 	// carried the old [cf7-simple-turnstile] tag were protected without any of
@@ -192,10 +208,24 @@ function lynbro_antispam_sct_plan( $sct, $current ) {
 			$row( $from, $yes, 'protect_woo', $yes );
 		}
 	}
-	foreach ( array( 'cfturnstile_cf7_all', 'cfturnstile_wpforms', 'cfturnstile_fluent', 'cfturnstile_formidable', 'cfturnstile_forminator', 'cfturnstile_gravity', 'cfturnstile_elementor', 'cfturnstile_jetpack', 'cfturnstile_kadence', 'cfturnstile_sureforms' ) as $from ) {
+	// Only the form plugins this plugin guards (includes/integrations/).
+	foreach ( array( 'cfturnstile_cf7_all', 'cfturnstile_wpforms', 'cfturnstile_fluent', 'cfturnstile_formidable', 'cfturnstile_forminator', 'cfturnstile_elementor' ) as $from ) {
 		if ( $on( $from ) ) {
 			$new['protect_forms'] = 1;
 			$row( $from, $yes, 'protect_forms', $yes );
+		}
+	}
+	$unsupported = array(
+		'cfturnstile_gravity'   => 'Gravity Forms',
+		'cfturnstile_jetpack'   => 'Jetpack Forms',
+		'cfturnstile_kadence'   => 'Kadence Forms',
+		'cfturnstile_sureforms' => 'SureForms',
+	);
+	foreach ( $unsupported as $from => $label ) {
+		if ( $on( $from ) ) {
+			$row( $from, $yes, '—', __( 'not protected', 'lynbro-antispam-guard' ) );
+			/* translators: %s: name of a form plugin, e.g. Gravity Forms. */
+			$notes[] = sprintf( __( '%s: Simple Cloudflare Turnstile protected these forms, Lynbro Antispam Guard does not. Keep Simple Cloudflare Turnstile active for them, or give them other protection, before you deactivate it.', 'lynbro-antispam-guard' ), $label );
 		}
 	}
 	if ( $on( 'cfturnstile_woo_checkout' ) || $on( 'cfturnstile_woo_checkout_pay' ) ) {
@@ -215,9 +245,11 @@ function lynbro_antispam_sct_plan( $sct, $current ) {
 		$new['allow_agents'] = lynbro_antispam_sanitize_list( implode( "\n", array_merge( lynbro_antispam_sct_lines( $current['allow_agents'] ?? '' ), $agents ) ) );
 		$row( 'cfturnstile_whitelist_agents', implode( ', ', $agents ), 'allow_agents', implode( ', ', $agents ) );
 	}
+	// The old switch skipped only the challenge for signed-in users; our
+	// skip_logged_in skips every check, so it is not changed by the import.
 	if ( $on( 'cfturnstile_whitelist_users' ) ) {
-		$new['skip_logged_in'] = 1;
-		$row( 'cfturnstile_whitelist_users', $yes, 'skip_logged_in', $yes );
+		$row( 'cfturnstile_whitelist_users', $yes, 'skip_logged_in', $left );
+		$notes[] = __( 'Simple Cloudflare Turnstile skipped the challenge for signed-in users. "Skip visitors who are signed in" here skips all checks, not only the challenge, so the import does not change it; set it yourself under Where to guard.', 'lynbro-antispam-guard' );
 	}
 
 	// Messages and fail-safe.

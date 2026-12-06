@@ -1,60 +1,45 @@
-# Copyright (C) 2026 Lynbro
-# This file is distributed under the GPLv2 or later.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the lynbro-antispam-guard 0.4.5 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Lynbro Antispam Guard 0.4.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lynbro-antispam-guard\n"
+"Project-Id-Version: lynbro-antispam-guard 0.4.5\n"
+"Report-Msgid-Bugs-To: https://soge.dk\n"
+"POT-Creation-Date: 2026-11-30 01:23+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T07:51:31+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: lynbro-antispam-guard\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#. Plugin Name of the plugin
-#: lynbro-antispam-guard.php
-#: admin/dashboard.php:33
-#: includes/privacy.php:52
-msgid "Lynbro Antispam Guard"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: lynbro-antispam-guard.php
-msgid "https://plugins.lynbro.dk/lynbro-antispam-guard"
-msgstr ""
-
-#. Description of the plugin
-#: lynbro-antispam-guard.php
-msgid "Stop comment, login and form spam with local checks that need no account and no external service — plus an optional challenge from Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha on your own keys. Every blocked attempt is logged with the reason and can be released in one click."
-msgstr ""
-
-#. Author of the plugin
-#: lynbro-antispam-guard.php
-msgid "Lynbro"
-msgstr ""
-
-#. Author URI of the plugin
-#: lynbro-antispam-guard.php
-msgid "https://lynbro.dk"
-msgstr ""
-
-#: admin/dashboard.php:17
-#: admin/log-page.php:228
-#: admin/settings.php:107
+#: admin/dashboard.php:17 admin/log-page.php:228 admin/settings.php:107
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: admin/dashboard.php:37
-msgid "Every check runs on this site. Nothing is sent anywhere unless you choose a challenge provider and enter your own keys."
+#: admin/dashboard.php:33 includes/privacy.php:52
+msgid "Lynbro Antispam Guard"
 msgstr ""
 
-#. translators: 1: submissions without a token, 2: submissions checked in the same day.
+#: admin/dashboard.php:37
+msgid ""
+"Every check runs on this site. Nothing is sent anywhere unless you choose a "
+"challenge provider and enter your own keys."
+msgstr ""
+
 #: admin/dashboard.php:46
 #, php-format
-msgid "%1$d of the %2$d submissions checked in the last day arrived without a form token. When it is nearly all of them, the token is not catching spam — the small script that fetches it cannot reach this site's REST API. Check that /wp-json/ is reachable to visitors, or switch the form-token check off below; the other checks carry on either way."
+msgid ""
+"%1$d of the %2$d submissions checked in the last day arrived without a form "
+"token. When it is nearly all of them, the token is not catching spam — the "
+"small script that fetches it cannot reach this site's REST API. Check that /"
+"wp-json/ is reachable to visitors, or switch the form-token check off below; "
+"the other checks carry on either way."
 msgstr ""
 
 #: admin/dashboard.php:60
@@ -78,7 +63,9 @@ msgid "What is catching them"
 msgstr ""
 
 #: admin/dashboard.php:83
-msgid "Nothing has been stopped yet. That is a good sign — or the guard has only just been switched on."
+msgid ""
+"Nothing has been stopped yet. That is a good sign — or the guard has only "
+"just been switched on."
 msgstr ""
 
 #: admin/dashboard.php:88
@@ -89,8 +76,7 @@ msgstr ""
 msgid "Times it fired"
 msgstr ""
 
-#: admin/dashboard.php:105
-#: admin/menu.php:75
+#: admin/dashboard.php:105 admin/menu.php:75
 msgid "Settings"
 msgstr ""
 
@@ -98,31 +84,32 @@ msgstr ""
 msgid "Open the log"
 msgstr ""
 
-#. translators: 1: sign-ins without a widget answer, 2: sign-ins checked in the same hour, 3: provider name.
 #: admin/dashboard.php:131
 #, php-format
-msgid "%3$s is not issuing answers on the sign-in page: %1$d of %2$d sign-ins in the last hour arrived without one. Nobody is locked out because of it, but the widget is not protecting the form — check the keys with \"Save and test keys\" and that the widget shows on wp-login.php."
+msgid ""
+"%3$s is not issuing answers on the sign-in page: %1$d of %2$d sign-ins in "
+"the last hour arrived without one. Nobody is locked out because of it, but "
+"the widget is not protecting the form — check the keys with \"Save and test "
+"keys\" and that the widget shows on wp-login.php."
 msgstr ""
 
-#. translators: 1: site name, 2: sender name or address.
 #: admin/log-page.php:93
 #, php-format
 msgid "[%1$s] Held message from %2$s"
 msgstr ""
 
-#. translators: %s: date and time the message arrived.
 #: admin/log-page.php:98
 #, php-format
-msgid "This message was held by Lynbro Antispam Guard on %s, so the form did not send it to you. You asked for it from the Anti-Spam log."
+msgid ""
+"This message was held by Lynbro Antispam Guard on %s, so the form did not "
+"send it to you. You asked for it from the Anti-Spam log."
 msgstr ""
 
-#. translators: %s: sender name and address.
 #: admin/log-page.php:101
 #, php-format
 msgid "From: %s"
 msgstr ""
 
-#. translators: %s: form plugin and form id.
 #: admin/log-page.php:103
 #, php-format
 msgid "Form: %s"
@@ -148,12 +135,8 @@ msgstr ""
 msgid "The message could not be sent. Check that this site can send e-mail."
 msgstr ""
 
-#: admin/log-page.php:262
-#: admin/log-page.php:297
-#: admin/menu.php:56
-#: admin/menu.php:57
-#: includes/privacy.php:64
-#: includes/privacy.php:79
+#: admin/log-page.php:262 admin/log-page.php:297 admin/menu.php:56
+#: admin/menu.php:57 includes/privacy.php:64 includes/privacy.php:79
 #: includes/privacy.php:139
 msgid "Anti-Spam log"
 msgstr ""
@@ -170,21 +153,15 @@ msgstr ""
 msgid "Every verdict"
 msgstr ""
 
-#: admin/log-page.php:275
-#: admin/log-page.php:334
-#: includes/privacy.php:97
+#: admin/log-page.php:275 admin/log-page.php:334 includes/privacy.php:97
 msgid "Refused"
 msgstr ""
 
-#: admin/log-page.php:276
-#: admin/log-page.php:335
-#: includes/privacy.php:98
+#: admin/log-page.php:276 admin/log-page.php:335 includes/privacy.php:98
 msgid "Held"
 msgstr ""
 
-#: admin/log-page.php:277
-#: admin/log-page.php:336
-#: includes/privacy.php:99
+#: admin/log-page.php:277 admin/log-page.php:336 includes/privacy.php:99
 msgid "Passed"
 msgstr ""
 
@@ -213,16 +190,17 @@ msgid "Empty the log"
 msgstr ""
 
 #: admin/log-page.php:294
-msgid "A held comment waits under Comments → Pending. A held contact-form message was not sent to you by the form — open it here, then send it to your own inbox or reply to the sender."
+msgid ""
+"A held comment waits under Comments → Pending. A held contact-form message "
+"was not sent to you by the form — open it here, then send it to your own "
+"inbox or reply to the sender."
 msgstr ""
 
-#: admin/log-page.php:301
-#: admin/settings.php:562
+#: admin/log-page.php:301 admin/settings.php:562
 msgid "When"
 msgstr ""
 
-#: admin/log-page.php:302
-#: includes/privacy.php:109
+#: admin/log-page.php:302 includes/privacy.php:109
 msgid "Where from"
 msgstr ""
 
@@ -230,13 +208,11 @@ msgstr ""
 msgid "Sender"
 msgstr ""
 
-#: admin/log-page.php:304
-#: includes/privacy.php:129
+#: admin/log-page.php:304 includes/privacy.php:129
 msgid "Verdict"
 msgstr ""
 
-#: admin/log-page.php:305
-#: includes/privacy.php:133
+#: admin/log-page.php:305 includes/privacy.php:133
 msgid "Why"
 msgstr ""
 
@@ -244,7 +220,6 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#. translators: %s: the search term.
 #: admin/log-page.php:316
 #, php-format
 msgid "Nothing in the log matches “%s”."
@@ -259,10 +234,11 @@ msgid "The log is empty. It fills up as submissions arrive."
 msgstr ""
 
 #: admin/log-page.php:324
-msgid "Nothing has been stopped. Switch the filter to \"Every verdict\" to see what passed."
+msgid ""
+"Nothing has been stopped. Switch the filter to \"Every verdict\" to see what "
+"passed."
 msgstr ""
 
-#. translators: %d: spam points scored.
 #: admin/log-page.php:368
 #, php-format
 msgid "%d point"
@@ -274,8 +250,7 @@ msgstr[1] ""
 msgid "put back"
 msgstr ""
 
-#: admin/log-page.php:404
-#: includes/privacy.php:125
+#: admin/log-page.php:404 includes/privacy.php:125
 msgid "What was sent"
 msgstr ""
 
@@ -295,7 +270,6 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#. translators: %s: number of held form messages.
 #: admin/menu.php:28
 #, php-format
 msgid "%s held form message to look at"
@@ -303,15 +277,11 @@ msgid_plural "%s held form messages to look at"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/menu.php:37
-#: admin/menu.php:38
-#: includes/lynbro-core/lynbro-core.php:511
+#: admin/menu.php:37 admin/menu.php:38 includes/lynbro-core/lynbro-core.php:511
 msgid "Anti-Spam"
 msgstr ""
 
-#: admin/menu.php:46
-#: admin/menu.php:47
-#: admin/settings.php:112
+#: admin/menu.php:46 admin/menu.php:47 admin/settings.php:112
 msgid "Anti-Spam settings"
 msgstr ""
 
@@ -319,13 +289,15 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
-#: admin/menu.php:76
-#: admin/settings.php:317
+#: admin/menu.php:76 admin/settings.php:317
 msgid "Log"
 msgstr ""
 
 #: admin/menu.php:93
-msgid "Anti-Spam is switched off in <code>wp-config.php</code> (<code>LYNBRO_ANTISPAM_DISABLE</code>). Nothing is guarded and nothing is logged until that line is removed."
+msgid ""
+"Anti-Spam is switched off in <code>wp-config.php</code> "
+"(<code>LYNBRO_ANTISPAM_DISABLE</code>). Nothing is guarded and nothing is "
+"logged until that line is removed."
 msgstr ""
 
 #: admin/settings.php:123
@@ -337,19 +309,17 @@ msgid "How strict"
 msgstr ""
 
 #: admin/settings.php:134
-msgid "Each check that fires adds points. Reach the first number and the submission is held for you to look at; reach the second and it is refused outright."
+msgid ""
+"Each check that fires adds points. Reach the first number and the submission "
+"is held for you to look at; reach the second and it is refused outright."
 msgstr ""
 
 #: admin/settings.php:137
 msgid "Hold for review at"
 msgstr ""
 
-#: admin/settings.php:137
-#: admin/settings.php:138
-#: admin/settings.php:158
-#: admin/settings.php:461
-#: admin/settings.php:462
-#: admin/settings.php:470
+#: admin/settings.php:137 admin/settings.php:138 admin/settings.php:158
+#: admin/settings.php:461 admin/settings.php:462 admin/settings.php:470
 msgid "points"
 msgstr ""
 
@@ -365,19 +335,19 @@ msgstr ""
 msgid "Where to guard"
 msgstr ""
 
-#: admin/settings.php:150
+#: admin/settings.php:150 includes/import-turnstile.php:186
 msgid "Comments"
 msgstr ""
 
-#: admin/settings.php:151
+#: admin/settings.php:151 includes/import-turnstile.php:183
 msgid "Log in"
 msgstr ""
 
-#: admin/settings.php:152
+#: admin/settings.php:152 includes/import-turnstile.php:184
 msgid "Registration"
 msgstr ""
 
-#: admin/settings.php:153
+#: admin/settings.php:153 includes/import-turnstile.php:185
 msgid "Lost password"
 msgstr ""
 
@@ -386,7 +356,9 @@ msgid "Contact forms"
 msgstr ""
 
 #: admin/settings.php:154
-msgid "Contact Form 7, WPForms, Forminator, Fluent Forms, Formidable Forms, Ninja Forms and Elementor forms, when they are installed."
+msgid ""
+"Contact Form 7, WPForms, Forminator, Fluent Forms, Formidable Forms, Ninja "
+"Forms and Elementor forms, when they are installed."
 msgstr ""
 
 #: admin/settings.php:155
@@ -394,7 +366,9 @@ msgid "WooCommerce account forms"
 msgstr ""
 
 #: admin/settings.php:155
-msgid "Registration, log in and lost password. Checkout is never guarded — a paying customer must never be turned away."
+msgid ""
+"Registration, log in and lost password. Checkout is never guarded — a paying "
+"customer must never be turned away."
 msgstr ""
 
 #: admin/settings.php:156
@@ -406,7 +380,10 @@ msgid "Give credit to commenters you have approved before"
 msgstr ""
 
 #: admin/settings.php:157
-msgid "A comment from an e-mail address that already has an approved comment here starts with the points below taken off. It is credit, not a free pass: a filled-in hidden field still holds the comment."
+msgid ""
+"A comment from an e-mail address that already has an approved comment here "
+"starts with the points below taken off. It is credit, not a free pass: a "
+"filled-in hidden field still holds the comment."
 msgstr ""
 
 #: admin/settings.php:158
@@ -425,15 +402,9 @@ msgstr ""
 msgid "Catch anything that fills in a field real visitors cannot see"
 msgstr ""
 
-#: admin/settings.php:169
-#: admin/settings.php:178
-#: admin/settings.php:188
-#: admin/settings.php:217
-#: admin/settings.php:226
-#: admin/settings.php:244
-#: admin/settings.php:253
-#: admin/settings.php:264
-#: admin/settings.php:273
+#: admin/settings.php:169 admin/settings.php:178 admin/settings.php:188
+#: admin/settings.php:217 admin/settings.php:226 admin/settings.php:244
+#: admin/settings.php:253 admin/settings.php:264 admin/settings.php:273
 #: admin/settings.php:458
 msgid "Points"
 msgstr ""
@@ -462,8 +433,7 @@ msgstr ""
 msgid "seconds"
 msgstr ""
 
-#: admin/settings.php:193
-#: includes/lynbro-core/lynbro-core.php:559
+#: admin/settings.php:193 includes/lynbro-core/lynbro-core.php:559
 msgid "Links"
 msgstr ""
 
@@ -479,8 +449,7 @@ msgstr ""
 msgid "Points per extra link"
 msgstr ""
 
-#: admin/settings.php:203
-#: includes/stats.php:177
+#: admin/settings.php:203 includes/stats.php:177
 msgid "Blocked words"
 msgstr ""
 
@@ -497,11 +466,12 @@ msgid "Words"
 msgstr ""
 
 #: admin/settings.php:208
-msgid "One per line. Plain words and phrases — matched anywhere in the text, ignoring case."
+msgid ""
+"One per line. Plain words and phrases — matched anywhere in the text, "
+"ignoring case."
 msgstr ""
 
-#: admin/settings.php:213
-#: includes/stats.php:178
+#: admin/settings.php:213 includes/stats.php:178
 msgid "Throwaway e-mail"
 msgstr ""
 
@@ -530,7 +500,9 @@ msgid "Flag writing in an alphabet you never expect"
 msgstr ""
 
 #: admin/settings.php:233
-msgid "Useful for a single-market site. Leave this off if you hear from customers in several languages."
+msgid ""
+"Useful for a single-market site. Leave this off if you hear from customers "
+"in several languages."
 msgstr ""
 
 #: admin/settings.php:236
@@ -558,16 +530,16 @@ msgid "Flag the same text arriving over and over"
 msgstr ""
 
 #: admin/settings.php:251
-msgid "Counted from the third identical message. Someone who presses send twice because nothing confirmed the first one is never stopped for it."
+msgid ""
+"Counted from the third identical message. Someone who presses send twice "
+"because nothing confirmed the first one is never stopped for it."
 msgstr ""
 
-#: admin/settings.php:252
-#: admin/settings.php:263
+#: admin/settings.php:252 admin/settings.php:263
 msgid "Within"
 msgstr ""
 
-#: admin/settings.php:252
-#: admin/settings.php:263
+#: admin/settings.php:252 admin/settings.php:263
 msgid "minutes"
 msgstr ""
 
@@ -604,7 +576,9 @@ msgid "Always allow"
 msgstr ""
 
 #: admin/settings.php:285
-msgid "One per line: an e-mail address, a whole domain written as @example.com, an IP address or a CIDR range. A match ends the checks immediately."
+msgid ""
+"One per line: an e-mail address, a whole domain written as @example.com, an "
+"IP address or a CIDR range. A match ends the checks immediately."
 msgstr ""
 
 #: admin/settings.php:289
@@ -612,7 +586,8 @@ msgid "Always refuse"
 msgstr ""
 
 #: admin/settings.php:290
-msgid "Same format. A match refuses the submission whatever the other checks say."
+msgid ""
+"Same format. A match refuses the submission whatever the other checks say."
 msgstr ""
 
 #: admin/settings.php:294
@@ -620,22 +595,28 @@ msgid "Skip the challenge for these browsers"
 msgstr ""
 
 #: admin/settings.php:295
-msgid "One per line: part of a user agent, for example an uptime monitor. Only the challenge is skipped; the hidden field and the other checks still apply."
+msgid ""
+"One per line: part of a user agent, for example an uptime monitor. Only the "
+"challenge is skipped; the hidden field and the other checks still apply."
 msgstr ""
 
-#: admin/settings.php:299
-#: admin/settings.php:367
+#: admin/settings.php:299 admin/settings.php:367
 msgid "Challenge provider"
 msgstr ""
 
 #: admin/settings.php:301
-msgid "Optional. Off by default and never required — the checks above work on their own. Choose one provider and enter the keys from your own account with it. The visitor's browser then talks to that provider directly, and your server asks it whether the challenge was passed."
+msgid ""
+"Optional. Off by default and never required — the checks above work on their "
+"own. Choose one provider and enter the keys from your own account with it. "
+"The visitor's browser then talks to that provider directly, and your server "
+"asks it whether the challenge was passed."
 msgstr ""
 
-#. translators: %s: the PHP line to put in wp-config.php
 #: admin/settings.php:307
 #, php-format
-msgid "Locked out of wp-admin? Add %s to wp-config.php: nothing is checked until you remove it again."
+msgid ""
+"Locked out of wp-admin? Add %s to wp-config.php: nothing is checked until "
+"you remove it again."
 msgstr ""
 
 #: admin/settings.php:319
@@ -643,7 +624,9 @@ msgid "Keep a log of checked submissions"
 msgstr ""
 
 #: admin/settings.php:319
-msgid "The log is what lets you see why something was stopped, and put it back if the guard got it wrong."
+msgid ""
+"The log is what lets you see why something was stopped, and put it back if "
+"the guard got it wrong."
 msgstr ""
 
 #: admin/settings.php:320
@@ -655,7 +638,9 @@ msgid "Store the sender's IP address"
 msgstr ""
 
 #: admin/settings.php:321
-msgid "Needed for the volume check and for allow-listing by address. Switch it off to keep less personal data."
+msgid ""
+"Needed for the volume check and for allow-listing by address. Switch it off "
+"to keep less personal data."
 msgstr ""
 
 #: admin/settings.php:322
@@ -675,15 +660,22 @@ msgid "Nothing is loaded from outside and nothing is sent anywhere."
 msgstr ""
 
 #: admin/settings.php:354
-msgid "Usually invisible; shows a small check box only when Cloudflare is unsure. Keys: Cloudflare dashboard → Turnstile."
+msgid ""
+"Usually invisible; shows a small check box only when Cloudflare is unsure. "
+"Keys: Cloudflare dashboard → Turnstile."
 msgstr ""
 
 #: admin/settings.php:358
-msgid "No widget: Google scores each visit from 0.0 (bot) to 1.0 (person) in the background. Use v3 keys from the reCAPTCHA admin console — v2 keys do not work here."
+msgid ""
+"No widget: Google scores each visit from 0.0 (bot) to 1.0 (person) in the "
+"background. Use v3 keys from the reCAPTCHA admin console — v2 keys do not "
+"work here."
 msgstr ""
 
 #: admin/settings.php:362
-msgid "Shows a check box; some visitors get a picture puzzle. Keys: hCaptcha dashboard → Sites, and your account secret."
+msgid ""
+"Shows a check box; some visitors get a picture puzzle. Keys: hCaptcha "
+"dashboard → Sites, and your account secret."
 msgstr ""
 
 #: admin/settings.php:381
@@ -699,7 +691,9 @@ msgid "Score threshold"
 msgstr ""
 
 #: admin/settings.php:399
-msgid "A visit scored below this counts as a failed challenge. 0.5 is Google's own suggestion; lower it if real visitors get stopped."
+msgid ""
+"A visit scored below this counts as a failed challenge. 0.5 is Google's own "
+"suggestion; lower it if real visitors get stopped."
 msgstr ""
 
 #: admin/settings.php:403
@@ -707,7 +701,9 @@ msgid "Action name"
 msgstr ""
 
 #: admin/settings.php:408
-msgid "Shown in the reCAPTCHA admin console next to the scores. Letters, digits, slashes and underscores."
+msgid ""
+"Shown in the reCAPTCHA admin console next to the scores. Letters, digits, "
+"slashes and underscores."
 msgstr ""
 
 #: admin/settings.php:422
@@ -751,7 +747,9 @@ msgid "Language"
 msgstr ""
 
 #: admin/settings.php:444
-msgid "Language: \"auto\" follows the visitor's browser; or a code such as da, en or uk (Turnstile)."
+msgid ""
+"Language: \"auto\" follows the visitor's browser; or a code such as da, en "
+"or uk (Turnstile)."
 msgstr ""
 
 #: admin/settings.php:448
@@ -767,7 +765,10 @@ msgid "With every page"
 msgstr ""
 
 #: admin/settings.php:454
-msgid "The provider's script is about 200 KB. Loaded when needed, it costs nothing on pages where nobody scrolls to the form; a form sent before the answer is ready waits a moment for it."
+msgid ""
+"The provider's script is about 200 KB. Loaded when needed, it costs nothing "
+"on pages where nobody scrolls to the form; a form sent before the answer is "
+"ready waits a moment for it."
 msgstr ""
 
 #: admin/settings.php:461
@@ -779,7 +780,10 @@ msgid "Passed challenge"
 msgstr ""
 
 #: admin/settings.php:464
-msgid "If the provider cannot be reached, or does not accept your keys, the visitor is not held responsible: the submission is scored on the local checks alone and the problem is listed below."
+msgid ""
+"If the provider cannot be reached, or does not accept your keys, the visitor "
+"is not held responsible: the submission is scored on the local checks alone "
+"and the problem is listed below."
 msgstr ""
 
 #: admin/settings.php:468
@@ -791,7 +795,11 @@ msgid "Failed challenge on log in, registration and lost password"
 msgstr ""
 
 #: admin/settings.php:471
-msgid "Nobody is locked out because a widget did not load: on these forms a missing answer counts like a missing form token, and a failed one counts the points above — below \"Refuse at\" by default, so it only refuses together with another sign such as a filled hidden field."
+msgid ""
+"Nobody is locked out because a widget did not load: on these forms a missing "
+"answer counts like a missing form token, and a failed one counts the points "
+"above — below \"Refuse at\" by default, so it only refuses together with "
+"another sign such as a filled hidden field."
 msgstr ""
 
 #: admin/settings.php:472
@@ -803,7 +811,9 @@ msgid "Save and test keys"
 msgstr ""
 
 #: admin/settings.php:480
-msgid "Saves the settings and asks the selected provider whether it accepts the secret key."
+msgid ""
+"Saves the settings and asks the selected provider whether it accepts the "
+"secret key."
 msgstr ""
 
 #: admin/settings.php:507
@@ -859,7 +869,10 @@ msgid "Administrator (always)"
 msgstr ""
 
 #: admin/settings.php:622
-msgid "Their sign-in is never held or refused once the password is right; guessing passwords is a job for a login limiter. Amelia roles count only while Amelia is active."
+msgid ""
+"Their sign-in is never held or refused once the password is right; guessing "
+"passwords is a job for a login limiter. Amelia roles count only while Amelia "
+"is active."
 msgstr ""
 
 #: admin/settings.php:642
@@ -867,15 +880,22 @@ msgid "Move from Simple Cloudflare Turnstile"
 msgstr ""
 
 #: admin/settings.php:644
-msgid "Imported. Click \"Save and test keys\" below to check the keys, sign in once in a private window, then deactivate Simple Cloudflare Turnstile."
+msgid ""
+"Imported. Click \"Save and test keys\" below to check the keys, sign in once "
+"in a private window, then deactivate Simple Cloudflare Turnstile."
 msgstr ""
 
 #: admin/settings.php:647
-msgid "Simple Cloudflare Turnstile and this challenge are both active, so visitors get two widgets on the same form. Deactivate Simple Cloudflare Turnstile once you have checked the import."
+msgid ""
+"Simple Cloudflare Turnstile and this challenge are both active, so visitors "
+"get two widgets on the same form. Deactivate Simple Cloudflare Turnstile "
+"once you have checked the import."
 msgstr ""
 
 #: admin/settings.php:649
-msgid "Its keys, looks, places and allow lists, carried over as shown. Simple Cloudflare Turnstile itself is not changed."
+msgid ""
+"Its keys, looks, places and allow lists, carried over as shown. Simple "
+"Cloudflare Turnstile itself is not changed."
 msgstr ""
 
 #: admin/settings.php:653
@@ -898,13 +918,11 @@ msgstr ""
 msgid "Apply import"
 msgstr ""
 
-#. translators: %d: HTTP status code.
 #: includes/challenge.php:203
 #, php-format
 msgid "HTTP status %d"
 msgstr ""
 
-#. translators: %d: HTTP status code.
 #: includes/challenge.php:208
 #, php-format
 msgid "Unreadable answer, HTTP status %d"
@@ -915,15 +933,21 @@ msgid "The secret key is empty."
 msgstr ""
 
 #: includes/challenge.php:294
-msgid "The secret key is wrong: the provider does not recognise it. Copy it again from the provider's dashboard."
+msgid ""
+"The secret key is wrong: the provider does not recognise it. Copy it again "
+"from the provider's dashboard."
 msgstr ""
 
 #: includes/challenge.php:298
-msgid "The site key and the secret key do not belong together. Check that both come from the same site in the provider's dashboard."
+msgid ""
+"The site key and the secret key do not belong together. Check that both come "
+"from the same site in the provider's dashboard."
 msgstr ""
 
 #: includes/challenge.php:300
-msgid "No challenge answer arrived with the submission. The widget did not run in the visitor's browser."
+msgid ""
+"No challenge answer arrived with the submission. The widget did not run in "
+"the visitor's browser."
 msgstr ""
 
 #: includes/challenge.php:303
@@ -935,7 +959,9 @@ msgid "The challenge answer had expired or had already been used."
 msgstr ""
 
 #: includes/challenge.php:309
-msgid "The provider refused the request as malformed. Check that the keys contain no extra spaces or characters."
+msgid ""
+"The provider refused the request as malformed. Check that the keys contain "
+"no extra spaces or characters."
 msgstr ""
 
 #: includes/challenge.php:311
@@ -943,7 +969,9 @@ msgid "The provider reported an error on its side."
 msgstr ""
 
 #: includes/challenge.php:313
-msgid "The provider could not be reached. Submissions were scored on the local checks only."
+msgid ""
+"The provider could not be reached. Submissions were scored on the local "
+"checks only."
 msgstr ""
 
 #: includes/challenge.php:315
@@ -958,40 +986,36 @@ msgstr ""
 msgid "No challenge provider is selected."
 msgstr ""
 
-#. translators: %s: error code returned by the provider.
 #: includes/challenge.php:322
 #, php-format
 msgid "The provider answered with the error code \"%s\"."
 msgstr ""
 
-#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
 #: includes/challenge.php:371
 #, php-format
 msgid "Passed the %s challenge"
 msgstr ""
 
-#. translators: 1: reCAPTCHA score, 2: configured threshold.
 #: includes/challenge.php:379
 #, php-format
 msgid "reCAPTCHA score %1$.1f is below the threshold of %2$.1f"
 msgstr ""
 
-#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
 #: includes/challenge.php:385
 #, php-format
 msgid "Failed the %s challenge"
 msgstr ""
 
-#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
 #: includes/challenge.php:403
 #, php-format
 msgid "%s could not check this submission; scored on the local checks only"
 msgstr ""
 
-#. translators: %s: provider name, e.g. "Cloudflare Turnstile".
 #: includes/challenge.php:454
 #, php-format
-msgid "No answer from the %s widget on a sign-in form — counted like a missing form token, never as a failed challenge"
+msgid ""
+"No answer from the %s widget on a sign-in form — counted like a missing form "
+"token, never as a failed challenge"
 msgstr ""
 
 #: includes/challenge.php:552
@@ -1007,17 +1031,23 @@ msgid "Security"
 msgstr ""
 
 #: includes/challenge.php:573
-msgid "Log in, registration and lost-password forms get answers from the challenge widget, or no challenge is in use."
+msgid ""
+"Log in, registration and lost-password forms get answers from the challenge "
+"widget, or no challenge is in use."
 msgstr ""
 
 #: includes/challenge.php:578
-msgid "Turnstile is not issuing tokens on the sign-in page — check the widget and the keys"
+msgid ""
+"Turnstile is not issuing tokens on the sign-in page — check the widget and "
+"the keys"
 msgstr ""
 
-#. translators: 1: sign-ins without a widget answer, 2: sign-ins checked.
 #: includes/challenge.php:584
 #, php-format
-msgid "%1$d of %2$d sign-ins in the last hour arrived without an answer from the challenge widget. Lynbro Anti-Spam does not lock anyone out for that, but the widget is not protecting the form."
+msgid ""
+"%1$d of %2$d sign-ins in the last hour arrived without an answer from the "
+"challenge widget. Lynbro Anti-Spam does not lock anyone out for that, but "
+"the widget is not protecting the form."
 msgstr ""
 
 #: includes/challenge.php:589
@@ -1028,53 +1058,52 @@ msgstr ""
 msgid "Enter both the site key and the secret key first."
 msgstr ""
 
-#. translators: 1: provider name, 2: error detail.
 #: includes/challenge.php:702
 #, php-format
 msgid "Could not reach %1$s to test the keys: %2$s"
 msgstr ""
 
-#. translators: 1: provider name, 2: what is wrong.
 #: includes/challenge.php:714
 #, php-format
 msgid "%1$s did not accept the keys. %2$s"
 msgstr ""
 
-#. translators: %s: provider name.
 #: includes/challenge.php:722
 #, php-format
-msgid "%s accepted the secret key. These look like test keys: every answer passes, so switch to your real keys before going live."
+msgid ""
+"%s accepted the secret key. These look like test keys: every answer passes, "
+"so switch to your real keys before going live."
 msgstr ""
 
-#. translators: %s: provider name.
 #: includes/challenge.php:736
 #, php-format
-msgid "%s answered, but it only checks a secret key together with a real visitor's answer. Send a protected form once yourself: a wrong secret key then shows up under \"Recent provider problems\" below, and a wrong site key shows up as a widget error on the page."
+msgid ""
+"%s answered, but it only checks a secret key together with a real visitor's "
+"answer. Send a protected form once yourself: a wrong secret key then shows "
+"up under \"Recent provider problems\" below, and a wrong site key shows up "
+"as a widget error on the page."
 msgstr ""
 
-#. translators: %s: provider name.
 #: includes/challenge.php:745
 #, php-format
-msgid "%s accepted the secret key. Open a page with a protected form to check that the widget appears; a wrong site key shows up there."
+msgid ""
+"%s accepted the secret key. Open a page with a protected form to check that "
+"the widget appears; a wrong site key shows up there."
 msgstr ""
 
-#: includes/engine.php:37
-#: includes/stats.php:185
+#: includes/engine.php:37 includes/stats.php:185
 msgid "Signed-in contributor"
 msgstr ""
 
-#: includes/engine.php:45
-#: includes/stats.php:184
+#: includes/engine.php:45 includes/stats.php:184
 msgid "On the allow list"
 msgstr ""
 
-#: includes/engine.php:133
-#: includes/stats.php:186
+#: includes/engine.php:133 includes/stats.php:186
 msgid "Has an approved comment here already"
 msgstr ""
 
-#: includes/engine.php:205
-#: includes/stats.php:167
+#: includes/engine.php:205 includes/stats.php:167
 msgid "On the deny list"
 msgstr ""
 
@@ -1090,19 +1119,16 @@ msgstr ""
 msgid "Form token was invalid or had expired"
 msgstr ""
 
-#. translators: 1: seconds taken, 2: minimum expected seconds.
 #: includes/engine.php:289
 #, php-format
 msgid "Sent in %1$ds, faster than the %2$ds a person needs"
 msgstr ""
 
-#. translators: 1: number of links found, 2: configured maximum.
 #: includes/engine.php:319
 #, php-format
 msgid "Contains %1$d links, more than the %2$d allowed"
 msgstr ""
 
-#. translators: %s: comma-separated list of matched words.
 #: includes/engine.php:362
 #, php-format
 msgid "Contains blocked words: %s"
@@ -1116,7 +1142,6 @@ msgstr ""
 msgid "Contains script or embed markup"
 msgstr ""
 
-#. translators: %s: comma-separated writing systems, e.g. "cyrillic".
 #: includes/engine.php:446
 #, php-format
 msgid "Written in an unexpected alphabet: %s"
@@ -1130,15 +1155,14 @@ msgstr ""
 msgid "Sent an implausibly short browser identification"
 msgstr ""
 
-#. translators: 1: how many times the same text arrived, 2: window in minutes.
 #: includes/engine.php:504
 #, php-format
 msgid "The same text already arrived %1$d time in the last %2$d minutes"
-msgid_plural "The same text already arrived %1$d times in the last %2$d minutes"
+msgid_plural ""
+"The same text already arrived %1$d times in the last %2$d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: number of submissions, 2: window in minutes.
 #: includes/engine.php:533
 #, php-format
 msgid "%1$d submissions from this address in %2$d minutes"
@@ -1148,8 +1172,10 @@ msgstr ""
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/field.php:129
-msgid "We could not accept this submission because it looked automated. Please try again, or contact us another way."
+#: includes/field.php:133
+msgid ""
+"We could not accept this submission because it looked automated. Please try "
+"again, or contact us another way."
 msgstr ""
 
 #: includes/import-turnstile.php:127
@@ -1161,36 +1187,79 @@ msgid "off"
 msgstr ""
 
 #: includes/import-turnstile.php:141
-msgid "Simple Cloudflare Turnstile has no complete key pair (site key and secret), so the challenge is left as it is."
+msgid ""
+"Simple Cloudflare Turnstile has no complete key pair (site key and secret), "
+"so the challenge is left as it is."
 msgstr ""
 
-#. translators: %s: the invalid size value.
 #: includes/import-turnstile.php:159
 #, php-format
-msgid "The widget size \"%s\" is not one Cloudflare accepts (normal, compact, flexible); an invalid size silently stops Turnstile from issuing answers, so \"normal\" is used."
+msgid ""
+"The widget size \"%s\" is not one Cloudflare accepts (normal, compact, "
+"flexible); an invalid size silently stops Turnstile from issuing answers, so "
+"\"normal\" is used."
 msgstr ""
 
 #: includes/import-turnstile.php:169
-msgid "The widget is always shown here; the \"appearance\" setting of Simple Cloudflare Turnstile is not carried over."
+msgid ""
+"The widget is always shown here; the \"appearance\" setting of Simple "
+"Cloudflare Turnstile is not carried over."
 msgstr ""
 
-#: includes/import-turnstile.php:202
+#: includes/import-turnstile.php:188
+msgid "left as it is"
+msgstr ""
+
+#: includes/import-turnstile.php:199
+#, php-format
+msgid ""
+"Simple Cloudflare Turnstile showed no challenge on \"%s\". That switch under "
+"Where to guard is left as it is, so the local checks keep guarding the form; "
+"with Turnstile chosen the widget appears there too."
+msgstr ""
+
+#: includes/import-turnstile.php:226 includes/import-turnstile.php:232
 msgid "not protected"
 msgstr ""
 
-#: includes/import-turnstile.php:203
-msgid "Simple Cloudflare Turnstile was on the WooCommerce checkout. Lynbro Anti-Spam deliberately leaves the checkout alone: a false positive there costs a sale."
+#: includes/import-turnstile.php:228
+#, php-format
+msgid ""
+"%s: Simple Cloudflare Turnstile protected these forms, Lynbro Antispam Guard "
+"does not. Keep Simple Cloudflare Turnstile active for them, or give them "
+"other protection, before you deactivate it."
 msgstr ""
 
-#: includes/import-turnstile.php:205
-msgid "Contact Form 7 forms with the [cf7-simple-turnstile] tag: the tag prints nothing once Simple Cloudflare Turnstile is deactivated, and Lynbro Anti-Spam adds its own widget to the form."
+#: includes/import-turnstile.php:233
+msgid ""
+"Simple Cloudflare Turnstile was on the WooCommerce checkout. Lynbro Anti-"
+"Spam deliberately leaves the checkout alone: a false positive there costs a "
+"sale."
 msgstr ""
 
-#: includes/import-turnstile.php:230
-msgid "Fail-safe: when Cloudflare cannot be reached, Lynbro Anti-Spam always lets the visitor through on its local checks, so the failover setting is not needed."
+#: includes/import-turnstile.php:235
+msgid ""
+"Contact Form 7 forms with the [cf7-simple-turnstile] tag: the tag prints "
+"nothing once Simple Cloudflare Turnstile is deactivated, and Lynbro Anti-"
+"Spam adds its own widget to the form."
 msgstr ""
 
-#: includes/import-turnstile.php:276
+#: includes/import-turnstile.php:252
+msgid ""
+"Simple Cloudflare Turnstile skipped the challenge for signed-in users. "
+"\"Skip visitors who are signed in\" here skips all checks, not only the "
+"challenge, so the import does not change it; set it yourself under Where to "
+"guard."
+msgstr ""
+
+#: includes/import-turnstile.php:262
+msgid ""
+"Fail-safe: when Cloudflare cannot be reached, Lynbro Anti-Spam always lets "
+"the visitor through on its local checks, so the failover setting is not "
+"needed."
+msgstr ""
+
+#: includes/import-turnstile.php:308
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
@@ -1208,7 +1277,9 @@ msgid "Image Optimizer"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:468
-msgid "Convert to WebP and AVIF, right-size oversized images and lazy-load them — all on your own server."
+msgid ""
+"Convert to WebP and AVIF, right-size oversized images and lazy-load them — "
+"all on your own server."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:471
@@ -1216,7 +1287,9 @@ msgid "AI Studio"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:472
-msgid "Write and illustrate posts with AI on your own OpenAI key — at cost, with no credits in between."
+msgid ""
+"Write and illustrate posts with AI on your own OpenAI key — at cost, with no "
+"credits in between."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:475
@@ -1224,7 +1297,9 @@ msgid "Analytics"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:476
-msgid "Self-hosted, cookieless analytics with funnels. Visitor data never leaves your database."
+msgid ""
+"Self-hosted, cookieless analytics with funnels. Visitor data never leaves "
+"your database."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:479
@@ -1232,7 +1307,9 @@ msgid "Tags"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:480
-msgid "GA4, Tag Manager, Google Ads, Meta Pixel and more without code — each tag waits for consent."
+msgid ""
+"GA4, Tag Manager, Google Ads, Meta Pixel and more without code — each tag "
+"waits for consent."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:483
@@ -1240,7 +1317,9 @@ msgid "Forms"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:484
-msgid "Forms with entries saved for free and no cap, conditional logic checked server-side, and signed webhooks."
+msgid ""
+"Forms with entries saved for free and no cap, conditional logic checked "
+"server-side, and signed webhooks."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:487
@@ -1248,7 +1327,9 @@ msgid "Verify"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:488
-msgid "Catch mistyped e-mail domains and bad phone numbers, and confirm them with a one-time code by e-mail or SMS."
+msgid ""
+"Catch mistyped e-mail domains and bad phone numbers, and confirm them with a "
+"one-time code by e-mail or SMS."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:491
@@ -1256,7 +1337,9 @@ msgid "Cache"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:492
-msgid "Reliable purging for an nginx FastCGI cache and a Redis object cache, with every purge verified against the cache itself."
+msgid ""
+"Reliable purging for an nginx FastCGI cache and a Redis object cache, with "
+"every purge verified against the cache itself."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:495
@@ -1264,7 +1347,9 @@ msgid "Booking"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:496
-msgid "Appointment booking for one business on your own server: services, staff, schedules, reminders and a one-click move from Amelia."
+msgid ""
+"Appointment booking for one business on your own server: services, staff, "
+"schedules, reminders and a one-click move from Amelia."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:499
@@ -1272,7 +1357,9 @@ msgid "Translate"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:500
-msgid "Run your site in several languages, with machine translation on your own OpenAI key — nothing metered, nothing sold by the word."
+msgid ""
+"Run your site in several languages, with machine translation on your own "
+"OpenAI key — nothing metered, nothing sold by the word."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:503
@@ -1280,7 +1367,9 @@ msgid "Contact Buttons"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:504
-msgid "WhatsApp, Messenger, phone and live chat in one fast button — chat scripts load only when a visitor asks."
+msgid ""
+"WhatsApp, Messenger, phone and live chat in one fast button — chat scripts "
+"load only when a visitor asks."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:507
@@ -1288,11 +1377,15 @@ msgid "Shield"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:508
-msgid "Security headers, HTTPS with HSTS, a small firewall against injection probes and the hardening switches every site needs."
+msgid ""
+"Security headers, HTTPS with HSTS, a small firewall against injection probes "
+"and the hardening switches every site needs."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:512
-msgid "Spam checks that run on your own server. No account, no subscription, every block says why — and a held message is never lost."
+msgid ""
+"Spam checks that run on your own server. No account, no subscription, every "
+"block says why — and a held message is never lost."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:515
@@ -1300,7 +1393,9 @@ msgid "Login Guard"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:516
-msgid "Move wp-login.php, limit failed sign-ins and add app-based two-factor — with three ways back in."
+msgid ""
+"Move wp-login.php, limit failed sign-ins and add app-based two-factor — with "
+"three ways back in."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:519
@@ -1308,7 +1403,9 @@ msgid "Cookie Consent"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:520
-msgid "A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject button and 35 languages."
+msgid ""
+"A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject "
+"button and 35 languages."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:523
@@ -1316,7 +1413,9 @@ msgid "Activity Log"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:524
-msgid "Who did what, when and from where — written down on your own server, searchable, exportable, and deleted on your schedule."
+msgid ""
+"Who did what, when and from where — written down on your own server, "
+"searchable, exportable, and deleted on your schedule."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:527
@@ -1324,7 +1423,9 @@ msgid "Data Retention"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:528
-msgid "Find where personal data actually sits in your database, then delete it on a schedule — with a dry run before every deletion."
+msgid ""
+"Find where personal data actually sits in your database, then delete it on a "
+"schedule — with a dry run before every deletion."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:531
@@ -1332,7 +1433,9 @@ msgid "Accessibility"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:532
-msgid "Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No overlay, no page limit."
+msgid ""
+"Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No "
+"overlay, no page limit."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:535
@@ -1340,7 +1443,9 @@ msgid "Site Check"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:536
-msgid "A free website check for your visitors: HTTPS, headers, cookies before consent, accessibility, SPF/DKIM/DMARC — report on screen."
+msgid ""
+"A free website check for your visitors: HTTPS, headers, cookies before "
+"consent, accessibility, SPF/DKIM/DMARC — report on screen."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:539
@@ -1348,7 +1453,9 @@ msgid "SEO"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:540
-msgid "Lean SEO with free LocalBusiness schema, sitemaps and social cards. Nothing phones home."
+msgid ""
+"Lean SEO with free LocalBusiness schema, sitemaps and social cards. Nothing "
+"phones home."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:543
@@ -1356,7 +1463,9 @@ msgid "SMTP Mailer"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:544
-msgid "WordPress email through your own SMTP server — with an email log, resend, a backup connection and failure alerts."
+msgid ""
+"WordPress email through your own SMTP server — with an email log, resend, a "
+"backup connection and failure alerts."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:547
@@ -1364,7 +1473,9 @@ msgid "Newsletter"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:548
-msgid "Self-hosted newsletters with safe sending: consent records, a test after the last edit and approval by typing the exact recipient count."
+msgid ""
+"Self-hosted newsletters with safe sending: consent records, a test after the "
+"last edit and approval by typing the exact recipient count."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:551
@@ -1372,7 +1483,8 @@ msgid "Social Feed"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:552
-msgid "An Instagram feed on your site without a Meta token stored in WordPress."
+msgid ""
+"An Instagram feed on your site without a Meta token stored in WordPress."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:555
@@ -1384,7 +1496,9 @@ msgid "Show your Google reviews without putting an API key in WordPress."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:560
-msgid "Find broken links and manage redirects on your own server, with the reason for every verdict."
+msgid ""
+"Find broken links and manage redirects on your own server, with the reason "
+"for every verdict."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:563
@@ -1392,7 +1506,9 @@ msgid "Danadresse Autofill"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:564
-msgid "Danish address autocomplete and validation for WooCommerce, WPForms, Gravity, Fluent, Formidable and EDD."
+msgid ""
+"Danish address autocomplete and validation for WooCommerce, WPForms, "
+"Gravity, Fluent, Formidable and EDD."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:567
@@ -1400,7 +1516,9 @@ msgid "Soge Lookup"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:568
-msgid "Look up Danish vehicles (DMR) and companies (CVR) by plate, VIN or CVR number."
+msgid ""
+"Look up Danish vehicles (DMR) and companies (CVR) by plate, VIN or CVR "
+"number."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:571
@@ -1408,7 +1526,9 @@ msgid "CVR Checkout"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:572
-msgid "Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES) validation and an EAN/GLN field."
+msgid ""
+"Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES) "
+"validation and an EAN/GLN field."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:575
@@ -1416,7 +1536,9 @@ msgid "Danish Shipping"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:576
-msgid "Free pickup point selection for PostNord and GLS Denmark at the WooCommerce checkout, plus clean shipping methods."
+msgid ""
+"Free pickup point selection for PostNord and GLS Denmark at the WooCommerce "
+"checkout, plus clean shipping methods."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:579
@@ -1424,7 +1546,9 @@ msgid "API Auth"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:580
-msgid "JSON Web Tokens for the REST API that you can actually revoke, with scopes and a journal of refusals."
+msgid ""
+"JSON Web Tokens for the REST API that you can actually revoke, with scopes "
+"and a journal of refusals."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:780
@@ -1439,7 +1563,9 @@ msgid "Lynbro plugins"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:792
-msgid "Generous, privacy-first WordPress plugins — built in Denmark. Free cores, no credits, your data stays on your site."
+msgid ""
+"Generous, privacy-first WordPress plugins — built in Denmark. Free cores, no "
+"credits, your data stays on your site."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:799
@@ -1447,7 +1573,9 @@ msgid "More from Lynbro"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:800
-msgid "The rest of the suite. What is already on this site is marked; nothing installs without you asking for it."
+msgid ""
+"The rest of the suite. What is already on this site is marked; nothing "
+"installs without you asking for it."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:824
@@ -1490,7 +1618,10 @@ msgid "About Lynbro"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:854
-msgid "Lynbro builds genuinely free, privacy-first WordPress plugins with generous free cores — no credits, no paywalls on the essentials, your data on your own site. Made in Denmark."
+msgid ""
+"Lynbro builds genuinely free, privacy-first WordPress plugins with generous "
+"free cores — no credits, no paywalls on the essentials, your data on your "
+"own site. Made in Denmark."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:856
@@ -1502,27 +1633,35 @@ msgid "Suggest a feature or report a bug"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:859
-msgid "Feedback opens our public roadmap on plugins.lynbro.dk in a new tab — nothing is sent from your site."
+msgid ""
+"Feedback opens our public roadmap on plugins.lynbro.dk in a new tab — "
+"nothing is sent from your site."
 msgstr ""
 
-#. translators: 1: version number, 2: plugin folder name, 3: number of distinct versions found.
 #: includes/lynbro-core/lynbro-core.php:885
 #, php-format
-msgid "Shared Lynbro components v%1$s, provided by %2$s (newest of %3$d versions on this site)."
+msgid ""
+"Shared Lynbro components v%1$s, provided by %2$s (newest of %3$d versions on "
+"this site)."
 msgstr ""
 
-#. translators: %s: plugin name.
 #: includes/lynbro-core/lynbro-core.php:1350
 #, php-format
 msgid "Is %s doing its job?"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1354
-msgid "You have used it for a couple of weeks now. If it works for you, a short review on WordPress.org helps other site owners find it — honest ones, critical ones included."
+msgid ""
+"You have used it for a couple of weeks now. If it works for you, a short "
+"review on WordPress.org helps other site owners find it — honest ones, "
+"critical ones included."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1356
-msgid "You have used it for a couple of weeks now. If it works for you — or if something is missing — tell us on our public roadmap. That is how we decide what to build next."
+msgid ""
+"You have used it for a couple of weeks now. If it works for you — or if "
+"something is missing — tell us on our public roadmap. That is how we decide "
+"what to build next."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1361
@@ -1577,7 +1716,6 @@ msgstr ""
 msgid "visitors can create accounts"
 msgstr ""
 
-#. translators: %l: list of reasons, e.g. "WooCommerce is active and the site is set up for Denmark".
 #: includes/lynbro-core/lynbro-core.php:1437
 msgid "Suggested because %l."
 msgstr ""
@@ -1592,7 +1730,9 @@ msgid "Hide suggestions"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1494
-msgid "Other Lynbro plugins that fit what this site uses. Nothing is installed unless you click."
+msgid ""
+"Other Lynbro plugins that fit what this site uses. Nothing is installed "
+"unless you click."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1495
@@ -1600,7 +1740,9 @@ msgid "All Lynbro plugins"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1523
-msgid "Picked from what this site already uses — read on this site, nothing is sent anywhere."
+msgid ""
+"Picked from what this site already uses — read on this site, nothing is sent "
+"anywhere."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1642
@@ -1608,7 +1750,9 @@ msgid "Tools"
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1643
-msgid "Export this plugin&#8217;s settings as a JSON backup, or reset them to defaults. 100% local — nothing leaves your site."
+msgid ""
+"Export this plugin&#8217;s settings as a JSON backup, or reset them to "
+"defaults. 100% local — nothing leaves your site."
 msgstr ""
 
 #: includes/lynbro-core/lynbro-core.php:1649
@@ -1624,25 +1768,41 @@ msgid "Reset to defaults"
 msgstr ""
 
 #: includes/privacy.php:26
-msgid "Suggested text. It describes what Lynbro Antispam Guard does with its default settings; check it against your own settings and adjust it before you use it."
+msgid ""
+"Suggested text. It describes what Lynbro Antispam Guard does with its "
+"default settings; check it against your own settings and adjust it before "
+"you use it."
 msgstr ""
 
 #: includes/privacy.php:27
 msgid "Suggested text:"
 msgstr ""
 
-#. translators: %s: number of days the record is kept.
-#: includes/privacy.php:31
+#: includes/privacy.php:32
 #, php-format
-msgid "To keep spam and automated abuse out of our comments, contact forms and sign-in pages, we check what is sent through them on our own server. For that check we record the time, the form used, the name and e-mail address you entered, your IP address, your message and the result of the check. This record is kept on our own server, is not shared with anyone, and is deleted automatically after %s day."
-msgid_plural "To keep spam and automated abuse out of our comments, contact forms and sign-in pages, we check what is sent through them on our own server. For that check we record the time, the form used, the name and e-mail address you entered, your IP address, your message and the result of the check. This record is kept on our own server, is not shared with anyone, and is deleted automatically after %s days."
+msgid ""
+"To keep spam and automated abuse out of our comments, contact forms and sign-"
+"in pages, we check what is sent through them on our own server. For that "
+"check we record the time, the form used, the name and e-mail address you "
+"entered, your IP address, your message and the result of the check. This "
+"record is kept on our own server, is not shared with anyone, and is deleted "
+"automatically after %s day."
+msgid_plural ""
+"To keep spam and automated abuse out of our comments, contact forms and sign-"
+"in pages, we check what is sent through them on our own server. For that "
+"check we record the time, the form used, the name and e-mail address you "
+"entered, your IP address, your message and the result of the check. This "
+"record is kept on our own server, is not shared with anyone, and is deleted "
+"automatically after %s days."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: name of the challenge service, e.g. Cloudflare Turnstile.
 #: includes/privacy.php:46
 #, php-format
-msgid "Our forms also use %s to tell people from scripts. Your browser loads it from that company, and when you send a form our server asks it whether the check was passed, sending your IP address with the question."
+msgid ""
+"Our forms also use %s to tell people from scripts. Your browser loads it "
+"from that company, and when you send a form our server asks it whether the "
+"check was passed, sending your IP address with the question."
 msgstr ""
 
 #: includes/privacy.php:105
@@ -1662,11 +1822,15 @@ msgid "IP address"
 msgstr ""
 
 #: includes/privacy.php:178
-msgid "The address is on the Anti-Spam allow list. It was kept there; remove it in the Anti-Spam settings if it should go."
+msgid ""
+"The address is on the Anti-Spam allow list. It was kept there; remove it in "
+"the Anti-Spam settings if it should go."
 msgstr ""
 
 #: includes/privacy.php:179
-msgid "The address is on the Anti-Spam deny list. It was kept there to protect the site; remove it in the Anti-Spam settings if it should go."
+msgid ""
+"The address is on the Anti-Spam deny list. It was kept there to protect the "
+"site; remove it in the Anti-Spam settings if it should go."
 msgstr ""
 
 #: includes/stats.php:168
@@ -1723,4 +1887,24 @@ msgstr ""
 
 #: includes/stats.php:183
 msgid "Many submissions from one address"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: lynbro-antispam-guard.php
+msgid "https://plugins.lynbro.dk/lynbro-antispam-guard"
+msgstr ""
+
+#. Description of the plugin
+#: lynbro-antispam-guard.php
+msgid "Stop comment, login and form spam with local checks that need no account and no external service — plus an optional challenge from Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha on your own keys. Every blocked attempt is logged with the reason and can be released in one click."
+msgstr ""
+
+#. Author of the plugin
+#: lynbro-antispam-guard.php
+msgid "Lynbro"
+msgstr ""
+
+#. Author URI of the plugin
+#: lynbro-antispam-guard.php
+msgid "https://lynbro.dk"
 msgstr ""
