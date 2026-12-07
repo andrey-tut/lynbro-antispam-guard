@@ -4,7 +4,7 @@ Tags: antispam, spam protection, honeypot, turnstile, comment spam
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.5
+Stable tag: 0.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -290,6 +290,9 @@ visit got.
 4. An optional challenge provider on your own keys: Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha, with a key test.
 
 == Changelog ==
+
+= 0.4.6 =
+* Danish and Ukrainian translations ship with the plugin, so the settings and messages appear in Danish or Ukrainian right away. They are used until a WordPress.org language pack for that language exists.
 
 = 0.4.5 =
 * Move from Simple Cloudflare Turnstile: its switches only ever turn protection on. A form where it showed no challenge keeps our local checks; its "skip signed-in users" switch (challenge only) no longer turns on "Skip visitors who are signed in" (all checks); Gravity Forms, Jetpack, Kadence and SureForms forms are listed as not protected instead of being counted under Contact forms.
