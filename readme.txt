@@ -4,7 +4,7 @@ Tags: antispam, spam protection, honeypot, turnstile, comment spam
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.6
+Stable tag: 0.4.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,7 +67,7 @@ https://github.com/andrey-tut/lynbro-antispam-guard
   choose. Counted from the third identical message, so a visitor who presses
   send twice is never stopped for it.
 * **Volume** — many submissions from one address in a short time.
-* **Browser** — requests that send no browser identification at all.
+* **Browser** — requests that send no browser identification, or one too short to come from a real browser.
 * **Allow and deny lists** — an address, a whole domain written as
   @example.com, an IP address or a CIDR range.
 
@@ -290,6 +290,10 @@ visit got.
 4. An optional challenge provider on your own keys: Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha, with a key test.
 
 == Changelog ==
+
+= 0.4.7 =
+* The log is readable on a phone: each entry is a card with the verdict, the reasons and "Send to my inbox" on screen, so you no longer have to scroll sideways.
+* The readme now says that the Browser check also counts a browser identification too short to be real, as the plugin has always done.
 
 = 0.4.6 =
 * Danish and Ukrainian translations ship with the plugin, so the settings and messages appear in Danish or Ukrainian right away. They are used until a WordPress.org language pack for that language exists.

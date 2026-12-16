@@ -343,14 +343,14 @@ function lynbro_antispam_render_log_page() {
 					// PHP and leaves the month name in English on a Danish site.
 					$row_time = strtotime( (string) $row->created_at . ' UTC' );
 					?>
-					<td><?php echo esc_html( $row_time ? wp_date( get_option( 'date_format' ) . ' H:i', $row_time ) : (string) $row->created_at ); ?></td>
-					<td>
+					<td data-label="<?php esc_attr_e( 'When', 'lynbro-antispam-guard' ); ?>"><?php echo esc_html( $row_time ? wp_date( get_option( 'date_format' ) . ' H:i', $row_time ) : (string) $row->created_at ); ?></td>
+					<td data-label="<?php esc_attr_e( 'Where from', 'lynbro-antispam-guard' ); ?>">
 						<?php echo esc_html( $row->source ); ?>
 						<?php if ( $row->form ) : ?>
 							<br /><span class="description"><?php echo esc_html( $row->form ); ?></span>
 						<?php endif; ?>
 					</td>
-					<td>
+					<td data-label="<?php esc_attr_e( 'Sender', 'lynbro-antispam-guard' ); ?>">
 						<?php echo esc_html( $row->author ? $row->author : '—' ); ?>
 						<?php if ( $row->email ) : ?>
 							<br /><span class="description"><?php echo esc_html( $row->email ); ?></span>
@@ -359,7 +359,7 @@ function lynbro_antispam_render_log_page() {
 							<br /><span class="description"><?php echo esc_html( $row->ip ); ?></span>
 						<?php endif; ?>
 					</td>
-					<td>
+					<td data-label="<?php esc_attr_e( 'Verdict', 'lynbro-antispam-guard' ); ?>">
 						<strong><?php echo esc_html( isset( $labels[ $row->verdict ] ) ? $labels[ $row->verdict ] : $row->verdict ); ?></strong><br />
 						<span class="description">
 							<?php
@@ -374,7 +374,7 @@ function lynbro_antispam_render_log_page() {
 							<br /><span class="description"><?php esc_html_e( 'put back', 'lynbro-antispam-guard' ); ?></span>
 						<?php endif; ?>
 					</td>
-					<td>
+					<td data-label="<?php esc_attr_e( 'Why', 'lynbro-antispam-guard' ); ?>">
 						<?php if ( ! $reasons ) : ?>
 							—
 						<?php else : ?>
@@ -406,7 +406,7 @@ function lynbro_antispam_render_log_page() {
 							</details>
 						<?php endif; ?>
 					</td>
-					<td>
+					<td data-label="<?php esc_attr_e( 'Actions', 'lynbro-antispam-guard' ); ?>">
 						<?php if ( ! $row->released && 'allow' !== $row->verdict ) : ?>
 							<a href="<?php echo esc_url( lynbro_antispam_log_action_url( 'release', (int) $row->id ) ); ?>">
 								<?php esc_html_e( 'Not spam', 'lynbro-antispam-guard' ); ?>

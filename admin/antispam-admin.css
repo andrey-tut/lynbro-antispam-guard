@@ -190,3 +190,50 @@
 	.lynbro-as-import-map th, .lynbro-as-import-map td { padding: 6px 4px; font-size: 12px; }
 	.lynbro-as-import-map code { font-size: 11px; padding: 0 2px; }
 }
+
+/* Phones: each log entry becomes a card, so the verdict and "Send to my inbox"
+   are on screen without scrolling sideways (audit 2026-12-16). */
+@media screen and (max-width: 600px) {
+	.lynbro-as-log {
+		min-width: 0;
+	}
+
+	.lynbro-as-log thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.lynbro-as-log,
+	.lynbro-as-log tbody,
+	.lynbro-as-log tr,
+	.lynbro-as-log td {
+		display: block;
+		width: auto;
+	}
+
+	.lynbro-as-log tr {
+		border-bottom: 1px solid #c3c4c7;
+		padding: 8px 0;
+	}
+
+	.lynbro-as-log td[data-label] {
+		position: relative;
+		padding: 4px 10px 4px calc(7.5em + 18px);
+	}
+
+	.lynbro-as-log td[data-label]::before {
+		content: attr(data-label);
+		position: absolute;
+		left: 10px;
+		width: 7.5em;
+		font-weight: 600;
+		color: #50575e;
+	}
+
+	.lynbro-as-log td:first-child {
+		min-width: 0;
+	}
+}
