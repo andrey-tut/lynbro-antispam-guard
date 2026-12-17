@@ -4,7 +4,7 @@ Tags: antispam, spam protection, honeypot, turnstile, comment spam
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.7
+Stable tag: 0.4.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -290,6 +290,10 @@ visit got.
 4. An optional challenge provider on your own keys: Cloudflare Turnstile, Google reCAPTCHA v3 or hCaptcha, with a key test.
 
 == Changelog ==
+
+= 0.4.8 =
+* Better Ukrainian and Russian translation: every string was checked a second time by a native-language review against the WordPress.org glossary for the language — Russian loan-words and literal phrasing replaced, plural forms checked, the same terms used throughout.
+* On a phone, wide lists in the plugin screens show each row as a card with labels, so nothing hides past the edge of the screen.
 
 = 0.4.7 =
 * The log is readable on a phone: each entry is a card with the verdict, the reasons and "Send to my inbox" on screen, so you no longer have to scroll sideways.

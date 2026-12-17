@@ -18,8 +18,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: admin/dashboard.php:17 admin/log-page.php:228 admin/settings.php:107
 msgid "You do not have permission to view this page."
@@ -34,27 +33,28 @@ msgid ""
 "Every check runs on this site. Nothing is sent anywhere unless you choose a "
 "challenge provider and enter your own keys."
 msgstr ""
-"Кожна перевірка працює на цьому сайті. Нічого нікуди не надсилається, доки "
-"ви не оберете провайдера перевірки й не введете власні ключі."
+"Кожна перевірка виконується на цьому сайті. Нічого нікуди не надсилається, "
+"доки ви не оберете постачальника сервісу перевірки й не введете власні "
+"ключі."
 
 #: admin/dashboard.php:46
 #, php-format
 msgid ""
 "%1$d of the %2$d submissions checked in the last day arrived without a form "
 "token. When it is nearly all of them, the token is not catching spam — the "
-"small script that fetches it cannot reach this site's REST API. Check that /"
-"wp-json/ is reachable to visitors, or switch the form-token check off below; "
-"the other checks carry on either way."
+"small script that fetches it cannot reach this site's REST API. Check that "
+"/wp-json/ is reachable to visitors, or switch the form-token check off "
+"below; the other checks carry on either way."
 msgstr ""
-"%1$d із %2$d перевірених подань за останню добу надійшли без токена форми. "
-"Якщо їх майже всі, токен не відсікає спам — невеликий скрипт, що його "
-"отримує, не може звернутися до REST API цього сайту. Перевірте, що /wp-json/ "
-"доступний відвідувачам, або вимкніть перевірку токена форми нижче; інші "
-"перевірки працюватимуть у будь-якому разі."
+"Без токена форми надійшло %1$d із %2$d подань, перевірених за останню добу. "
+"Якщо це майже всі подання, токен не виявляє спам — невеликий скрипт, який "
+"отримує його, не може звернутися до REST API цього сайту. Перевірте, чи "
+"доступний відвідувачам шлях /wp-json/, або вимкніть перевірку токена форми "
+"нижче; інші перевірки працюватимуть у будь-якому разі."
 
 #: admin/dashboard.php:60
 msgid "Refused, last 30 days"
-msgstr "Відхилено, за останні 30 днів"
+msgstr "Відхилено за останні 30 днів"
 
 #: admin/dashboard.php:64
 msgid "Held for review"
@@ -62,7 +62,7 @@ msgstr "Затримано на перевірку"
 
 #: admin/dashboard.php:68
 msgid "Submissions checked"
-msgstr "Надсилання перевірено"
+msgstr "Перевірено подань"
 
 #: admin/dashboard.php:72
 msgid "Last 14 days"
@@ -70,7 +70,7 @@ msgstr "Останні 14 днів"
 
 #: admin/dashboard.php:81
 msgid "What is catching them"
-msgstr "Що їх блокує"
+msgstr "Що їх виявляє"
 
 #: admin/dashboard.php:83
 msgid ""
@@ -85,7 +85,7 @@ msgstr "Перевірити"
 
 #: admin/dashboard.php:89
 msgid "Times it fired"
-msgstr "Спрацьовувань"
+msgstr "Кількість спрацьовувань"
 
 #: admin/dashboard.php:105 admin/menu.php:75
 msgid "Settings"
@@ -103,10 +103,11 @@ msgid ""
 "the widget is not protecting the form — check the keys with \"Save and test "
 "keys\" and that the widget shows on wp-login.php."
 msgstr ""
-"%3$s не видає відповіді на сторінці входу: %1$d із %2$d входів за останню "
-"годину відбулися без відповіді. Через це нікого не заблоковано, але віджет "
-"не захищає форму — перевірте ключі за допомогою «Зберегти й перевірити "
-"ключі» та переконайтеся, що віджет відображається на wp-login.php."
+"%3$s не видає відповідей на сторінці входу: %1$d із %2$d спроб входу за "
+"останню годину надійшли без відповіді. Через це нікого не заблоковано, але "
+"віджет не захищає форму — перевірте ключі за допомогою «Зберегти й "
+"перевірити ключі» та переконайтеся, що віджет відображається на wp-"
+"login.php."
 
 #: admin/log-page.php:93
 #, php-format
@@ -119,8 +120,8 @@ msgid ""
 "This message was held by Lynbro Antispam Guard on %s, so the form did not "
 "send it to you. You asked for it from the Anti-Spam log."
 msgstr ""
-"Це повідомлення затримав Lynbro Antispam Guard %s, тож форма вам його не "
-"надіслала. Ви запросили його з журналу Anti-Spam."
+"Lynbro Antispam Guard затримав це повідомлення %s, тож форма не надіслала "
+"його вам. Ви запросили його з журналу спаму."
 
 #: admin/log-page.php:101
 #, php-format
@@ -134,7 +135,9 @@ msgstr "Форма: %s"
 
 #: admin/log-page.php:250
 msgid "Put back, and the sender was added to your allow list."
-msgstr "Повернуто, а відправника додано до вашого списку дозволених."
+msgstr ""
+"Повідомлення повернуто, а відправника додано до переліку дозволених "
+"відправників."
 
 #: admin/log-page.php:251
 msgid "Entry deleted."
@@ -147,26 +150,28 @@ msgstr "Журнал порожній."
 #: admin/log-page.php:253
 msgid "Sent to your own e-mail address. Answering it replies to the sender."
 msgstr ""
-"Надіслано на вашу власну адресу. Відповідь на цей лист піде відправникові."
+"Надіслано на вашу власну адресу e-mail. Якщо відповісти на цей лист, "
+"відповідь отримає відправник."
 
 #: admin/log-page.php:254
 msgid "The message could not be sent. Check that this site can send e-mail."
 msgstr ""
-"Не вдалося надіслати повідомлення. Перевірте, чи сайт уміє надсилати пошту."
+"Не вдалося надіслати повідомлення. Перевірте, чи може цей сайт надсилати "
+"e-mail."
 
 #: admin/log-page.php:262 admin/log-page.php:297 admin/menu.php:56
 #: admin/menu.php:57 includes/privacy.php:64 includes/privacy.php:79
 #: includes/privacy.php:139
 msgid "Anti-Spam log"
-msgstr "Журнал Anti-Spam"
+msgstr "Журнал спаму"
 
 #: admin/log-page.php:271
 msgid "Show which verdicts"
-msgstr "Показувати, які вердикти"
+msgstr "Які вердикти показувати"
 
 #: admin/log-page.php:273
 msgid "Stopped (refused and held)"
-msgstr "Зупинено (відхилено та утримано)"
+msgstr "Зупинено (відхилено та затримано)"
 
 #: admin/log-page.php:274
 msgid "Every verdict"
@@ -182,7 +187,7 @@ msgstr "Затримано"
 
 #: admin/log-page.php:277 admin/log-page.php:336 includes/privacy.php:99
 msgid "Passed"
-msgstr "Пройшло"
+msgstr "Пропущено"
 
 #: admin/log-page.php:279
 msgid "Search the log"
@@ -190,7 +195,7 @@ msgstr "Шукати в журналі"
 
 #: admin/log-page.php:281
 msgid "e-mail, name, address or text"
-msgstr "електронна пошта, ім'я, адреса або текст"
+msgstr "e-mail, ім’я, адреса або текст"
 
 #: admin/log-page.php:282
 msgid "Filter"
@@ -202,7 +207,7 @@ msgstr "Завантажити CSV"
 
 #: admin/log-page.php:288
 msgid "Delete every entry in the log?"
-msgstr "Видалити кожен запис у журналі?"
+msgstr "Видалити всі записи журналу?"
 
 #: admin/log-page.php:289
 msgid "Empty the log"
@@ -214,9 +219,10 @@ msgid ""
 "was not sent to you by the form — open it here, then send it to your own "
 "inbox or reply to the sender."
 msgstr ""
-"Затриманий коментар чекає в Коментарі → Очікують. Затримане повідомлення з "
-"контактної форми форма вам не надіслала — відкрийте його тут, а потім "
-"надішліть собі на пошту або відповідайте відправникові."
+"Затриманий коментар очікує на розгляд у розділі «Коментарі» → «Очікують». "
+"Затримане повідомлення з контактної форми не було надіслане вам через форму "
+"— відкрийте його тут, а потім надішліть на власну поштову скриньку або дайте"
+" відповідь відправникові."
 
 #: admin/log-page.php:301 admin/settings.php:562
 msgid "When"
@@ -224,7 +230,7 @@ msgstr "Коли"
 
 #: admin/log-page.php:302 includes/privacy.php:109
 msgid "Where from"
-msgstr "Звідки"
+msgstr "Джерело"
 
 #: admin/log-page.php:303
 msgid "Sender"
@@ -232,7 +238,7 @@ msgstr "Відправник"
 
 #: admin/log-page.php:304 includes/privacy.php:129
 msgid "Verdict"
-msgstr "Вердикт"
+msgstr "Результат"
 
 #: admin/log-page.php:305 includes/privacy.php:133
 msgid "Why"
@@ -249,19 +255,20 @@ msgstr "У журналі немає збігів із «%s»."
 
 #: admin/log-page.php:320
 msgid "Nothing has passed through the guard yet."
-msgstr "Ще нічого не пройшло через захист."
+msgstr "Ще жодне повідомлення не пройшло перевірку захисту."
 
 #: admin/log-page.php:322
 msgid "The log is empty. It fills up as submissions arrive."
-msgstr "Журнал порожній. Він заповнюється, коли надходять подання."
+msgstr ""
+"Журнал порожній. Записи з’являтимуться, коли надходитимуть повідомлення."
 
 #: admin/log-page.php:324
 msgid ""
-"Nothing has been stopped. Switch the filter to \"Every verdict\" to see what "
-"passed."
+"Nothing has been stopped. Switch the filter to \"Every verdict\" to see what"
+" passed."
 msgstr ""
-"Нічого не було зупинено. Перемкніть фільтр на \"Кожен вердикт\", щоб "
-"побачити, що пройшло."
+"Жодне повідомлення не було зупинено. Перемкніть фільтр на «Усі результати», "
+"щоб побачити пропущені повідомлення."
 
 #: admin/log-page.php:368
 #, php-format
@@ -273,7 +280,7 @@ msgstr[2] "%d балів"
 
 #: admin/log-page.php:374
 msgid "put back"
-msgstr "повернути"
+msgstr "Відновити"
 
 #: admin/log-page.php:404 includes/privacy.php:125
 msgid "What was sent"
@@ -285,11 +292,11 @@ msgstr "Не спам"
 
 #: admin/log-page.php:417
 msgid "Send to my inbox"
-msgstr "Надіслати мені на пошту"
+msgstr "Надіслати до моєї поштової скриньки"
 
 #: admin/log-page.php:422
 msgid "Reply by e-mail"
-msgstr "Відповісти листом"
+msgstr "Відповісти через e-mail"
 
 #: admin/log-page.php:426
 msgid "Delete"
@@ -299,17 +306,18 @@ msgstr "Видалити"
 #, php-format
 msgid "%s held form message to look at"
 msgid_plural "%s held form messages to look at"
-msgstr[0] "%s затримане повідомлення з форми"
-msgstr[1] "%s затримані повідомлення з форм"
-msgstr[2] "%s затриманих повідомлень з форм"
+msgstr[0] "%s затримане повідомлення з форми для перегляду"
+msgstr[1] "%s затримані повідомлення з форми для перегляду"
+msgstr[2] "%s затриманих повідомлень з форми для перегляду"
 
-#: admin/menu.php:37 admin/menu.php:38 includes/lynbro-core/lynbro-core.php:511
+#: admin/menu.php:37 admin/menu.php:38
+#: includes/lynbro-core/lynbro-core.php:511
 msgid "Anti-Spam"
-msgstr "Anti-Spam"
+msgstr "Захист від спаму"
 
 #: admin/menu.php:46 admin/menu.php:47 admin/settings.php:112
 msgid "Anti-Spam settings"
-msgstr "Налаштування Anti-Spam"
+msgstr "Налаштування захисту від спаму"
 
 #: admin/menu.php:74
 msgid "Overview"
@@ -326,8 +334,8 @@ msgid ""
 "logged until that line is removed."
 msgstr ""
 "Anti-Spam вимкнено у <code>wp-config.php</code> "
-"(<code>LYNBRO_ANTISPAM_DISABLE</code>). Нічого не захищається й нічого не "
-"записується, доки цей рядок не прибрано."
+"(<code>LYNBRO_ANTISPAM_DISABLE</code>). Захист не працює, а події не "
+"записуються, доки цей рядок не буде видалено."
 
 #: admin/settings.php:123
 msgid "Settings saved."
@@ -335,20 +343,20 @@ msgstr "Налаштування збережено."
 
 #: admin/settings.php:132
 msgid "How strict"
-msgstr "Наскільки суворо"
+msgstr "Рівень суворості"
 
 #: admin/settings.php:134
 msgid ""
-"Each check that fires adds points. Reach the first number and the submission "
-"is held for you to look at; reach the second and it is refused outright."
+"Each check that fires adds points. Reach the first number and the submission"
+" is held for you to look at; reach the second and it is refused outright."
 msgstr ""
-"Кожна спрацювала перевірка додає бали. Досягніть першого числа — і "
-"відправлення буде затримано для вашого перегляду; досягніть другого — і його "
-"буде відхилено негайно."
+"Кожна перевірка, що спрацьовує, додає бали. Коли їх сума досягне першого "
+"порога, надсилання буде затримано для вашого розгляду; коли досягне другого "
+"— його буде відхилено."
 
 #: admin/settings.php:137
 msgid "Hold for review at"
-msgstr "Затримувати на перевірку від"
+msgstr "Затримувати для перевірки за"
 
 #: admin/settings.php:137 admin/settings.php:138 admin/settings.php:158
 #: admin/settings.php:461 admin/settings.php:462 admin/settings.php:470
@@ -357,11 +365,11 @@ msgstr "балів"
 
 #: admin/settings.php:138
 msgid "Refuse at"
-msgstr "Відхиляти від"
+msgstr "Відхиляти за"
 
 #: admin/settings.php:141
 msgid "Message shown when a submission is refused"
-msgstr "Повідомлення, що показується, коли відправлення відхилено"
+msgstr "Повідомлення, яке показувати після відхилення надсилання"
 
 #: admin/settings.php:148
 msgid "Where to guard"
@@ -373,7 +381,7 @@ msgstr "Коментарі"
 
 #: admin/settings.php:151 includes/import-turnstile.php:183
 msgid "Log in"
-msgstr "Вхід"
+msgstr "Увійти"
 
 #: admin/settings.php:152 includes/import-turnstile.php:184
 msgid "Registration"
@@ -401,19 +409,19 @@ msgstr "Форми облікового запису WooCommerce"
 
 #: admin/settings.php:155
 msgid ""
-"Registration, log in and lost password. Checkout is never guarded — a paying "
-"customer must never be turned away."
+"Registration, log in and lost password. Checkout is never guarded — a paying"
+" customer must never be turned away."
 msgstr ""
-"Реєстрація, вхід і відновлення пароля. Оформлення замовлення ніколи не "
-"захищається — платного клієнта не можна відлякувати."
+"Реєстрація, вхід і відновлення пароля. Захист не застосовується до "
+"оформлення замовлення — покупцеві не можна перешкоджати оплатити замовлення."
 
 #: admin/settings.php:156
 msgid "Skip visitors who are signed in"
-msgstr "Пропускати відвідувачів, які ввійшли в систему"
+msgstr "Пропускати відвідувачів, які ввійшли в обліковий запис"
 
 #: admin/settings.php:157
 msgid "Give credit to commenters you have approved before"
-msgstr "Довіряти коментаторам, яких ви вже схвалювали"
+msgstr "Надавати бонус коментаторам, чиї коментарі ви вже схвалювали"
 
 #: admin/settings.php:157
 msgid ""
@@ -421,13 +429,14 @@ msgid ""
 "starts with the points below taken off. It is credit, not a free pass: a "
 "filled-in hidden field still holds the comment."
 msgstr ""
-"Коментар з адреси, яка вже має тут схвалений коментар, отримує мінус вказану "
-"нижче кількість балів. Це кредит довіри, а не перепустка: заповнене "
-"приховане поле все одно затримає коментар."
+"Коментар з e-mail-адреси, для якої тут уже схвалено коментар, отримує на "
+"вказану нижче кількість балів меншу початкову оцінку. Це бонус, а не "
+"перепустка: заповнене приховане поле все одно призведе до затримання "
+"коментаря."
 
 #: admin/settings.php:158
 msgid "Credit"
-msgstr "Кредит"
+msgstr "Бонус"
 
 #: admin/settings.php:161
 msgid "Checks"
@@ -439,7 +448,7 @@ msgstr "Приховане поле"
 
 #: admin/settings.php:168
 msgid "Catch anything that fills in a field real visitors cannot see"
-msgstr "Виявляти все, що заповнює поле, якого реальні відвідувачі не бачать"
+msgstr "Виявляти все, що заповнює поле, якого звичайні відвідувачі не бачать"
 
 #: admin/settings.php:169 admin/settings.php:178 admin/settings.php:188
 #: admin/settings.php:217 admin/settings.php:226 admin/settings.php:244
@@ -464,7 +473,7 @@ msgstr "Швидкість"
 
 #: admin/settings.php:186
 msgid "Flag forms sent faster than a person could fill them"
-msgstr "Позначати форми, надіслані швидше, ніж їх може заповнити людина"
+msgstr "Виявляти форми, які надіслали швидше, ніж людина могла б їх заповнити"
 
 #: admin/settings.php:187
 msgid "Minimum"
@@ -480,7 +489,7 @@ msgstr "Посилання"
 
 #: admin/settings.php:196
 msgid "Flag submissions stuffed with links"
-msgstr "Позначати відправлення, нашпиговані посиланнями"
+msgstr "Позначати повідомлення з надмірною кількістю посилань"
 
 #: admin/settings.php:197
 msgid "Allowed links"
@@ -496,7 +505,7 @@ msgstr "Заблоковані слова"
 
 #: admin/settings.php:206
 msgid "Flag submissions containing words you list"
-msgstr "Позначати відправлення, що містять слова зі списку"
+msgstr "Позначати повідомлення, що містять слова з указаного вами переліку"
 
 #: admin/settings.php:207
 msgid "Points per word"
@@ -511,20 +520,20 @@ msgid ""
 "One per line. Plain words and phrases — matched anywhere in the text, "
 "ignoring case."
 msgstr ""
-"По одному в рядку. Звичайні слова та фрази — збігаються будь-де в тексті, "
-"без урахування регістру."
+"По одному в рядку. Звичайні слова та фрази — пошук збігів у будь-якому місці"
+" тексту без урахування регістру."
 
 #: admin/settings.php:213 includes/stats.php:178
 msgid "Throwaway e-mail"
-msgstr "Одноразова e-mail адреса"
+msgstr "Одноразова адреса e-mail"
 
 #: admin/settings.php:216
 msgid "Flag addresses on known throwaway domains"
-msgstr "Позначати адреси на відомих одноразових доменах"
+msgstr "Позначати адреси з відомих одноразових доменів"
 
 #: admin/settings.php:216
 msgid "The list ships with the plugin and is checked on your own server."
-msgstr "Список постачається з плагіном і перевіряється на вашому сервері."
+msgstr "Перелік постачається з плагіном і перевіряється на вашому сервері."
 
 #: admin/settings.php:222
 msgid "Markup"
@@ -532,7 +541,7 @@ msgstr "Розмітка"
 
 #: admin/settings.php:225
 msgid "Flag script or embed markup inside plain text fields"
-msgstr "Позначати скрипт або вбудовану розмітку в звичайних текстових полях"
+msgstr "Позначати розмітку скриптів або вставок у звичайних текстових полях"
 
 #: admin/settings.php:231
 msgid "Alphabet"
@@ -540,19 +549,19 @@ msgstr "Абетка"
 
 #: admin/settings.php:233
 msgid "Flag writing in an alphabet you never expect"
-msgstr "Позначати текст, написаний абеткою, якої ви не очікуєте"
+msgstr "Позначати текст, написаний незвичною для вас абеткою"
 
 #: admin/settings.php:233
 msgid ""
 "Useful for a single-market site. Leave this off if you hear from customers "
 "in several languages."
 msgstr ""
-"Корисно для сайту одного ринку. Вимкніть це, якщо отримуєте звернення від "
-"клієнтів кількома мовами."
+"Корисно для сайту, орієнтованого на один ринок. Вимкніть цю опцію, якщо "
+"отримуєте звернення від клієнтів кількома мовами."
 
 #: admin/settings.php:236
 msgid "Alphabets you do expect"
-msgstr "Абетки, які ви очікуєте"
+msgstr "Очікувані абетки"
 
 #: admin/settings.php:238
 msgid "Latin only"
@@ -560,7 +569,7 @@ msgstr "Лише латиниця"
 
 #: admin/settings.php:239
 msgid "Latin and Cyrillic"
-msgstr "Латиниця і кирилиця"
+msgstr "Латиниця й кирилиця"
 
 #: admin/settings.php:240
 msgid "Any"
@@ -572,15 +581,16 @@ msgstr "Повтори"
 
 #: admin/settings.php:251
 msgid "Flag the same text arriving over and over"
-msgstr "Позначати той самий текст, що надходить знову і знову"
+msgstr "Позначати повторні надсилання того самого тексту"
 
 #: admin/settings.php:251
 msgid ""
 "Counted from the third identical message. Someone who presses send twice "
 "because nothing confirmed the first one is never stopped for it."
 msgstr ""
-"Починаючи з третього однакового повідомлення. Людину, яка двічі натискає "
-"«Надіслати», бо перше натискання не було підтверджено, через це не зупиняють."
+"Відлік починається з третього однакового повідомлення. Якщо людина двічі "
+"натисне «Надіслати», бо після першого натискання не отримала підтвердження, "
+"її не зупинятимуть через це."
 
 #: admin/settings.php:252 admin/settings.php:263
 msgid "Within"
@@ -596,11 +606,11 @@ msgstr "Обсяг"
 
 #: admin/settings.php:261
 msgid "Flag many submissions from one address"
-msgstr "Позначати багато надсилань з однієї адреси"
+msgstr "Позначати велику кількість повідомлень з однієї адреси"
 
 #: admin/settings.php:262
 msgid "More than"
-msgstr "Більше ніж"
+msgstr "Понад"
 
 #: admin/settings.php:262
 msgid "submissions"
@@ -616,7 +626,7 @@ msgstr "Позначати запити, які не надсилають іде
 
 #: admin/settings.php:280
 msgid "Lists"
-msgstr "Списки"
+msgstr "Переліки"
 
 #: admin/settings.php:284
 msgid "Always allow"
@@ -627,8 +637,8 @@ msgid ""
 "One per line: an e-mail address, a whole domain written as @example.com, an "
 "IP address or a CIDR range. A match ends the checks immediately."
 msgstr ""
-"По одному в рядку: адреса електронної пошти, цілий домен у форматі "
-"@example.com, IP-адреса або діапазон CIDR. Збіг одразу завершує перевірки."
+"По одному в рядку: адреса e-mail, повний домен у форматі @example.com, IP-"
+"адреса або діапазон CIDR. Збіг одразу припиняє перевірки."
 
 #: admin/settings.php:289
 msgid "Always refuse"
@@ -642,32 +652,33 @@ msgstr ""
 
 #: admin/settings.php:294
 msgid "Skip the challenge for these browsers"
-msgstr "Не показувати перевірку в цих браузерах"
+msgstr "Пропускати перевірку для цих браузерів"
 
 #: admin/settings.php:295
 msgid ""
 "One per line: part of a user agent, for example an uptime monitor. Only the "
 "challenge is skipped; the hidden field and the other checks still apply."
 msgstr ""
-"По одному на рядок: частина рядка агента користувача, наприклад моніторингу "
-"доступності. Пропускається лише перевірка; приховане поле та інші перевірки "
-"залишаються активними."
+"По одному в рядку: частина рядка user-agent, наприклад назва сервісу "
+"моніторингу доступності. Пропускається лише перевірка; приховане поле та "
+"інші перевірки залишаються активними."
 
 #: admin/settings.php:299 admin/settings.php:367
 msgid "Challenge provider"
-msgstr "Провайдер перевірки"
+msgstr "Постачальник перевірки"
 
 #: admin/settings.php:301
 msgid ""
-"Optional. Off by default and never required — the checks above work on their "
-"own. Choose one provider and enter the keys from your own account with it. "
+"Optional. Off by default and never required — the checks above work on their"
+" own. Choose one provider and enter the keys from your own account with it. "
 "The visitor's browser then talks to that provider directly, and your server "
 "asks it whether the challenge was passed."
 msgstr ""
-"Необовʼязково. Типово вимкнено й ніколи не потрібно — перевірки вище "
-"працюють самі. Оберіть одного провайдера й введіть ключі з власного акаунта "
-"в нього. Тоді браузер відвідувача спілкується з провайдером напряму, а ваш "
-"сервер питає його, чи пройдено перевірку."
+"Необовʼязково. Початково вимкнено й ніколи не є обов’язковим — наведені вище"
+" перевірки працюють самостійно. Оберіть одного постачальника й введіть ключі"
+" з власного облікового запису в нього. Після цього браузер відвідувача "
+"обмінюється даними безпосередньо з цим постачальником, а ваш сервер запитує "
+"його, чи пройдено перевірку."
 
 #: admin/settings.php:307
 #, php-format
@@ -676,7 +687,7 @@ msgid ""
 "you remove it again."
 msgstr ""
 "Не можете увійти до wp-admin? Додайте %s до wp-config.php: перевірки не "
-"виконуватимуться, доки ви знову не видалите цей запис."
+"виконуватимуться, доки ви не видалите цей рядок."
 
 #: admin/settings.php:319
 msgid "Keep a log of checked submissions"
@@ -687,12 +698,12 @@ msgid ""
 "The log is what lets you see why something was stopped, and put it back if "
 "the guard got it wrong."
 msgstr ""
-"Журнал дає змогу побачити, чому щось було зупинено, і відновити це, якщо "
-"захист помилився."
+"Журнал дає змогу побачити, чому надсилання було зупинено, і відновити його, "
+"якщо захист помилково його зупинив."
 
 #: admin/settings.php:320
 msgid "Also record the reasons for submissions that passed"
-msgstr "Також записувати причини для надсилань, які пройшли"
+msgstr "Також записувати причини для надсилань, які пройшли перевірку"
 
 #: admin/settings.php:321
 msgid "Store the sender's IP address"
@@ -703,8 +714,8 @@ msgid ""
 "Needed for the volume check and for allow-listing by address. Switch it off "
 "to keep less personal data."
 msgstr ""
-"Потрібно для перевірки обсягу та для дозволу за адресою. Вимкніть це, щоб "
-"зберігати менше персональних даних."
+"Це потрібно для перевірки кількості надсилань і додавання адрес до переліку "
+"дозволених. Вимкніть цей параметр, щоб зберігати менше персональних даних."
 
 #: admin/settings.php:322
 msgid "Delete log entries after"
@@ -716,7 +727,7 @@ msgstr "днів"
 
 #: admin/settings.php:349
 msgid "None — local checks only"
-msgstr "Немає — лише локальні перевірки"
+msgstr "Не використовувати — лише локальні перевірки"
 
 #: admin/settings.php:350
 msgid "Nothing is loaded from outside and nothing is sent anywhere."
@@ -727,8 +738,8 @@ msgid ""
 "Usually invisible; shows a small check box only when Cloudflare is unsure. "
 "Keys: Cloudflare dashboard → Turnstile."
 msgstr ""
-"Зазвичай непомітний; показує невеликий прапорець, лише коли Cloudflare не "
-"впевнений. Ключі: панель Cloudflare → Turnstile."
+"Зазвичай непомітний; показує невеликий прапорець лише тоді, коли Cloudflare "
+"не може визначитися. Ключі: Майстерня Cloudflare → Turnstile."
 
 #: admin/settings.php:358
 msgid ""
@@ -736,16 +747,17 @@ msgid ""
 "background. Use v3 keys from the reCAPTCHA admin console — v2 keys do not "
 "work here."
 msgstr ""
-"Без віджета: Google у фоні оцінює кожен візит від 0.0 (бот) до 1.0 (людина). "
-"Використовуйте ключі v3 з консолі reCAPTCHA — ключі v2 тут не працюють."
+"Без віджета: Google у фоновому режимі оцінює кожне відвідування від 0.0 "
+"(бот) до 1.0 (людина). Використовуйте ключі v3 з консолі reCAPTCHA — ключі "
+"v2 тут не працюють."
 
 #: admin/settings.php:362
 msgid ""
 "Shows a check box; some visitors get a picture puzzle. Keys: hCaptcha "
 "dashboard → Sites, and your account secret."
 msgstr ""
-"Показує прапорець; дехто з відвідувачів отримує завдання з картинками. "
-"Ключі: панель hCaptcha → Sites і секрет вашого акаунта."
+"Показує прапорець; деяким відвідувачам пропонується головоломка із "
+"зображеннями. Ключі: Майстерня hCaptcha → Sites і секрет облікового запису."
 
 #: admin/settings.php:381
 msgid "Site key"
@@ -764,8 +776,9 @@ msgid ""
 "A visit scored below this counts as a failed challenge. 0.5 is Google's own "
 "suggestion; lower it if real visitors get stopped."
 msgstr ""
-"Візит з оцінкою нижче цього вважається непройденою перевіркою. 0.5 — "
-"рекомендація самого Google; знизьте, якщо зупиняє справжніх відвідувачів."
+"Якщо оцінка відвідування нижча за цей поріг, перевірка вважається "
+"непройденою. 0.5 — рекомендація самого Google; знизьте поріг, якщо через це "
+"перевірку не проходять справжні відвідувачі."
 
 #: admin/settings.php:403
 msgid "Action name"
@@ -785,11 +798,11 @@ msgstr "Вигляд"
 
 #: admin/settings.php:425
 msgid "Match the visitor's theme"
-msgstr "Підібрати під тему відвідувача"
+msgstr "Відповідно до теми відвідувача"
 
 #: admin/settings.php:426
 msgid "Light"
-msgstr "Світла"
+msgstr "Тонка"
 
 #: admin/settings.php:427
 msgid "Dark"
@@ -797,7 +810,7 @@ msgstr "Темна"
 
 #: admin/settings.php:429
 msgid "Turnstile and hCaptcha. reCAPTCHA v3 shows no widget."
-msgstr "Turnstile і hCaptcha. reCAPTCHA v3 віджета не показує."
+msgstr "Turnstile і hCaptcha. У reCAPTCHA v3 віджет не відображається."
 
 #: admin/settings.php:433
 msgid "Widget size"
@@ -824,20 +837,22 @@ msgid ""
 "Language: \"auto\" follows the visitor's browser; or a code such as da, en "
 "or uk (Turnstile)."
 msgstr ""
-"Мова: «auto» визначає мову за браузером відвідувача; або вкажіть код, "
-"наприклад da, en чи uk (Turnstile)."
+"Мова: «auto» визначає мову за налаштуваннями браузера відвідувача; також "
+"можна вказати код, наприклад da, en чи uk (Turnstile)."
 
 #: admin/settings.php:448
 msgid "Load the widget"
-msgstr "Завантаження віджета"
+msgstr "Завантажувати віджет"
 
 #: admin/settings.php:451
 msgid "When the form is near the screen or used (faster pages)"
-msgstr "Коли форма поруч з екраном або нею користуються (швидші сторінки)"
+msgstr ""
+"Коли форма наближається до видимої області екрана або коли нею користуються "
+"(сторінки завантажуються швидше)"
 
 #: admin/settings.php:452
 msgid "With every page"
-msgstr "З кожною сторінкою"
+msgstr "На кожній сторінці"
 
 #: admin/settings.php:454
 msgid ""
@@ -845,9 +860,10 @@ msgid ""
 "on pages where nobody scrolls to the form; a form sent before the answer is "
 "ready waits a moment for it."
 msgstr ""
-"Скрипт провайдера важить близько 200 КБ. Якщо вантажити його за потреби, він "
-"нічого не коштує на сторінках, де до форми ніхто не гортає; форма, надіслана "
-"до готовності відповіді, трохи її зачекає."
+"Скрипт провайдера має розмір близько 200 КБ. Якщо завантажувати його за "
+"потреби, на сторінках, де ніхто не прокручує до форми, він не "
+"завантажуватиметься; якщо надіслати форму до його завантаження, доведеться "
+"трохи зачекати."
 
 #: admin/settings.php:461
 msgid "Failed challenge"
@@ -855,17 +871,17 @@ msgstr "Непройдена перевірка"
 
 #: admin/settings.php:462
 msgid "Passed challenge"
-msgstr "Пройдена перевірка"
+msgstr "Успішна перевірка"
 
 #: admin/settings.php:464
 msgid ""
-"If the provider cannot be reached, or does not accept your keys, the visitor "
-"is not held responsible: the submission is scored on the local checks alone "
-"and the problem is listed below."
+"If the provider cannot be reached, or does not accept your keys, the visitor"
+" is not held responsible: the submission is scored on the local checks alone"
+" and the problem is listed below."
 msgstr ""
-"Якщо провайдер недоступний або не приймає ваші ключі, відвідувач за це не "
-"відповідає: подання оцінюється лише локальними перевірками, а проблема "
-"зʼявляється в списку нижче."
+"Якщо провайдер недоступний або не приймає ваші ключі, відвідувача не "
+"звинувачують: подання оцінюється лише за результатами локальних перевірок, а"
+" проблему наведено нижче."
 
 #: admin/settings.php:468
 msgid "Sign-in forms"
@@ -877,16 +893,16 @@ msgstr "Невдала перевірка під час входу, реєстр
 
 #: admin/settings.php:471
 msgid ""
-"Nobody is locked out because a widget did not load: on these forms a missing "
-"answer counts like a missing form token, and a failed one counts the points "
-"above — below \"Refuse at\" by default, so it only refuses together with "
+"Nobody is locked out because a widget did not load: on these forms a missing"
+" answer counts like a missing form token, and a failed one counts the points"
+" above — below \"Refuse at\" by default, so it only refuses together with "
 "another sign such as a filled hidden field."
 msgstr ""
-"Якщо віджет не завантажився, нікого не буде заблоковано: у цих формах "
-"відсутня відповідь вважається відсутнім токеном форми, а невдала перевірка "
-"додає наведені вище бали — за замовчуванням менше за поріг «Відмовити за», "
-"тож відмова станеться лише разом з іншою ознакою, наприклад заповненим "
-"прихованим полем."
+"Якщо віджет не завантажився, нікого не заблокують: у цих формах відсутня "
+"відповідь прирівнюється до відсутнього токена форми, а невдала перевірка "
+"додає наведені вище бали. За замовчуванням їх менше за значення «Відмовити "
+"за», тож відмова станеться лише за наявності ще однієї ознаки, наприклад "
+"заповненого прихованого поля."
 
 #: admin/settings.php:472
 msgid "Not checked after a correct password"
@@ -901,8 +917,8 @@ msgid ""
 "Saves the settings and asks the selected provider whether it accepts the "
 "secret key."
 msgstr ""
-"Зберігає налаштування й питає обраного провайдера, чи приймає він секретний "
-"ключ."
+"Зберігає налаштування й запитує в обраного провайдера, чи приймає він "
+"секретний ключ."
 
 #: admin/settings.php:507
 msgid "Choose a challenge provider first, then test its keys."
@@ -910,7 +926,7 @@ msgstr "Спершу оберіть провайдера перевірки, п�
 
 #: admin/settings.php:530
 msgid "Service reached; secret key not confirmed yet."
-msgstr "Сервіс відповів; секретний ключ ще не підтверджено."
+msgstr "Сервіс доступний; секретний ключ ще не підтверджено."
 
 #: admin/settings.php:533
 msgid "Keys work."
@@ -926,11 +942,11 @@ msgstr "Нещодавні проблеми провайдера"
 
 #: admin/settings.php:558
 msgid "These submissions were scored on the local checks only."
-msgstr "Ці подання оцінено лише локальними перевірками."
+msgstr "Ці заявки отримали оцінку лише за результатами локальних перевірок."
 
 #: admin/settings.php:563
 msgid "Provider"
-msgstr "Провайдер"
+msgstr "Постачальник"
 
 #: admin/settings.php:564
 msgid "What happened"
@@ -938,7 +954,7 @@ msgstr "Що сталося"
 
 #: admin/settings.php:565
 msgid "Times"
-msgstr "Разів"
+msgstr "Кількість"
 
 #: admin/settings.php:597
 msgid "Amelia employee"
@@ -959,21 +975,21 @@ msgstr "Адміністратор (завжди)"
 #: admin/settings.php:622
 msgid ""
 "Their sign-in is never held or refused once the password is right; guessing "
-"passwords is a job for a login limiter. Amelia roles count only while Amelia "
-"is active."
+"passwords is a job for a login limiter. Amelia roles count only while Amelia"
+" is active."
 msgstr ""
-"Їхній вхід ніколи не затримується й не відхиляється, якщо пароль правильний; "
-"захист від підбору паролів — завдання обмежувача входів. Ролі Amelia "
-"враховуються, лише коли Amelia активний."
+"Їм ніколи не блокують і не відхиляють вхід, якщо пароль правильний; захист "
+"від підбору паролів — завдання обмежувача спроб входу. Ролі Amelia "
+"враховуються, лише коли плагін Amelia діє."
 
 #: admin/settings.php:642
 msgid "Move from Simple Cloudflare Turnstile"
-msgstr "Перехід із Simple Cloudflare Turnstile"
+msgstr "Перенесення з Simple Cloudflare Turnstile"
 
 #: admin/settings.php:644
 msgid ""
-"Imported. Click \"Save and test keys\" below to check the keys, sign in once "
-"in a private window, then deactivate Simple Cloudflare Turnstile."
+"Imported. Click \"Save and test keys\" below to check the keys, sign in once"
+" in a private window, then deactivate Simple Cloudflare Turnstile."
 msgstr ""
 "Імпортовано. Натисніть нижче «Зберегти й перевірити ключі», щоб перевірити "
 "ключі, один раз увійдіть у приватному вікні, а потім деактивуйте Simple "
@@ -985,17 +1001,17 @@ msgid ""
 "get two widgets on the same form. Deactivate Simple Cloudflare Turnstile "
 "once you have checked the import."
 msgstr ""
-"Simple Cloudflare Turnstile і ця перевірка активні одночасно, тому "
-"відвідувачі бачитимуть два віджети в одній формі. Переконавшись, що імпорт "
-"пройшов успішно, деактивуйте Simple Cloudflare Turnstile."
+"Simple Cloudflare Turnstile і ця перевірка діють одночасно, тому відвідувачі"
+" бачитимуть два віджети в одній формі. Після перевірки імпорту деактивуйте "
+"Simple Cloudflare Turnstile."
 
 #: admin/settings.php:649
 msgid ""
 "Its keys, looks, places and allow lists, carried over as shown. Simple "
 "Cloudflare Turnstile itself is not changed."
 msgstr ""
-"Його ключі, вигляд, місця розташування та списки дозволених перенесено без "
-"змін. Сам Simple Cloudflare Turnstile не змінено."
+"Його ключі, вигляд, місця розміщення та списки дозволених елементів "
+"перенесено, як показано. Сам Simple Cloudflare Turnstile не змінено."
 
 #: admin/settings.php:653
 msgid "Simple Cloudflare Turnstile"
@@ -1025,7 +1041,7 @@ msgstr "HTTP-статус %d"
 #: includes/challenge.php:208
 #, php-format
 msgid "Unreadable answer, HTTP status %d"
-msgstr "Нечитабельна відповідь, HTTP-статус %d"
+msgstr "Не вдалося прочитати відповідь, HTTP-статус %d"
 
 #: includes/challenge.php:291
 msgid "The secret key is empty."
@@ -1036,23 +1052,23 @@ msgid ""
 "The secret key is wrong: the provider does not recognise it. Copy it again "
 "from the provider's dashboard."
 msgstr ""
-"Секретний ключ неправильний: провайдер його не впізнає. Скопіюйте його ще "
-"раз з панелі провайдера."
+"Секретний ключ неправильний: постачальник його не розпізнає. Скопіюйте його "
+"ще раз із майстерні постачальника."
 
 #: includes/challenge.php:298
 msgid ""
-"The site key and the secret key do not belong together. Check that both come "
-"from the same site in the provider's dashboard."
+"The site key and the secret key do not belong together. Check that both come"
+" from the same site in the provider's dashboard."
 msgstr ""
-"Ключ сайту й секретний ключ не з однієї пари. Перевірте, що обидва взято з "
-"того самого сайту в панелі провайдера."
+"Ключ сайту й секретний ключ не належать до однієї пари. Перевірте, чи взято "
+"обидва ключі для того самого сайту в майстерні постачальника."
 
 #: includes/challenge.php:300
 msgid ""
 "No challenge answer arrived with the submission. The widget did not run in "
 "the visitor's browser."
 msgstr ""
-"Разом із поданням не надійшла відповідь перевірки. Віджет не спрацював у "
+"Відповідь на перевірку не надійшла разом із заявкою. Віджет не запустився у "
 "браузері відвідувача."
 
 #: includes/challenge.php:303
@@ -1061,25 +1077,27 @@ msgstr "Відповідь перевірки недійсна."
 
 #: includes/challenge.php:307
 msgid "The challenge answer had expired or had already been used."
-msgstr "Відповідь перевірки прострочена або вже використана."
+msgstr "Термін дії відповіді на перевірку минув або її вже використали."
 
 #: includes/challenge.php:309
 msgid ""
 "The provider refused the request as malformed. Check that the keys contain "
 "no extra spaces or characters."
 msgstr ""
-"Провайдер відхилив запит як некоректний. Перевірте, чи немає в ключах зайвих "
-"пробілів або символів."
+"Постачальник відхилив запит як некоректний. Перевірте, чи немає в ключах "
+"зайвих пробілів або символів."
 
 #: includes/challenge.php:311
 msgid "The provider reported an error on its side."
-msgstr "Провайдер повідомив про помилку на своєму боці."
+msgstr "Постачальник повідомив про помилку на своєму боці."
 
 #: includes/challenge.php:313
 msgid ""
 "The provider could not be reached. Submissions were scored on the local "
 "checks only."
-msgstr "Провайдер недоступний. Подання оцінено лише локальними перевірками."
+msgstr ""
+"Не вдалося зв’язатися з постачальником. Заявки оцінено лише за результатами "
+"локальних перевірок."
 
 #: includes/challenge.php:315
 msgid "reCAPTCHA scored the visitor below your threshold."
@@ -1087,16 +1105,16 @@ msgstr "reCAPTCHA оцінила відвідувача нижче вашого 
 
 #: includes/challenge.php:317
 msgid "reCAPTCHA reported a different action name than the one set here."
-msgstr "reCAPTCHA повідомила іншу назву дії, ніж задана тут."
+msgstr "reCAPTCHA повідомила про назву дії, відмінну від заданої тут."
 
 #: includes/challenge.php:319
 msgid "No challenge provider is selected."
-msgstr "Провайдера перевірки не обрано."
+msgstr "Постачальника перевірки не вибрано."
 
 #: includes/challenge.php:322
 #, php-format
 msgid "The provider answered with the error code \"%s\"."
-msgstr "Провайдер відповів кодом помилки «%s»."
+msgstr "Постачальник відповів кодом помилки «%s»."
 
 #: includes/challenge.php:371
 #, php-format
@@ -1116,16 +1134,18 @@ msgstr "Не пройдено перевірку %s"
 #: includes/challenge.php:403
 #, php-format
 msgid "%s could not check this submission; scored on the local checks only"
-msgstr "%s не зміг перевірити це подання; оцінено лише локальними перевірками"
+msgstr ""
+"%s не вдалося перевірити ці дані; оцінку виставлено лише за результатами "
+"локальних перевірок"
 
 #: includes/challenge.php:454
 #, php-format
 msgid ""
-"No answer from the %s widget on a sign-in form — counted like a missing form "
-"token, never as a failed challenge"
+"No answer from the %s widget on a sign-in form — counted like a missing form"
+" token, never as a failed challenge"
 msgstr ""
-"Немає відповіді від віджета %s у формі входу — вважається відсутнім токеном "
-"форми, а не невдалою перевіркою"
+"Відсутність відповіді від віджета %s у формі входу зараховується як "
+"відсутність токена форми, а не як невдала перевірка"
 
 #: includes/challenge.php:552
 msgid "Anti-Spam challenge on sign-in forms"
@@ -1133,7 +1153,7 @@ msgstr "Перевірка на спам у формах входу"
 
 #: includes/challenge.php:567
 msgid "The challenge widget answers on sign-in forms"
-msgstr "Віджет перевірки надає відповіді у формах входу"
+msgstr "Віджет перевірки відповідає у формах входу"
 
 #: includes/challenge.php:570
 msgid "Security"
@@ -1144,14 +1164,15 @@ msgid ""
 "Log in, registration and lost-password forms get answers from the challenge "
 "widget, or no challenge is in use."
 msgstr ""
-"Форми входу, реєстрації та відновлення пароля отримують відповіді від "
-"віджета перевірки або перевірка не використовується."
+"Віджет перевірки відповідає у формах входу, реєстрації та відновлення пароля"
+" або перевірка не використовується."
 
 #: includes/challenge.php:578
 msgid ""
 "Turnstile is not issuing tokens on the sign-in page — check the widget and "
 "the keys"
-msgstr "Turnstile не видає токени на сторінці входу — перевірте віджет і ключі"
+msgstr ""
+"Turnstile не видає токени на сторінці входу — перевірте віджет і ключі"
 
 #: includes/challenge.php:584
 #, php-format
@@ -1160,9 +1181,9 @@ msgid ""
 "challenge widget. Lynbro Anti-Spam does not lock anyone out for that, but "
 "the widget is not protecting the form."
 msgstr ""
-"%1$d із %2$d входів за останню годину відбулися без відповіді від віджета "
-"перевірки. Lynbro Anti-Spam нікого за це не блокує, але віджет не захищає "
-"форму."
+"%1$d із %2$d спроб входу за останню годину відбулися без відповіді від "
+"віджета перевірки. Lynbro Anti-Spam нікого за це не блокує, але віджет не "
+"захищає форму."
 
 #: includes/challenge.php:589
 msgid "Check the challenge settings"
@@ -1188,8 +1209,8 @@ msgid ""
 "%s accepted the secret key. These look like test keys: every answer passes, "
 "so switch to your real keys before going live."
 msgstr ""
-"%s прийняв секретний ключ. Схоже, це тестові ключі: кожна відповідь "
-"проходить, тож перед запуском замініть їх на справжні."
+"Секретний ключ прийнято: %s. Схоже, це тестові ключі: усі відповіді "
+"приймаються, тож перед запуском замініть їх на справжні."
 
 #: includes/challenge.php:736
 #, php-format
@@ -1199,11 +1220,10 @@ msgid ""
 "up under \"Recent provider problems\" below, and a wrong site key shows up "
 "as a widget error on the page."
 msgstr ""
-"%s відповів, але перевіряє секретний ключ лише разом з відповіддю "
-"справжнього відвідувача. Надішліть захищену форму один раз самі: "
-"неправильний секретний ключ тоді зʼявиться в розділі «Нещодавні проблеми "
-"провайдера» нижче, а неправильний ключ сайту — як помилка віджета на "
-"сторінці."
+"Від %s надійшла відповідь, але секретний ключ перевіряється лише разом із "
+"відповіддю реального відвідувача. Надішліть захищену форму самостійно: "
+"помилка секретного ключа з’явиться в розділі «Останні проблеми провайдера» "
+"нижче, а помилка ключа сайту — у віджеті на сторінці."
 
 #: includes/challenge.php:745
 #, php-format
@@ -1211,12 +1231,12 @@ msgid ""
 "%s accepted the secret key. Open a page with a protected form to check that "
 "the widget appears; a wrong site key shows up there."
 msgstr ""
-"%s прийняв секретний ключ. Відкрийте сторінку із захищеною формою й "
-"перевірте, що віджет зʼявився; неправильний ключ сайту видно саме там."
+"Секретний ключ прийнято: %s. Відкрийте сторінку із захищеною формою й "
+"перевірте, чи з’явився віджет; помилка ключа сайту відобразиться там."
 
 #: includes/engine.php:37 includes/stats.php:185
 msgid "Signed-in contributor"
-msgstr "Учасник із входом у систему"
+msgstr "Помічник, який увійшов"
 
 #: includes/engine.php:45 includes/stats.php:184
 msgid "On the allow list"
@@ -1232,7 +1252,7 @@ msgstr "У списку заборонених"
 
 #: includes/engine.php:227
 msgid "Filled in a field that is hidden from real visitors"
-msgstr "Заповнив поле, приховане від реальних відвідувачів"
+msgstr "Заповнено поле, приховане від реальних відвідувачів"
 
 #: includes/engine.php:250
 msgid "Submitted without our form token — the page script never ran"
@@ -1240,17 +1260,17 @@ msgstr "Надіслано без нашого токена форми — ск�
 
 #: includes/engine.php:251
 msgid "Form token was invalid or had expired"
-msgstr "Токен форми був недійсний або строк його дії минув"
+msgstr "Токен форми невірний або строк його дії минув"
 
 #: includes/engine.php:289
 #, php-format
 msgid "Sent in %1$ds, faster than the %2$ds a person needs"
-msgstr "Надіслано за %1$ds, швидше, ніж %2$ds, які потрібні людині"
+msgstr "Надіслано за %1$ds — швидше, ніж людині потрібно %2$ds"
 
 #: includes/engine.php:319
 #, php-format
 msgid "Contains %1$d links, more than the %2$d allowed"
-msgstr "Містить %1$d посилання, що більше за дозволені %2$d"
+msgstr "Кількість посилань (%1$d) перевищує дозволену (%2$d)."
 
 #: includes/engine.php:362
 #, php-format
@@ -1259,38 +1279,41 @@ msgstr "Містить заблоковані слова: %s"
 
 #: includes/engine.php:385
 msgid "Throwaway e-mail address"
-msgstr "Одноразова e-mail-адреса"
+msgstr "Одноразова адреса e-mail"
 
 #: includes/engine.php:406
 msgid "Contains script or embed markup"
-msgstr "Містить тег script або embed"
+msgstr "Містить код скрипту або вставки"
 
 #: includes/engine.php:446
 #, php-format
 msgid "Written in an unexpected alphabet: %s"
-msgstr "Написано несподіваною абеткою: %s"
+msgstr "Написано неочікуваною абеткою: %s"
 
 #: includes/engine.php:470
 msgid "Sent no browser identification"
-msgstr "Не надіслано ідентифікацію браузера"
+msgstr "Не надіслано даних про браузер"
 
 #: includes/engine.php:471
 msgid "Sent an implausibly short browser identification"
-msgstr "Надіслано неправдоподібно коротку ідентифікацію браузера"
+msgstr "Надіслано підозріло короткі дані про браузер"
 
 #: includes/engine.php:504
 #, php-format
 msgid "The same text already arrived %1$d time in the last %2$d minutes"
 msgid_plural ""
 "The same text already arrived %1$d times in the last %2$d minutes"
-msgstr[0] "Той самий текст уже надійшов %1$d раз за останні %2$d хвилин"
-msgstr[1] "Той самий текст уже надійшов %1$d рази за останні %2$d хвилин"
-msgstr[2] "Той самий текст уже надійшов %1$d рази за останні %2$d хвилин"
+msgstr[0] ""
+"Той самий текст уже надходив %1$d раз протягом останніх %2$d хвилин"
+msgstr[1] ""
+"Той самий текст уже надходив %1$d рази протягом останніх %2$d хвилин"
+msgstr[2] ""
+"Той самий текст уже надходив %1$d разів протягом останніх %2$d хвилин"
 
 #: includes/engine.php:533
 #, php-format
 msgid "%1$d submissions from this address in %2$d minutes"
-msgstr "%1$d надсилань з цієї адреси за %2$d хвилин"
+msgstr "Кількість надсилань із цієї адреси за %2$d хвилин: %1$d"
 
 #: includes/field.php:37
 msgid "Leave this field empty"
@@ -1301,8 +1324,9 @@ msgid ""
 "We could not accept this submission because it looked automated. Please try "
 "again, or contact us another way."
 msgstr ""
-"Ми не змогли прийняти це надсилання, бо воно виглядало автоматичним. Будь "
-"ласка, спробуйте ще раз або зв’яжіться з нами іншим способом."
+"Ми не змогли прийняти це повідомлення, оскільки воно виглядало "
+"автоматизованим. Будь ласка, спробуйте ще раз або зв’яжіться з нами іншим "
+"способом."
 
 #: includes/import-turnstile.php:127
 msgid "on"
@@ -1324,11 +1348,11 @@ msgstr ""
 #, php-format
 msgid ""
 "The widget size \"%s\" is not one Cloudflare accepts (normal, compact, "
-"flexible); an invalid size silently stops Turnstile from issuing answers, so "
-"\"normal\" is used."
+"flexible); an invalid size silently stops Turnstile from issuing answers, so"
+" \"normal\" is used."
 msgstr ""
 "Розмір віджета «%s» не підтримується Cloudflare (звичайний, компактний, "
-"гнучкий); через неприпустимий розмір Turnstile непомітно припиняє видавати "
+"гнучкий); за невірного розміру Turnstile без повідомлення перестає видавати "
 "відповіді, тому використовується «звичайний»."
 
 #: includes/import-turnstile.php:169
@@ -1346,10 +1370,13 @@ msgstr "без змін"
 #: includes/import-turnstile.php:199
 #, php-format
 msgid ""
-"Simple Cloudflare Turnstile showed no challenge on \"%s\". That switch under "
-"Where to guard is left as it is, so the local checks keep guarding the form; "
-"with Turnstile chosen the widget appears there too."
-msgstr "Simple Cloudflare Turnstile не показував перевірку на «%s». Цей перемикач у розділі «Де захищати» лишається без змін, тож локальні перевірки й далі захищають форму; якщо вибрано Turnstile, віджет з’явиться і там."
+"Simple Cloudflare Turnstile showed no challenge on \"%s\". That switch under"
+" Where to guard is left as it is, so the local checks keep guarding the "
+"form; with Turnstile chosen the widget appears there too."
+msgstr ""
+"Simple Cloudflare Turnstile не показував перевірку на «%s». Цей перемикач у "
+"розділі «Де захищати» лишається без змін, тож локальні перевірки й далі "
+"захищають форму; якщо вибрано Turnstile, віджет з’явиться і там."
 
 #: includes/import-turnstile.php:226 includes/import-turnstile.php:232
 msgid "not protected"
@@ -1358,10 +1385,13 @@ msgstr "не захищено"
 #: includes/import-turnstile.php:228
 #, php-format
 msgid ""
-"%s: Simple Cloudflare Turnstile protected these forms, Lynbro Antispam Guard "
-"does not. Keep Simple Cloudflare Turnstile active for them, or give them "
+"%s: Simple Cloudflare Turnstile protected these forms, Lynbro Antispam Guard"
+" does not. Keep Simple Cloudflare Turnstile active for them, or give them "
 "other protection, before you deactivate it."
-msgstr "%s: Simple Cloudflare Turnstile захищав ці форми, Lynbro Antispam Guard — ні. Перш ніж вимкнути Simple Cloudflare Turnstile, лиште його активним для них або дайте їм інший захист."
+msgstr ""
+"%s: Simple Cloudflare Turnstile захищав ці форми, а Lynbro Antispam Guard — "
+"ні. Перш ніж вимкнути Simple Cloudflare Turnstile, залиште його діючим для "
+"цих форм або забезпечте їм інший захист."
 
 #: includes/import-turnstile.php:233
 msgid ""
@@ -1369,8 +1399,8 @@ msgid ""
 "Spam deliberately leaves the checkout alone: a false positive there costs a "
 "sale."
 msgstr ""
-"Simple Cloudflare Turnstile було ввімкнено на сторінці оформлення замовлення "
-"WooCommerce. Lynbro Anti-Spam навмисно не втручається в оформлення "
+"Simple Cloudflare Turnstile було ввімкнено на сторінці оформлення замовлення"
+" WooCommerce. Lynbro Anti-Spam навмисно не втручається в оформлення "
 "замовлення: хибне спрацювання може коштувати вам продажу."
 
 #: includes/import-turnstile.php:235
@@ -1380,8 +1410,8 @@ msgid ""
 "Spam adds its own widget to the form."
 msgstr ""
 "У формах Contact Form 7 із тегом [cf7-simple-turnstile]: після вимкнення "
-"Simple Cloudflare Turnstile тег нічого не виводить, а Lynbro Anti-Spam додає "
-"до форми власний віджет."
+"Simple Cloudflare Turnstile тег нічого не виводить, а Lynbro Anti-Spam додає"
+" до форми власний віджет."
 
 #: includes/import-turnstile.php:252
 msgid ""
@@ -1389,7 +1419,11 @@ msgid ""
 "\"Skip visitors who are signed in\" here skips all checks, not only the "
 "challenge, so the import does not change it; set it yourself under Where to "
 "guard."
-msgstr "Simple Cloudflare Turnstile пропускав перевірку для користувачів, які ввійшли. «Пропускати відвідувачів, які ввійшли в систему» тут пропускає всі перевірки, а не лише виклик, тому імпорт її не змінює; налаштуйте її самі в розділі «Де захищати»."
+msgstr ""
+"Simple Cloudflare Turnstile пропускав перевірку для користувачів, які "
+"ввійшли в систему. Параметр «Пропускати відвідувачів, які ввійшли в систему»"
+" тут пропускає всі перевірки, а не лише перевірку Turnstile, тому імпорт не "
+"змінює цей параметр; змініть його самостійно в розділі «Де захищати»."
 
 #: includes/import-turnstile.php:262
 msgid ""
@@ -1423,8 +1457,8 @@ msgid ""
 "Convert to WebP and AVIF, right-size oversized images and lazy-load them — "
 "all on your own server."
 msgstr ""
-"Конвертуйте у WebP та AVIF, змінюйте розмір великих зображень і "
-"використовуйте ліниве завантаження — все на вашому сервері."
+"Конвертуйте у WebP та AVIF, зменшуйте завеликі зображення до потрібного "
+"розміру й налаштовуйте їх відкладене завантаження — усе на власному сервері."
 
 #: includes/lynbro-core/lynbro-core.php:471
 msgid "AI Studio"
@@ -1432,11 +1466,11 @@ msgstr "AI Studio"
 
 #: includes/lynbro-core/lynbro-core.php:472
 msgid ""
-"Write and illustrate posts with AI on your own OpenAI key — at cost, with no "
-"credits in between."
+"Write and illustrate posts with AI on your own OpenAI key — at cost, with no"
+" credits in between."
 msgstr ""
-"Створюйте та ілюструйте пости за допомогою AI на власному ключі OpenAI — за "
-"собівартістю, без сторонніх кредитів."
+"Створюйте записи й ілюструйте їх за допомогою ШІ зі своїм ключем OpenAI — за"
+" собівартістю, без посередницьких кредитів."
 
 #: includes/lynbro-core/lynbro-core.php:475
 msgid "Analytics"
@@ -1447,8 +1481,8 @@ msgid ""
 "Self-hosted, cookieless analytics with funnels. Visitor data never leaves "
 "your database."
 msgstr ""
-"Самостійна cookieless-аналітика з воронками. Дані відвідувачів не залишають "
-"вашу базу даних."
+"Аналітика без файлів cookie на власному хостингу з воронками. Дані "
+"відвідувачів не залишають вашу базу даних."
 
 #: includes/lynbro-core/lynbro-core.php:479
 msgid "Tags"
@@ -1459,8 +1493,8 @@ msgid ""
 "GA4, Tag Manager, Google Ads, Meta Pixel and more without code — each tag "
 "waits for consent."
 msgstr ""
-"GA4, Tag Manager, Google Ads, Meta Pixel та інші без коду — кожен тег чекає "
-"на згоду."
+"GA4, Tag Manager, Google Ads, Meta Pixel та інші — без коду; кожен тег "
+"запускається лише після згоди."
 
 #: includes/lynbro-core/lynbro-core.php:483
 msgid "Forms"
@@ -1471,8 +1505,8 @@ msgid ""
 "Forms with entries saved for free and no cap, conditional logic checked "
 "server-side, and signed webhooks."
 msgstr ""
-"Форми з безкоштовним збереженням записів без обмежень, серверною перевіркою "
-"умовної логіки та підписаними вебхуками."
+"Форми з безкоштовним збереженням записів без обмежень, умовною логікою, яку "
+"перевіряє сервер, і підписаними вебхуками."
 
 #: includes/lynbro-core/lynbro-core.php:487
 msgid "Verify"
@@ -1480,11 +1514,11 @@ msgstr "Перевірка"
 
 #: includes/lynbro-core/lynbro-core.php:488
 msgid ""
-"Catch mistyped e-mail domains and bad phone numbers, and confirm them with a "
-"one-time code by e-mail or SMS."
+"Catch mistyped e-mail domains and bad phone numbers, and confirm them with a"
+" one-time code by e-mail or SMS."
 msgstr ""
-"Виявляйте помилки в e-mail та номерах телефонів і підтверджуйте їх "
-"одноразовим кодом через e-mail або SMS."
+"Виявляйте помилково введені домени e-mail і некоректні номери телефонів, а "
+"потім підтверджуйте їх одноразовим кодом через e-mail або SMS."
 
 #: includes/lynbro-core/lynbro-core.php:491
 msgid "Cache"
@@ -1495,8 +1529,8 @@ msgid ""
 "Reliable purging for an nginx FastCGI cache and a Redis object cache, with "
 "every purge verified against the cache itself."
 msgstr ""
-"Надійне очищення кешу nginx FastCGI та Redis-об'єктного кешу з перевіркою "
-"кожного очищення."
+"Надійне очищення кешу nginx FastCGI та об’єктного кешу Redis; результат "
+"кожного очищення перевіряється безпосередньо в кеші."
 
 #: includes/lynbro-core/lynbro-core.php:495
 msgid "Booking"
@@ -1507,8 +1541,8 @@ msgid ""
 "Appointment booking for one business on your own server: services, staff, "
 "schedules, reminders and a one-click move from Amelia."
 msgstr ""
-"Бронювання зустрічей для одного бізнесу на власному сервері: послуги, "
-"персонал, розклади, нагадування та перенесення в один клік з Amelia."
+"Запис на прийом для одного бізнесу на власному сервері: послуги, персонал, "
+"графіки, нагадування та перенесення з Amelia одним натисканням."
 
 #: includes/lynbro-core/lynbro-core.php:499
 msgid "Translate"
@@ -1519,8 +1553,8 @@ msgid ""
 "Run your site in several languages, with machine translation on your own "
 "OpenAI key — nothing metered, nothing sold by the word."
 msgstr ""
-"Запускайте сайт кількома мовами з машинним перекладом на власному ключі "
-"OpenAI — без лімітів і тарифікації за слово."
+"Запускайте сайт кількома мовами з машинним перекладом за допомогою власного "
+"ключа OpenAI — без тарифікації за використання та оплати за слово."
 
 #: includes/lynbro-core/lynbro-core.php:503
 msgid "Contact Buttons"
@@ -1531,40 +1565,41 @@ msgid ""
 "WhatsApp, Messenger, phone and live chat in one fast button — chat scripts "
 "load only when a visitor asks."
 msgstr ""
-"WhatsApp, Messenger, телефон і онлайн-чат в одній зручній кнопці — скрипти "
-"чату завантажуються, лише коли відвідувач починає чат."
+"WhatsApp, Messenger, телефон і онлайн-чат в одній швидкій кнопці — скрипти "
+"чату завантажуються, лише коли відвідувач цього просить."
 
 #: includes/lynbro-core/lynbro-core.php:507
 msgid "Shield"
-msgstr "Shield"
+msgstr "Захист"
 
 #: includes/lynbro-core/lynbro-core.php:508
 msgid ""
-"Security headers, HTTPS with HSTS, a small firewall against injection probes "
-"and the hardening switches every site needs."
+"Security headers, HTTPS with HSTS, a small firewall against injection probes"
+" and the hardening switches every site needs."
 msgstr ""
-"Заголовки безпеки, HTTPS з HSTS, невеликий фаєрвол від ін'єкцій та "
-"перемикачі захисту, необхідні кожному сайту."
+"Хедери безпеки, HTTPS з HSTS, невеликий брандмауер проти спроб ін’єкцій і "
+"перемикачі посилення захисту, потрібні кожному сайту."
 
 #: includes/lynbro-core/lynbro-core.php:512
 msgid ""
 "Spam checks that run on your own server. No account, no subscription, every "
 "block says why — and a held message is never lost."
 msgstr ""
-"Перевірка спаму на вашому сервері. Без акаунтів і підписок, кожне блокування "
-"з поясненням — і жодне повідомлення не втрачається."
+"Перевірка спаму на власному сервері. Без облікового запису й підписки; кожне"
+" блокування пояснюється, а жодне затримане повідомлення не губиться."
 
 #: includes/lynbro-core/lynbro-core.php:515
 msgid "Login Guard"
-msgstr "Login Guard"
+msgstr "Захист входу"
 
 #: includes/lynbro-core/lynbro-core.php:516
 msgid ""
-"Move wp-login.php, limit failed sign-ins and add app-based two-factor — with "
-"three ways back in."
+"Move wp-login.php, limit failed sign-ins and add app-based two-factor — with"
+" three ways back in."
 msgstr ""
-"Переносьте wp-login.php, обмежуйте невдалі входи і додавайте двофакторну "
-"автентифікацію через додаток — з трьома способами відновлення."
+"Змініть адресу wp-login.php, обмежте невдалі спроби входу й додайте "
+"двофакторну автентифікацію за допомогою застосунку — із трьома способами "
+"відновити доступ."
 
 #: includes/lynbro-core/lynbro-core.php:519
 msgid "Cookie Consent"
@@ -1572,23 +1607,23 @@ msgstr "Згода на використання файлів cookie"
 
 #: includes/lynbro-core/lynbro-core.php:520
 msgid ""
-"A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject "
-"button and 35 languages."
+"A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject"
+" button and 35 languages."
 msgstr ""
-"Банер відповідності GDPR та ePrivacy з Consent Mode v2, рівнозначною кнопкою "
-"Відхилити та 35 мовами."
+"Банер для відповідності GDPR та ePrivacy з Consent Mode v2, кнопкою "
+"«Відхилити», такою ж помітною, як кнопка згоди, і підтримкою 35 мов."
 
 #: includes/lynbro-core/lynbro-core.php:523
 msgid "Activity Log"
-msgstr "Журнал активності"
+msgstr "Журнал діяльності"
 
 #: includes/lynbro-core/lynbro-core.php:524
 msgid ""
 "Who did what, when and from where — written down on your own server, "
 "searchable, exportable, and deleted on your schedule."
 msgstr ""
-"Хто, що, коли і звідки — фіксується на вашому сервері, з пошуком, експортом "
-"і видаленням за вашим графіком."
+"Хто, що, коли і звідки — записи зберігаються на вашому сервері, їх можна "
+"шукати й експортувати, а видаляються вони у визначений вами час."
 
 #: includes/lynbro-core/lynbro-core.php:527
 msgid "Data Retention"
@@ -1596,11 +1631,12 @@ msgstr "Зберігання даних"
 
 #: includes/lynbro-core/lynbro-core.php:528
 msgid ""
-"Find where personal data actually sits in your database, then delete it on a "
-"schedule — with a dry run before every deletion."
+"Find where personal data actually sits in your database, then delete it on a"
+" schedule — with a dry run before every deletion."
 msgstr ""
-"Знаходьте, де особисті дані зберігаються у вашій базі, і видаляйте їх за "
-"розкладом — з пробним запуском перед кожним видаленням."
+"Дізнайтеся, де у вашій базі даних містяться персональні дані, а потім "
+"видаляйте їх у визначений час — перед кожним видаленням можна виконати "
+"пробний запуск."
 
 #: includes/lynbro-core/lynbro-core.php:531
 msgid "Accessibility"
@@ -1611,8 +1647,8 @@ msgid ""
 "Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No "
 "overlay, no page limit."
 msgstr ""
-"Скануйте кожну сторінку на відповідність WCAG 2.2 AA і виправляйте те, що "
-"можна безпечно. Без оверлеїв і обмежень сторінок."
+"Перевіряйте кожну сторінку на відповідність WCAG 2.2 AA і безпечно "
+"виправляйте те, що можна. Без накладень і обмежень на кількість сторінок."
 
 #: includes/lynbro-core/lynbro-core.php:535
 msgid "Site Check"
@@ -1623,8 +1659,8 @@ msgid ""
 "A free website check for your visitors: HTTPS, headers, cookies before "
 "consent, accessibility, SPF/DKIM/DMARC — report on screen."
 msgstr ""
-"Безкоштовна перевірка сайту для відвідувачів: HTTPS, заголовки, файли cookie "
-"до отримання згоди, доступність, SPF/DKIM/DMARC — звіт на екрані."
+"Безкоштовна перевірка сайту для відвідувачів: HTTPS, хедери, файли cookie до"
+" отримання згоди, доступність, SPF/DKIM/DMARC — звіт на екрані."
 
 #: includes/lynbro-core/lynbro-core.php:539
 msgid "SEO"
@@ -1635,8 +1671,9 @@ msgid ""
 "Lean SEO with free LocalBusiness schema, sitemaps and social cards. Nothing "
 "phones home."
 msgstr ""
-"Легка SEO з безкоштовною схемою LocalBusiness, картами сайту та соціальними "
-"картками. Нічого не відправляється назовні."
+"Легкий SEO-плагін із безкоштовною структурованою розміткою LocalBusiness, "
+"картами сайту та картками для соцмереж. Жодні дані не надсилаються на "
+"сторонні сервери."
 
 #: includes/lynbro-core/lynbro-core.php:543
 msgid "SMTP Mailer"
@@ -1647,8 +1684,9 @@ msgid ""
 "WordPress email through your own SMTP server — with an email log, resend, a "
 "backup connection and failure alerts."
 msgstr ""
-"Email WordPress через власний SMTP-сервер — з журналом пошти, повторною "
-"відправкою, резервним з'єднанням і сповіщеннями про збої."
+"Електронна пошта WordPress через ваш власний SMTP-сервер — із журналом "
+"листів, повторним надсиланням, резервним з’єднанням і сповіщеннями про "
+"помилки."
 
 #: includes/lynbro-core/lynbro-core.php:547
 msgid "Newsletter"
@@ -1656,22 +1694,22 @@ msgstr "Розсилка"
 
 #: includes/lynbro-core/lynbro-core.php:548
 msgid ""
-"Self-hosted newsletters with safe sending: consent records, a test after the "
-"last edit and approval by typing the exact recipient count."
+"Self-hosted newsletters with safe sending: consent records, a test after the"
+" last edit and approval by typing the exact recipient count."
 msgstr ""
-"Розсилки на власному сервері з безпечним надсиланням: записи згод, "
-"тестування після останнього редагування та підтвердження шляхом введення "
-"точної кількості отримувачів."
+"Розсилки на власному хостингу з безпечним надсиланням: записи про згоду, "
+"перевірка після останнього редагування та підтвердження введенням точної "
+"кількості одержувачів."
 
 #: includes/lynbro-core/lynbro-core.php:551
 msgid "Social Feed"
-msgstr "Соціальна стрічка"
+msgstr "Соціальний канал"
 
 #: includes/lynbro-core/lynbro-core.php:552
 msgid ""
 "An Instagram feed on your site without a Meta token stored in WordPress."
 msgstr ""
-"Стрічка Instagram на вашому сайті без збереження Meta-токена у WordPress."
+"Канал Instagram на вашому сайті без збереження токена Meta у WordPress."
 
 #: includes/lynbro-core/lynbro-core.php:555
 msgid "Reviews Cache"
@@ -1686,8 +1724,8 @@ msgid ""
 "Find broken links and manage redirects on your own server, with the reason "
 "for every verdict."
 msgstr ""
-"Знаходьте биті посилання та керуйте редиректами на своєму сервері з "
-"поясненням кожного рішення."
+"Знаходьте посилання, що не працюють, і керуйте перенаправленнями на власному"
+" сервері, переглядаючи причину кожного висновку."
 
 #: includes/lynbro-core/lynbro-core.php:563
 msgid "Danadresse Autofill"
@@ -1710,8 +1748,8 @@ msgid ""
 "Look up Danish vehicles (DMR) and companies (CVR) by plate, VIN or CVR "
 "number."
 msgstr ""
-"Пошук данських транспортних засобів (DMR) та компаній (CVR) за номером, VIN "
-"або CVR."
+"Пошук данських транспортних засобів (DMR) і компаній (CVR) за номерним "
+"знаком, VIN або номером CVR."
 
 #: includes/lynbro-core/lynbro-core.php:571
 msgid "CVR Checkout"
@@ -1719,11 +1757,11 @@ msgstr "CVR Checkout"
 
 #: includes/lynbro-core/lynbro-core.php:572
 msgid ""
-"Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES) "
-"validation and an EAN/GLN field."
+"Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES)"
+" validation and an EAN/GLN field."
 msgstr ""
-"Данська B2B оплата для WooCommerce: автозаповнення компанії за CVR, "
-"перевірка CVR/EU-VAT (VIES) і поле EAN/GLN."
+"Оформлення замовлень B2B у Данії для WooCommerce: автозаповнення даних "
+"компанії за CVR, перевірка CVR/EU-VAT (VIES) і поле EAN/GLN."
 
 #: includes/lynbro-core/lynbro-core.php:575
 msgid "Danish Shipping"
@@ -1734,8 +1772,8 @@ msgid ""
 "Free pickup point selection for PostNord and GLS Denmark at the WooCommerce "
 "checkout, plus clean shipping methods."
 msgstr ""
-"Безкоштовний вибір пункту видачі для PostNord і GLS Denmark на сторінці "
-"оформлення WooCommerce, а також чисті способи доставки."
+"Безкоштовний вибір пункту видачі PostNord і GLS Denmark під час оформлення "
+"замовлення у WooCommerce, а також зрозумілі способи доставки."
 
 #: includes/lynbro-core/lynbro-core.php:579
 msgid "API Auth"
@@ -1746,8 +1784,8 @@ msgid ""
 "JSON Web Tokens for the REST API that you can actually revoke, with scopes "
 "and a journal of refusals."
 msgstr ""
-"JSON Web Tokens для REST API, які можна відкликати, з областями доступу та "
-"журналом відмов."
+"JSON Web Tokens для REST API, які можна відкликати, із правами доступу та "
+"журналом відхилених запитів."
 
 #: includes/lynbro-core/lynbro-core.php:780
 #: includes/lynbro-core/lynbro-core.php:1550
@@ -1762,11 +1800,12 @@ msgstr "Плагіни Lynbro"
 
 #: includes/lynbro-core/lynbro-core.php:792
 msgid ""
-"Generous, privacy-first WordPress plugins — built in Denmark. Free cores, no "
-"credits, your data stays on your site."
+"Generous, privacy-first WordPress plugins — built in Denmark. Free cores, no"
+" credits, your data stays on your site."
 msgstr ""
-"Щедрі, орієнтовані на конфіденційність плагіни WordPress — створені в Данії. "
-"Безкоштовне ядро, без кредитів, ваші дані залишаються на вашому сайті."
+"Багатофункціональні плагіни WordPress із пріоритетом конфіденційності — "
+"створені в Данії. Безкоштовні базові версії, без вимоги зазначати авторство,"
+" ваші дані залишаються на вашому сайті."
 
 #: includes/lynbro-core/lynbro-core.php:799
 msgid "More from Lynbro"
@@ -1777,12 +1816,12 @@ msgid ""
 "The rest of the suite. What is already on this site is marked; nothing "
 "installs without you asking for it."
 msgstr ""
-"Інша частина набору. Те, що вже є на цьому сайті, позначено; нічого не "
-"встановлюється без вашого запиту."
+"Інша частина набору. Те, що вже є на цьому сайті, позначено; нічого не буде "
+"встановлено без вашого запиту."
 
 #: includes/lynbro-core/lynbro-core.php:824
 msgid "Active"
-msgstr "Активний"
+msgstr "Діючий"
 
 #: includes/lynbro-core/lynbro-core.php:826
 msgid "Installed"
@@ -1825,9 +1864,10 @@ msgid ""
 "free cores — no credits, no paywalls on the essentials, your data on your "
 "own site. Made in Denmark."
 msgstr ""
-"Lynbro створює справді безкоштовні, орієнтовані на конфіденційність плагіни "
-"WordPress із щедрим безкоштовним ядром — без кредитів, без платних стін для "
-"основного функціоналу, ваші дані на вашому сайті. Зроблено в Данії."
+"Lynbro створює справді безкоштовні плагіни WordPress із пріоритетом "
+"конфіденційності та широким набором безкоштовних базових функцій — без "
+"кредитів і платного доступу до основних функцій; ваші дані залишаються на "
+"вашому сайті. Створено в Данії."
 
 #: includes/lynbro-core/lynbro-core.php:856
 msgid "Visit Lynbro"
@@ -1842,14 +1882,14 @@ msgid ""
 "Feedback opens our public roadmap on plugins.lynbro.dk in a new tab — "
 "nothing is sent from your site."
 msgstr ""
-"Зворотний зв’язок відкриває нашу публічну дорожню карту на plugins.lynbro.dk "
-"у новій вкладці — з вашого сайту нічого не надсилається."
+"За посиланням «Зворотний зв’язок» відкриється наша публічна дорожня карта на"
+" plugins.lynbro.dk у новій вкладці — з вашого сайту нічого не надсилається."
 
 #: includes/lynbro-core/lynbro-core.php:885
 #, php-format
 msgid ""
-"Shared Lynbro components v%1$s, provided by %2$s (newest of %3$d versions on "
-"this site)."
+"Shared Lynbro components v%1$s, provided by %2$s (newest of %3$d versions on"
+" this site)."
 msgstr ""
 "Спільні компоненти Lynbro v%1$s, надано %2$s (найновіша з %3$d версій на "
 "цьому сайті)."
@@ -1866,8 +1906,8 @@ msgid ""
 "critical ones included."
 msgstr ""
 "Ви вже користуєтеся ним кілька тижнів. Якщо він вам підходить, короткий "
-"відгук на WordPress.org допоможе іншим власникам сайтів знайти його — чесні, "
-"навіть критичні відгуки вітаються."
+"відгук на WordPress.org допоможе іншим власникам сайтів дізнатися про нього."
+" Будь-які відгуки — навіть критичні — вітаються."
 
 #: includes/lynbro-core/lynbro-core.php:1356
 msgid ""
@@ -1876,8 +1916,8 @@ msgid ""
 "what to build next."
 msgstr ""
 "Ви вже користуєтеся ним кілька тижнів. Якщо він вам підходить — або чогось "
-"не вистачає — повідомте нам на нашій публічній дорожній карті. Саме так ми "
-"вирішуємо, що розробляти далі."
+"бракує — розкажіть нам про це на нашій публічній дорожній карті. Саме так ми"
+" вирішуємо, що розробляти далі."
 
 #: includes/lynbro-core/lynbro-core.php:1361
 msgid "Write a review"
@@ -1905,15 +1945,15 @@ msgstr "Більше не питати"
 
 #: includes/lynbro-core/lynbro-core.php:1369
 msgid "Something not working? Ask for help"
-msgstr "Щось не працює? Попросіть допомогу"
+msgstr "Щось не працює? Зверніться по допомогу"
 
 #: includes/lynbro-core/lynbro-core.php:1423
 msgid "WooCommerce is active"
-msgstr "WooCommerce активний"
+msgstr "WooCommerce увімкнено"
 
 #: includes/lynbro-core/lynbro-core.php:1424
 msgid "a form plugin is active"
-msgstr "плагін форми активний"
+msgstr "увімкнено плагін для форм"
 
 #: includes/lynbro-core/lynbro-core.php:1425
 msgid "the site is set up for Denmark"
@@ -1925,11 +1965,11 @@ msgstr "коментарі відкриті"
 
 #: includes/lynbro-core/lynbro-core.php:1427
 msgid "tracking tags are active"
-msgstr "активні теги відстеження"
+msgstr "теги відстеження діють"
 
 #: includes/lynbro-core/lynbro-core.php:1428
 msgid "visitors can create accounts"
-msgstr "відвідувачі можуть створювати акаунти"
+msgstr "відвідувачі можуть створювати облікові записи"
 
 #: includes/lynbro-core/lynbro-core.php:1437
 msgid "Suggested because %l."
@@ -1942,15 +1982,15 @@ msgstr "Рекомендовано для цього сайту"
 
 #: includes/lynbro-core/lynbro-core.php:1492
 msgid "Hide suggestions"
-msgstr "Сховати рекомендації"
+msgstr "Приховати рекомендації"
 
 #: includes/lynbro-core/lynbro-core.php:1494
 msgid ""
 "Other Lynbro plugins that fit what this site uses. Nothing is installed "
 "unless you click."
 msgstr ""
-"Інші плагіни Lynbro, які підходять для цього сайту. Нічого не "
-"встановлюється, поки ви не натиснете."
+"Інші плагіни Lynbro, які відповідають потребам цього сайту. Нічого не буде "
+"встановлено, доки ви не натиснете відповідну кнопку."
 
 #: includes/lynbro-core/lynbro-core.php:1495
 msgid "All Lynbro plugins"
@@ -1958,11 +1998,11 @@ msgstr "Усі плагіни Lynbro"
 
 #: includes/lynbro-core/lynbro-core.php:1523
 msgid ""
-"Picked from what this site already uses — read on this site, nothing is sent "
-"anywhere."
+"Picked from what this site already uses — read on this site, nothing is sent"
+" anywhere."
 msgstr ""
-"Вибрано з того, що вже використовується на цьому сайті — читається лише на "
-"цьому сайті, нічого нікуди не надсилається."
+"Добірку сформовано з того, що вже використовує цей сайт; дані читаються лише"
+" на цьому сайті й нікуди не надсилаються."
 
 #: includes/lynbro-core/lynbro-core.php:1642
 msgid "Tools"
@@ -1973,8 +2013,9 @@ msgid ""
 "Export this plugin&#8217;s settings as a JSON backup, or reset them to "
 "defaults. 100% local — nothing leaves your site."
 msgstr ""
-"Експортуйте налаштування цього плагіна як резервну копію JSON або скиньте їх "
-"до типових. 100% локально — нічого не залишає ваш сайт."
+"Експортуйте налаштування цього плагіна у форматі JSON для резервної копії "
+"або скиньте їх до початкових значень. Усе виконується локально — дані не "
+"залишають ваш сайт."
 
 #: includes/lynbro-core/lynbro-core.php:1649
 msgid "Export settings (JSON)"
@@ -1982,11 +2023,11 @@ msgstr "Експортувати налаштування (JSON)"
 
 #: includes/lynbro-core/lynbro-core.php:1651
 msgid "Reset all settings to defaults?"
-msgstr "Скинути всі налаштування до типових?"
+msgstr "Скинути всі налаштування до початкових значень?"
 
 #: includes/lynbro-core/lynbro-core.php:1655
 msgid "Reset to defaults"
-msgstr "Скинути до типових"
+msgstr "Скинути до початкових значень"
 
 #: includes/privacy.php:26
 msgid ""
@@ -1994,9 +2035,9 @@ msgid ""
 "default settings; check it against your own settings and adjust it before "
 "you use it."
 msgstr ""
-"Запропонований текст. Він описує, що робить Lynbro Antispam Guard із "
-"типовими налаштуваннями; звірте його зі своїми налаштуваннями й допрацюйте "
-"перед використанням."
+"Запропонований текст. Він описує, як працює Lynbro Antispam Guard із "
+"початковими налаштуваннями; звірте його зі своїми налаштуваннями та за "
+"потреби відредагуйте перед використанням."
 
 #: includes/privacy.php:27
 msgid "Suggested text:"
@@ -2005,40 +2046,40 @@ msgstr "Запропонований текст:"
 #: includes/privacy.php:32
 #, php-format
 msgid ""
-"To keep spam and automated abuse out of our comments, contact forms and sign-"
-"in pages, we check what is sent through them on our own server. For that "
-"check we record the time, the form used, the name and e-mail address you "
-"entered, your IP address, your message and the result of the check. This "
-"record is kept on our own server, is not shared with anyone, and is deleted "
-"automatically after %s day."
+"To keep spam and automated abuse out of our comments, contact forms and "
+"sign-in pages, we check what is sent through them on our own server. For "
+"that check we record the time, the form used, the name and e-mail address "
+"you entered, your IP address, your message and the result of the check. This"
+" record is kept on our own server, is not shared with anyone, and is deleted"
+" automatically after %s day."
 msgid_plural ""
-"To keep spam and automated abuse out of our comments, contact forms and sign-"
-"in pages, we check what is sent through them on our own server. For that "
-"check we record the time, the form used, the name and e-mail address you "
-"entered, your IP address, your message and the result of the check. This "
-"record is kept on our own server, is not shared with anyone, and is deleted "
-"automatically after %s days."
+"To keep spam and automated abuse out of our comments, contact forms and "
+"sign-in pages, we check what is sent through them on our own server. For "
+"that check we record the time, the form used, the name and e-mail address "
+"you entered, your IP address, your message and the result of the check. This"
+" record is kept on our own server, is not shared with anyone, and is deleted"
+" automatically after %s days."
 msgstr[0] ""
-"Щоб у наших коментарях, контактних формах і на сторінках входу не було спаму "
-"та автоматизованих зловживань, ми перевіряємо надіслане на власному сервері. "
-"Для цієї перевірки ми записуємо час, використану форму, вказані вами імʼя та "
-"адресу e-mail, вашу IP-адресу, ваше повідомлення й результат перевірки. "
-"Запис зберігається на нашому сервері, ні з ким не передається й автоматично "
-"видаляється через %s день."
+"Щоб захистити наші коментарі, контактні форми й сторінки входу від спаму та "
+"автоматизованих зловживань, ми перевіряємо надіслані дані на власному "
+"сервері. Для цього ми записуємо час надсилання, використану форму, вказані "
+"вами ім’я та адресу e-mail, вашу IP-адресу, повідомлення й результат "
+"перевірки. Цей запис зберігається на нашому сервері, нікому не передається й"
+" автоматично видаляється через %s день."
 msgstr[1] ""
-"Щоб у наших коментарях, контактних формах і на сторінках входу не було спаму "
-"та автоматизованих зловживань, ми перевіряємо надіслане на власному сервері. "
-"Для цієї перевірки ми записуємо час, використану форму, вказані вами імʼя та "
-"адресу e-mail, вашу IP-адресу, ваше повідомлення й результат перевірки. "
-"Запис зберігається на нашому сервері, ні з ким не передається й автоматично "
-"видаляється через %s дні."
+"Щоб захистити наші коментарі, контактні форми й сторінки входу від спаму та "
+"автоматизованих зловживань, ми перевіряємо надіслані дані на власному "
+"сервері. Для цього ми записуємо час надсилання, використану форму, вказані "
+"вами ім’я та адресу e-mail, вашу IP-адресу, повідомлення й результат "
+"перевірки. Цей запис зберігається на нашому сервері, нікому не передається й"
+" автоматично видаляється через %s дні."
 msgstr[2] ""
-"Щоб у наших коментарях, контактних формах і на сторінках входу не було спаму "
-"та автоматизованих зловживань, ми перевіряємо надіслане на власному сервері. "
-"Для цієї перевірки ми записуємо час, використану форму, вказані вами імʼя та "
-"адресу e-mail, вашу IP-адресу, ваше повідомлення й результат перевірки. "
-"Запис зберігається на нашому сервері, ні з ким не передається й автоматично "
-"видаляється через %s днів."
+"Щоб захистити наші коментарі, контактні форми й сторінки входу від спаму та "
+"автоматизованих зловживань, ми перевіряємо надіслані дані на власному "
+"сервері. Для цього ми записуємо час надсилання, використану форму, вказані "
+"вами ім’я та адресу e-mail, вашу IP-адресу, повідомлення й результат "
+"перевірки. Цей запис зберігається на нашому сервері, нікому не передається й"
+" автоматично видаляється через %s днів."
 
 #: includes/privacy.php:46
 #, php-format
@@ -2048,9 +2089,9 @@ msgid ""
 "check was passed, sending your IP address with the question."
 msgstr ""
 "Наші форми також використовують %s, щоб відрізнити людей від скриптів. Ваш "
-"браузер завантажує його з серверів цієї компанії, а коли ви надсилаєте "
-"форму, наш сервер питає її, чи пройдено перевірку, і передає разом із "
-"запитом вашу IP-адресу."
+"браузер завантажує його із серверів цієї компанії, а коли ви надсилаєте "
+"форму, наш сервер надсилає цьому сервісу запит, чи пройдено перевірку, разом"
+" із вашою IP-адресою."
 
 #: includes/privacy.php:105
 msgid "Time (UTC)"
@@ -2073,36 +2114,36 @@ msgid ""
 "The address is on the Anti-Spam allow list. It was kept there; remove it in "
 "the Anti-Spam settings if it should go."
 msgstr ""
-"Адреса є у списку дозволених Anti-Spam. Там її залишено; приберіть її в "
-"налаштуваннях Anti-Spam, якщо її треба видалити."
+"Адресу додано до переліку дозволених Anti-Spam і залишено там. Якщо її "
+"потрібно видалити, зробіть це в налаштуваннях Anti-Spam."
 
 #: includes/privacy.php:179
 msgid ""
 "The address is on the Anti-Spam deny list. It was kept there to protect the "
 "site; remove it in the Anti-Spam settings if it should go."
 msgstr ""
-"Адреса є у списку заборонених Anti-Spam. Там її залишено для захисту сайту; "
-"приберіть її в налаштуваннях Anti-Spam, якщо її треба видалити."
+"Адресу додано до переліку заборонених Anti-Spam і залишено там для захисту "
+"сайту. Якщо її потрібно видалити, зробіть це в налаштуваннях Anti-Spam."
 
 #: includes/stats.php:168
 msgid "Honeypot filled in"
-msgstr "Заповнено honeypot"
+msgstr "Заповнено поле-пастку"
 
 #: includes/stats.php:169
 msgid "Missing or invalid form token"
-msgstr "Відсутній або недійсний токен форми"
+msgstr "Токен форми відсутній або невірний"
 
 #: includes/stats.php:170
 msgid "Submitted faster than a person could"
-msgstr "Надіслано швидше, ніж це міг зробити человек"
+msgstr "Надіслано швидше, ніж це могла б зробити людина"
 
 #: includes/stats.php:171
 msgid "Failed Turnstile"
-msgstr "Не пройдено Turnstile"
+msgstr "Перевірку Turnstile не пройдено"
 
 #: includes/stats.php:172
 msgid "Passed Turnstile"
-msgstr "Turnstile пройдено"
+msgstr "Перевірку Turnstile пройдено"
 
 #: includes/stats.php:173
 msgid "Failed the challenge"
@@ -2114,7 +2155,7 @@ msgstr "Пройдено перевірку"
 
 #: includes/stats.php:175
 msgid "Challenge provider could not check"
-msgstr "Провайдер перевірки не зміг перевірити"
+msgstr "Служба перевірки не змогла виконати перевірку"
 
 #: includes/stats.php:176
 msgid "More links than allowed"
@@ -2122,7 +2163,7 @@ msgstr "Більше посилань, ніж дозволено"
 
 #: includes/stats.php:179
 msgid "Script or embed markup"
-msgstr "Скрипт або вбудована розмітка"
+msgstr "Скрипт або код вставки"
 
 #: includes/stats.php:180
 msgid "Unexpected alphabet"
@@ -2130,11 +2171,11 @@ msgstr "Неочікуваний алфавіт"
 
 #: includes/stats.php:181
 msgid "No browser identification"
-msgstr "Немає ідентифікації браузера"
+msgstr "Не вдалося визначити браузер"
 
 #: includes/stats.php:182
 msgid "The same text arrived again"
-msgstr "Той самий текст надійшов знову"
+msgstr "Повторно отримано той самий текст"
 
 #: includes/stats.php:183
 msgid "Many submissions from one address"
@@ -2148,16 +2189,17 @@ msgstr "https://plugins.lynbro.dk/lynbro-antispam-guard"
 #. Description of the plugin
 #: lynbro-antispam-guard.php
 msgid ""
-"Stop comment, login and form spam with local checks that need no account and "
-"no external service — plus an optional challenge from Cloudflare Turnstile, "
-"Google reCAPTCHA v3 or hCaptcha on your own keys. Every blocked attempt is "
+"Stop comment, login and form spam with local checks that need no account and"
+" no external service — plus an optional challenge from Cloudflare Turnstile,"
+" Google reCAPTCHA v3 or hCaptcha on your own keys. Every blocked attempt is "
 "logged with the reason and can be released in one click."
 msgstr ""
-"Зупиняє спам у коментарях, на вході та у формах локальними перевірками — без "
-"акаунта й без зовнішнього сервісу, — плюс необовʼязкова перевірка від "
-"Cloudflare Turnstile, Google reCAPTCHA v3 або hCaptcha на ваших власних "
-"ключах. Кожна заблокована спроба записується з причиною, і її можна "
-"повернути одним кліком."
+"Зупиняє спам у коментарях, під час входу та у формах завдяки локальним "
+"перевіркам, які не потребують облікового запису чи зовнішніх сервісів. Також"
+" можна за бажанням увімкнути перевірку Cloudflare Turnstile, Google "
+"reCAPTCHA v3 або hCaptcha, використовуючи власні ключі. Кожна заблокована "
+"спроба реєструється із зазначенням причини, і її можна розблокувати одним "
+"натисканням."
 
 #. Author of the plugin
 #: lynbro-antispam-guard.php
